@@ -1,0 +1,164 @@
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertCircle, DollarSign, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Modal } from '@/components/ui/Modal';
+import { budgetSchema, type BudgetFormValues } from '@/schemas/budget';
+import type { Budget } from '@/types';
+import { EXPENSE_CATEGORIES } from '@/utils/categories';
+
+interface BudgetFormModalProps {
+  open: boolean;
+  monthLabel: string;
+  initialBudget?: Budget | null;
+  usedCategories: string[];
+  submitError?: string | null;
+  onSubmit: (values: { category: string; monthlyLimit: number }) => Promise<void>;
+  onClose: () => void;
+}
+
+/**
+ * Modal form for creating or editing a monthly category budget.
+ */
+export function BudgetFormModal({
+  open,
+  monthLabel,
+  initialBudget,
+  usedCategories,
+  submitError,
+  onSubmit,
+  onClose,
+}: BudgetFormModalProps) {
+  const isEditing = Boolean(initialBudget);
+
+  const defaultCategory =
+    initialBudget?.category ??
+    EXPENSE_CATEGORIES.find((cat) => !usedCategories.includes(cat)) ??
+    EXPENSE_CATEGORIES[0];
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<BudgetFormValues>({
+    resolver: zodResolver(budgetSchema),
+    mode: 'onTouched',
+    defaultValues: {
+      category: defaultCategory,
+      monthlyLimit: initialBudget ? String(initialBudget.monthlyLimit) : '',
+    },
+  });
+
+  useEffect(() => {
+    if (!open) return;
+    reset({
+      category:
+        initialBudget?.category ??
+        EXPENSE_CATEGORIES.find((cat) => !usedCategories.includes(cat)) ??
+        EXPENSE_CATEGORIES[0],
+      monthlyLimit: initialBudget ? String(initialBudget.monthlyLimit) : '',
+    });
+  }, [open, initialBudget, usedCategories, reset]);
+
+  const handleFormSubmit = async (values: BudgetFormValues) => {
+    await onSubmit({
+      category: values.category,
+      monthlyLimit: Number(values.monthlyLimit),
+    });
+  };
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={isEditing ? 'Edit Budget' : 'Create Budget'}
+      description={`Set a spending limit for ${monthLabel}.`}
+      maxWidthClass="max-w-md"
+    >
+      <form
+        onSubmit={handleSubmit(handleFormSubmit)}
+        noValidate
+        className="space-y-4"
+      >
+        {submitError && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+          >
+            <AlertCircle
+              className="mt-0.5 h-4 w-4 shrink-0"
+              aria-hidden="true"
+            />
+            <span>{submitError}</span>
+          </div>
+        )}
+
+        <div className="space-y-1.5">
+          <label
+            htmlFor="budget-category"
+            className="block text-sm font-medium text-[var(--sw-text-primary)]"
+          >
+            Expense Category
+          </label>
+          <select
+            id="budget-category"
+            aria-invalid={Boolean(errors.category)}
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            {...register('category')}
+          >
+            {EXPENSE_CATEGORIES.map((cat) => {
+              const alreadyUsed =
+                usedCategories.includes(cat) && initialBudget?.category !== cat;
+              return (
+                <option key={cat} value={cat} disabled={alreadyUsed}>
+                  {alreadyUsed ? `${cat} (already budgeted)` : cat}
+                </option>
+              );
+            })}
+          </select>
+          {errors.category && (
+            <p role="alert" className="text-xs font-medium text-danger">
+              {errors.category.message}
+            </p>
+          )}
+        </div>
+
+        <Input
+          label="Monthly Limit"
+          type="number"
+          step="0.01"
+          min="0.01"
+          inputMode="decimal"
+          placeholder="500.00"
+          leftIcon={<DollarSign className="h-4 w-4" />}
+          error={errors.monthlyLimit?.message}
+          {...register('monthlyLimit')}
+        />
+
+        <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isSubmitting}
+            onClick={onClose}
+          >
+            Cancel
+          </Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>{isEditing ? 'Saving...' : 'Creating...'}</span>
+              </>
+            ) : (
+              <span>{isEditing ? 'Save Changes' : 'Create Budget'}</span>
+            )}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  );
+}

@@ -1,0 +1,48 @@
+/* SpendWise Design System Tokens */
+:root {
+  --sw-primary: #5145cd;
+  --sw-primary-hover: #4338ca;
+  --sw-primary-soft: rgba(81, 69, 205, 0.1);
+  --sw-secondary: #14b8a6;
+  --sw-secondary-soft: rgba(20, 184, 166, 0.12);
+
+  --sw-bg: #f7f8fc;
+  --sw-surface: #ffffff;
+  --sw-surface-elevated: rgba(255, 255, 255, 0.82);
+  --sw-border: rgba(23, 32, 51, 0.08);
+  --sw-border-strong: rgba(23, 32, 51, 0.14);
+
+  --sw-text-primary: #172033;
+  --sw-text-secondary: #8490a5;
+
+  --sw-success: #16a34a;
+  --sw-success-soft: rgba(22, 163, 74, 0.12);
+  --sw-danger: #ef4444;
+  --sw-danger-soft: rgba(239, 68, 68, 0.12);
+  --sw-warning: #f59e0b;
+  --sw-warning-soft: rgba(245, 158, 11, 0.14);
+
+  --sw-shadow-sm: 0 1px 2px rgba(16, 19, 31, 0.04);
+  --sw-shadow-md: 0 8px 24px -4px rgba(16, 19, 31, 0.07),
+    0 2px 6px -1px rgba(16, 19, 31, 0.04);
+  --sw-shadow-lg: 0 18px 40px -12px rgba(81, 69, 205, 0.18);
+
+  --sw-radius-sm: 0.5rem;
+  --sw-radius-md: 0.875rem;
+  --sw-radius-lg: 1.25rem;
+}
+
+.dark {
+  --sw-bg: #10131f;
+  --sw-surface: #191e2e;
+  --sw-surface-elevated: rgba(25, 30, 46, 0.78);
+  --sw-border: rgba(255, 255, 255, 0.08);
+  --sw-border-strong: rgba(255, 255, 255, 0.14);
+
+  --sw-text-primary: #f1f5f9;
+  --sw-text-secondary: #8490a5;
+
+  --sw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sw-shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.42);
+  --sw-shadow-lg: 0 20px 44px -12px rgba(0, 0, 0, 0.55);
+}
