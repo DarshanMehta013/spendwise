@@ -1,6 +1,6 @@
 # SpendWise — Personal Finance Intelligence Platform
 
-SpendWise is a full-stack personal finance management SaaS application built with React, TypeScript, Tailwind CSS, Recharts, and Supabase (PostgreSQL + Authentication + Row Level Security).
+SpendWise is a full-stack personal finance management SaaS application built with React, TypeScript, Tailwind CSS, Recharts, and Supabase (PostgreSQL + Authentication + Row Level Security)..
 
 ---
 
