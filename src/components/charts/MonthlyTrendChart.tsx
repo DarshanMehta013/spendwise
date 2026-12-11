@@ -1,6 +1,7 @@
 import {
   Area,
   AreaChart,
+  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -22,13 +23,15 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
     <Card className="flex flex-col p-5 sm:p-6 h-full">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">Monthly Financial Trend</h2>
+          <h2 className="font-display text-base font-bold tracking-tight text-[var(--sw-text-primary)]">
+            Monthly Financial Trend
+          </h2>
           <p className="text-xs text-[var(--sw-text-secondary)]">
             Income vs. expenses (last 6 calendar months)
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-xs">
+        <div className="flex items-center gap-4 text-xs font-medium">
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
             <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-income)]" />
             Income
@@ -56,6 +59,11 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
                 <stop offset="95%" stopColor="var(--sw-chart-expense)" stopOpacity={0} />
               </linearGradient>
             </defs>
+            <CartesianGrid
+              stroke="var(--sw-chart-grid)"
+              strokeDasharray="3 3"
+              vertical={false}
+            />
             <XAxis
               dataKey="month"
               tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
@@ -78,16 +86,19 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
                 name,
               ]}
               contentStyle={{
-                backgroundColor: 'var(--sw-surface)',
-                borderColor: 'var(--sw-border)',
+                backgroundColor: 'var(--sw-surface-elevated)',
+                backdropFilter: 'blur(12px)',
+                WebkitBackdropFilter: 'blur(12px)',
+                border: '1px solid var(--sw-border)',
                 color: 'var(--sw-text-primary)',
                 borderRadius: '0.75rem',
                 boxShadow: 'var(--sw-shadow-popover)',
                 fontSize: '12px',
                 fontVariantNumeric: 'tabular-nums',
+                padding: '8px 12px',
               }}
-              itemStyle={{ color: 'var(--sw-text-primary)' }}
-              labelStyle={{ color: 'var(--sw-text-secondary)' }}
+              itemStyle={{ color: 'var(--sw-text-primary)', fontWeight: 600 }}
+              labelStyle={{ color: 'var(--sw-text-secondary)', marginBottom: '2px' }}
             />
             <Area
               type="monotone"

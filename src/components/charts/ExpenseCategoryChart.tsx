@@ -15,13 +15,14 @@ interface ExpenseCategoryChartProps {
 }
 
 const CATEGORY_CHART_TOKENS = [
-  'var(--sw-chart-category-1)',
-  'var(--sw-chart-category-2)',
-  'var(--sw-chart-category-3)',
-  'var(--sw-chart-category-4)',
-  'var(--sw-chart-income)',
-  'var(--sw-chart-expense)',
-  'var(--sw-chart-ideal)',
+  'var(--sw-chart-series-1)',
+  'var(--sw-chart-series-2)',
+  'var(--sw-chart-series-3)',
+  'var(--sw-chart-series-4)',
+  'var(--sw-chart-series-5)',
+  'var(--sw-chart-series-6)',
+  'var(--sw-chart-series-7)',
+  'var(--sw-chart-series-8)',
 ];
 
 /**
@@ -34,7 +35,9 @@ export function ExpenseCategoryChart({
   return (
     <Card className="flex flex-col p-5 sm:p-6 h-full">
       <div className="mb-4">
-        <h2 className="text-base font-semibold">Expense Breakdown</h2>
+        <h2 className="font-display text-base font-bold tracking-tight text-[var(--sw-text-primary)]">
+          Expense Breakdown
+        </h2>
         <p className="text-xs text-[var(--sw-text-secondary)]">
           Spending by category · {monthLabel}
         </p>
@@ -60,9 +63,10 @@ export function ExpenseCategoryChart({
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius={54}
+                  innerRadius={56}
                   outerRadius={84}
                   paddingAngle={3}
+                  cornerRadius={4}
                 >
                   {data.map((entry, idx) => (
                     <Cell
@@ -78,29 +82,32 @@ export function ExpenseCategoryChart({
                     name,
                   ]}
                   contentStyle={{
-                    backgroundColor: 'var(--sw-surface)',
-                    borderColor: 'var(--sw-border)',
+                    backgroundColor: 'var(--sw-surface-elevated)',
+                    backdropFilter: 'blur(12px)',
+                    WebkitBackdropFilter: 'blur(12px)',
+                    border: '1px solid var(--sw-border)',
                     color: 'var(--sw-text-primary)',
                     borderRadius: '0.75rem',
                     boxShadow: 'var(--sw-shadow-popover)',
                     fontSize: '12px',
                     fontVariantNumeric: 'tabular-nums',
+                    padding: '8px 12px',
                   }}
-                  itemStyle={{ color: 'var(--sw-text-primary)' }}
-                  labelStyle={{ color: 'var(--sw-text-secondary)' }}
+                  itemStyle={{ color: 'var(--sw-text-primary)', fontWeight: 600 }}
+                  labelStyle={{ color: 'var(--sw-text-secondary)', marginBottom: '2px' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-3 space-y-2">
+          <div className="mt-4 divide-y divide-[var(--sw-border)] border-t border-[var(--sw-border)] pt-1">
             {data.map((item, idx) => {
               const color =
                 CATEGORY_CHART_TOKENS[idx % CATEGORY_CHART_TOKENS.length];
               return (
                 <div
                   key={item.name}
-                  className="flex items-center justify-between gap-2 text-xs"
+                  className="flex items-center justify-between gap-2 py-2 text-xs last:pb-0"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <span
@@ -111,8 +118,13 @@ export function ExpenseCategoryChart({
                       {item.name}
                     </span>
                   </div>
-                  <span className="shrink-0 tabular-nums text-[var(--sw-text-secondary)]">
-                    {formatCurrency(item.value)} ({item.percentage.toFixed(0)}%)
+                  <span className="shrink-0 sw-tabular font-medium text-[var(--sw-text-secondary)]">
+                    <span className="text-[var(--sw-text-primary)] font-semibold">
+                      {formatCurrency(item.value)}
+                    </span>{' '}
+                    <span className="text-[var(--sw-text-muted)]">
+                      ({item.percentage.toFixed(0)}%)
+                    </span>
                   </span>
                 </div>
               );

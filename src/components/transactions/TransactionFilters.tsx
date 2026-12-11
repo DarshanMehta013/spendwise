@@ -73,7 +73,7 @@ export function TransactionFilters({
     <div className="space-y-3">
       {/* Compact Primary Row: Search + Quick Type Pills + Advanced Filters Toggle */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <Input
             aria-label="Search transactions"
             placeholder="Search by note, category, or amount..."
@@ -88,7 +88,7 @@ export function TransactionFilters({
           <div
             role="group"
             aria-label="Filter by transaction type"
-            className="inline-flex items-center rounded-full bg-[var(--sw-surface)] p-1 border border-[var(--sw-border)]"
+            className="inline-flex max-w-full items-center rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
           >
             {TYPE_PILLS.map((pill) => {
               const active = filters.type === pill.value;
@@ -104,7 +104,7 @@ export function TransactionFilters({
                       category: 'all',
                     })
                   }
-                  className={`h-8 rounded-full px-3.5 text-xs font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
+                  className={`h-8 rounded-full px-3 text-xs font-semibold transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] sm:px-3.5 ${
                     active
                       ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
                       : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
@@ -125,12 +125,12 @@ export function TransactionFilters({
               aria-expanded={showAdvanced}
               aria-controls="advanced-transaction-filters"
               onClick={() => setShowAdvanced((prev) => !prev)}
-              className="h-10 bg-[var(--sw-surface)]"
+              className="h-10 bg-[var(--sw-input-bg)]"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               <span>Filters</span>
               {activeAdvancedCount > 0 && (
-                <Badge tone="primary" className="ml-0.5 tabular-nums">
+                <Badge tone="primary" className="ml-0.5 sw-tabular">
                   {activeAdvancedCount}
                 </Badge>
               )}
@@ -149,7 +149,7 @@ export function TransactionFilters({
                 variant="ghost"
                 size="sm"
                 onClick={onReset}
-                className="h-10"
+                className="h-10 px-3"
               >
                 <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                 <span className="hidden sm:inline">Clear</span>
@@ -163,12 +163,12 @@ export function TransactionFilters({
       {showAdvanced && (
         <div
           id="advanced-transaction-filters"
-          className="grid gap-3 border-t border-[var(--sw-border)] pt-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end"
+          className="grid gap-3 border-t border-[var(--sw-border)] pt-3.5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end"
         >
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <label
               htmlFor="filter-category"
-              className="mb-1.5 block text-xs font-semibold text-[var(--sw-text-primary)]"
+              className="mb-1.5 block text-sm font-semibold text-[var(--sw-text-primary)]"
             >
               Category
             </label>
@@ -176,7 +176,7 @@ export function TransactionFilters({
               id="filter-category"
               value={filters.category}
               onChange={(e) => onChange({ ...filters, category: e.target.value })}
-              className="h-11 w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+              className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
             >
               <option value="all">All Categories</option>
               {categoryOptions.map((cat) => (
@@ -187,10 +187,10 @@ export function TransactionFilters({
             </select>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <label
               htmlFor="filter-sort"
-              className="mb-1.5 block text-xs font-semibold text-[var(--sw-text-primary)]"
+              className="mb-1.5 block text-sm font-semibold text-[var(--sw-text-primary)]"
             >
               Sort By
             </label>
@@ -203,7 +203,7 @@ export function TransactionFilters({
                   sortBy: e.target.value as TransactionSortOption,
                 })
               }
-              className="h-11 w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+              className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
             >
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
@@ -212,31 +212,31 @@ export function TransactionFilters({
             </select>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <Input
               label="Start date"
               id="filter-start-date"
               type="date"
-              className="tabular-nums [color-scheme:light] dark:[color-scheme:dark]"
+              className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
               value={filters.startDate}
               onChange={(e) => onChange({ ...filters, startDate: e.target.value })}
               leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <Input
               label="End date"
               id="filter-end-date"
               type="date"
-              className="tabular-nums [color-scheme:light] dark:[color-scheme:dark]"
+              className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
               value={filters.endDate}
               onChange={(e) => onChange({ ...filters, endDate: e.target.value })}
               leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <Input
               label="Min amount"
               id="filter-min-amount"
@@ -245,7 +245,7 @@ export function TransactionFilters({
               step="0.01"
               inputMode="decimal"
               placeholder="0.00"
-              className="tabular-nums"
+              className="sw-tabular"
               value={filters.minAmount}
               onChange={(e) => onChange({ ...filters, minAmount: e.target.value })}
               leftIcon={
@@ -256,7 +256,7 @@ export function TransactionFilters({
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-3">
             <Input
               label="Max amount"
               id="filter-max-amount"
@@ -265,7 +265,7 @@ export function TransactionFilters({
               step="0.01"
               inputMode="decimal"
               placeholder="Any"
-              className="tabular-nums"
+              className="sw-tabular"
               value={filters.maxAmount}
               onChange={(e) => onChange({ ...filters, maxAmount: e.target.value })}
               leftIcon={
@@ -282,7 +282,7 @@ export function TransactionFilters({
                 type="button"
                 variant="outline"
                 onClick={onReset}
-                className="h-11 w-full sm:w-auto bg-[var(--sw-surface)]"
+                className="h-11 w-full sm:w-auto bg-[var(--sw-input-bg)]"
               >
                 <X className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 <span>Clear All Filters</span>

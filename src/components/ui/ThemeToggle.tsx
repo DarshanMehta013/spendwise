@@ -24,12 +24,12 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
     >
       {isDark ? (
         <>
-          <Sun className="h-4 w-4 text-[var(--sw-warning)]" aria-hidden="true" />
+          <Sun className="h-4 w-4 text-[var(--sw-warning)]" strokeWidth={1.75} aria-hidden="true" />
           {!compact && <span>Light</span>}
         </>
       ) : (
         <>
-          <Moon className="h-4 w-4 text-[var(--sw-text-primary)]" aria-hidden="true" />
+          <Moon className="h-4 w-4 text-[var(--sw-text-primary)]" strokeWidth={1.75} aria-hidden="true" />
           {!compact && <span>Dark</span>}
         </>
       )}

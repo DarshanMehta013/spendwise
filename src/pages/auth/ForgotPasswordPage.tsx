@@ -115,7 +115,7 @@ export function ForgotPasswordPage() {
           Remembered your password?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
           >
             Sign in
           </Link>

@@ -8,14 +8,14 @@ interface SkeletonProps {
 }
 
 const radiusClasses: Record<SkeletonRadius, string> = {
-  sm: 'rounded-[var(--sw-radius-sm)]',
-  md: 'rounded-[var(--sw-radius-md)]',
-  lg: 'rounded-[var(--sw-radius-lg)]',
+  sm: 'rounded-lg',
+  md: 'rounded-xl',
+  lg: 'rounded-2xl',
   full: 'rounded-full',
 };
 
 /**
- * Flat muted-sage loading skeleton placeholder.
+ * Subtle Polar surface-muted loading skeleton placeholder.
  */
 export function Skeleton({ className, rounded = 'md' }: SkeletonProps) {
   return (

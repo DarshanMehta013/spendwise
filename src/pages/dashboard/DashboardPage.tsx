@@ -158,24 +158,51 @@ export function DashboardPage() {
       transition={{ duration: 0.22 }}
       className="space-y-6"
     >
-      {/* Page Header */}
-      <div className="flex flex-col gap-1">
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
-          Financial Overview
-        </h1>
-        <p className="text-sm text-[var(--sw-text-secondary)]">
-          Live balances, cashflow, and spending for{' '}
-          <span className="font-semibold text-[var(--sw-text-primary)]">
-            {metrics.currentMonthLabel}
-          </span>
-          .
-        </p>
+      {/* Polar Header + Pill CTAs */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
+            Financial Overview
+          </h1>
+          <p className="text-sm text-[var(--sw-text-secondary)]">
+            Live balances, cashflow, and spending for{' '}
+            <span className="font-semibold text-[var(--sw-text-primary)]">
+              {metrics.currentMonthLabel}
+            </span>
+            .
+          </p>
+        </div>
+
+        {!isLoading && !error && transactions.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Button type="button" onClick={openAddModal}>
+              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Add Transaction</span>
+            </Button>
+
+            <Link
+              to="/budgets"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--sw-border)] bg-transparent px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors duration-150 hover:border-[var(--sw-border-strong)] hover:bg-[var(--sw-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]"
+            >
+              <PiggyBank className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Budgets</span>
+            </Link>
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleExportCsv}
+            >
+              <Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Export CSV</span>
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Loading State */}
       {isLoading ? (
         <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
-          <Skeleton className="h-28 w-full" rounded="lg" />
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, idx) => (
               <Skeleton key={idx} className="h-32 w-full" rounded="lg" />
@@ -185,7 +212,10 @@ export function DashboardPage() {
             <Skeleton className="h-80 w-full lg:col-span-3" rounded="lg" />
             <Skeleton className="h-80 w-full lg:col-span-2" rounded="lg" />
           </div>
-          <Skeleton className="h-56 w-full" rounded="lg" />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <Skeleton className="h-72 w-full" rounded="lg" />
+            <Skeleton className="h-72 w-full" rounded="lg" />
+          </div>
         </div>
       ) : error ? (
         /* Error State */
@@ -212,7 +242,7 @@ export function DashboardPage() {
       ) : transactions.length === 0 ? (
         /* First-Time User Empty State */
         <Card className="flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
             <Wallet className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
           </div>
           <h2 className="font-display text-xl font-bold text-[var(--sw-text-primary)]">
@@ -230,7 +260,7 @@ export function DashboardPage() {
             </Button>
             <Link
               to="/budgets"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--sw-border-strong)] px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors hover:bg-[var(--sw-surface-muted)]"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--sw-border)] px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors hover:border-[var(--sw-border-strong)] hover:bg-[var(--sw-surface-muted)]"
             >
               <PiggyBank className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Set Budgets</span>
@@ -240,49 +270,7 @@ export function DashboardPage() {
       ) : (
         /* Real Financial Dashboard */
         <>
-          {/* Balance + Quick Actions Row */}
-          <Card className="p-5 sm:p-6">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sw-text-muted)]">
-                  Total Balance
-                </p>
-                <p className="mt-1 font-display text-3xl font-extrabold tracking-tight tabular-nums text-[var(--sw-text-primary)] sm:text-4xl">
-                  {formatCurrency(metrics.totalBalance)}
-                </p>
-                <p className="mt-1 text-xs tabular-nums text-[var(--sw-text-secondary)]">
-                  Net of {formatCurrency(metrics.allTimeIncome)} income and{' '}
-                  {formatCurrency(metrics.allTimeExpenses)} expenses
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Button type="button" onClick={openAddModal}>
-                  <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Add expense</span>
-                </Button>
-
-                <Link
-                  to="/budgets"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--sw-border-strong)] bg-transparent px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors duration-150 hover:bg-[var(--sw-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]"
-                >
-                  <PiggyBank className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Budgets</span>
-                </Link>
-
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={handleExportCsv}
-                >
-                  <Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>Export CSV</span>
-                </Button>
-              </div>
-            </div>
-          </Card>
-
-          {/* 4-KPI Strip */}
+          {/* 4 Verdict-First KPIs */}
           <section
             aria-label="Key financial metrics"
             className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -290,9 +278,9 @@ export function DashboardPage() {
             <StatCard
               label="Total Balance"
               value={formatCurrency(metrics.totalBalance)}
-              subtitle={`All-time income (${formatCurrency(metrics.allTimeIncome)}) − expenses (${formatCurrency(metrics.allTimeExpenses)})`}
+              subtitle={`Net of ${formatCurrency(metrics.allTimeIncome)} in · ${formatCurrency(metrics.allTimeExpenses)} out`}
               icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
+              iconBgClass="bg-[var(--sw-surface-muted)] text-[var(--sw-text-primary)]"
             />
             <StatCard
               label="Income This Month"
@@ -311,13 +299,28 @@ export function DashboardPage() {
             <StatCard
               label="Savings Rate"
               value={savingsRateValue}
+              delta={
+                metrics.savingsRate !== null
+                  ? metrics.savingsRate >= 0
+                    ? 'On track'
+                    : 'Deficit'
+                  : undefined
+              }
+              deltaTone={
+                metrics.savingsRate !== null
+                  ? metrics.savingsRate >= 0
+                    ? 'success'
+                    : 'danger'
+                  : 'neutral'
+              }
+              deltaLabel={savingsRateSubtitle}
               subtitle={savingsRateSubtitle}
               icon={<PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
               iconBgClass="bg-[var(--sw-info-soft)] text-[var(--sw-info)]"
             />
           </section>
 
-          {/* 6-Month Trend & Category Breakdown */}
+          {/* 2-Column Chart Row */}
           <section
             aria-label="Financial charts"
             className="grid gap-6 lg:grid-cols-5"
@@ -333,20 +336,32 @@ export function DashboardPage() {
             </div>
           </section>
 
-          {preferences.showBudgetOverview && (
-            <BudgetOverviewCard
-              budgetItems={budgetItems}
-              budgetSummary={budgetSummary}
-              monthLabel={metrics.currentMonthLabel}
-            />
-          )}
+          {/* 2-Column Bottom Row */}
+          {(preferences.showBudgetOverview || preferences.showRecentTransactions) && (
+            <section
+              aria-label="Budgets and recent activity"
+              className="grid gap-6 lg:grid-cols-2"
+            >
+              {preferences.showBudgetOverview && (
+                <div className={!preferences.showRecentTransactions ? 'lg:col-span-2' : ''}>
+                  <BudgetOverviewCard
+                    budgetItems={budgetItems}
+                    budgetSummary={budgetSummary}
+                    monthLabel={metrics.currentMonthLabel}
+                  />
+                </div>
+              )}
 
-          {preferences.showRecentTransactions && (
-            <RecentTransactionsCard
-              transactions={metrics.recentTransactions}
-              onEdit={openEditModal}
-              onDelete={(tx) => setDeletingTx(tx)}
-            />
+              {preferences.showRecentTransactions && (
+                <div className={!preferences.showBudgetOverview ? 'lg:col-span-2' : ''}>
+                  <RecentTransactionsCard
+                    transactions={metrics.recentTransactions}
+                    onEdit={openEditModal}
+                    onDelete={(tx) => setDeletingTx(tx)}
+                  />
+                </div>
+              )}
+            </section>
           )}
         </>
       )}

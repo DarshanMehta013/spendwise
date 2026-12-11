@@ -16,7 +16,7 @@ interface StatCardProps {
 }
 
 /**
- * KPI summary card for financial metrics with tabular numerals.
+ * Revolut/Polar verdict-first KPI summary card with tabular numerals and optional delta pill.
  */
 export function StatCard({
   label,
@@ -30,7 +30,7 @@ export function StatCard({
   isPlaceholder = false,
 }: StatCardProps) {
   return (
-    <Card className="p-5">
+    <Card className="p-5 hover:border-[var(--sw-border-hover)]">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -43,14 +43,14 @@ export function StatCard({
               </Badge>
             )}
           </div>
-          <p className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-[var(--sw-text-primary)]">
+          <p className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight sw-tabular text-[var(--sw-text-primary)]">
             {value}
           </p>
         </div>
 
         <div
           className={cn(
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)]',
             iconBgClass,
           )}
         >
@@ -60,7 +60,7 @@ export function StatCard({
 
       {delta ? (
         <div className="mt-3 flex flex-wrap items-center gap-2 font-body">
-          <Badge tone={deltaTone} className="tabular-nums">
+          <Badge tone={deltaTone} className="sw-tabular">
             {delta}
           </Badge>
           {deltaLabel && (

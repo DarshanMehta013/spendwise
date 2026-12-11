@@ -85,6 +85,28 @@ export function LoginPage() {
       subtitle="Sign in to your SpendWise workspace"
     >
       <div className="space-y-5">
+        <div
+          role="tablist"
+          aria-label="Authentication mode"
+          className="grid grid-cols-2 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
+        >
+          <span
+            role="tab"
+            aria-selected="true"
+            className="flex h-9 items-center justify-center rounded-full bg-[var(--sw-bg)] text-sm font-semibold text-[var(--sw-text-primary)]"
+          >
+            Sign In
+          </span>
+          <Link
+            to="/register"
+            role="tab"
+            aria-selected="false"
+            className="flex h-9 items-center justify-center rounded-full text-sm font-medium text-[var(--sw-text-secondary)] transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
+          >
+            Create Account
+          </Link>
+        </div>
+
         <Button
           type="button"
           variant="outline"
@@ -188,7 +210,7 @@ export function LoginPage() {
             <div className="flex justify-end">
               <Link
                 to="/forgot-password"
-                className="text-xs font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
+                className="text-xs font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -216,7 +238,7 @@ export function LoginPage() {
           Don&apos;t have an account?{' '}
           <Link
             to="/register"
-            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
           >
             Create one
           </Link>

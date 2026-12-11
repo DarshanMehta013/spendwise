@@ -113,7 +113,7 @@ export function BudgetFormModal({
           <select
             id="budget-category"
             aria-invalid={Boolean(errors.category)}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
             {...register('category')}
           >
             {EXPENSE_CATEGORIES.map((cat) => {
@@ -141,7 +141,7 @@ export function BudgetFormModal({
           inputMode="decimal"
           placeholder="500.00"
           leftIcon={
-            <span className="text-sm font-semibold tabular-nums">
+            <span className="text-sm font-semibold sw-tabular">
               {currencySymbol}
             </span>
           }

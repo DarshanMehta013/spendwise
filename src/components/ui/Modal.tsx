@@ -104,7 +104,7 @@ export function Modal({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -116,19 +116,19 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/45 backdrop-blur-[4px] dark:bg-black/70"
+            className="fixed inset-0 bg-black/45 backdrop-blur-sm dark:bg-black/70"
             aria-hidden="true"
           />
 
           <motion.div
             ref={dialogRef}
             tabIndex={-1}
-            initial={{ opacity: 0, scale: 0.97, y: 8 }}
+            initial={{ opacity: 0, scale: 0.97, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 8 }}
-            transition={{ duration: 0.2, ease: [0.8, 0.05, 0.2, 0.95] }}
+            exit={{ opacity: 0, scale: 0.97, y: 12 }}
+            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
             className={cn(
-              'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-[var(--sw-radius-lg)] border border-[var(--sw-border)] bg-[var(--sw-surface)] p-6 shadow-[var(--sw-shadow-popover)] outline-none',
+              'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-5 sm:p-6 shadow-[var(--sw-shadow-popover)] outline-none',
               maxWidthClass,
             )}
           >
@@ -136,7 +136,7 @@ export function Modal({
               <div>
                 <h2
                   id={titleId}
-                  className="text-xl font-bold tracking-tight text-[var(--sw-text-primary)]"
+                  className="font-display text-xl font-bold tracking-tight text-[var(--sw-text-primary)]"
                 >
                   {title}
                 </h2>
@@ -150,9 +150,9 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--sw-text-secondary)] transition-colors hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)] cursor-pointer"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-transparent text-[var(--sw-text-secondary)] transition-colors duration-150 hover:border-[var(--sw-border)] hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)] cursor-pointer"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" strokeWidth={1.75} />
               </button>
             </div>
 

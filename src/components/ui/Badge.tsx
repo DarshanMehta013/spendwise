@@ -20,7 +20,7 @@ interface BadgeProps {
 
 const toneClasses: Record<BadgeTone, string> = {
   primary:
-    'bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]',
+    'bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]',
   secondary:
     'bg-[var(--sw-secondary)] text-[var(--sw-secondary-ink)]',
   success: 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]',

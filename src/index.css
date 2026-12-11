@@ -8,6 +8,7 @@
   --color-bg: var(--sw-bg);
   --color-surface: var(--sw-surface);
   --color-surface-muted: var(--sw-surface-muted);
+  --color-input-bg: var(--sw-input-bg);
 
   --color-text-primary: var(--sw-text-primary);
   --color-text-secondary: var(--sw-text-secondary);
@@ -17,9 +18,16 @@
   --color-primary-hover: var(--sw-primary-hover);
   --color-primary-ink: var(--sw-primary-ink);
   --color-secondary: var(--sw-secondary);
+  --color-secondary-hover: var(--sw-secondary-hover);
   --color-secondary-ink: var(--sw-secondary-ink);
+  --color-accent: var(--sw-accent);
+  --color-accent-solid: var(--sw-accent-solid);
+  --color-accent-hover: var(--sw-accent-hover);
+  --color-accent-ink: var(--sw-accent-ink);
+  --color-accent-soft: var(--sw-accent-soft);
 
   --color-border: var(--sw-border);
+  --color-border-hover: var(--sw-border-hover);
   --color-border-strong: var(--sw-border-strong);
 
   --color-income: var(--sw-income);
@@ -40,6 +48,7 @@
   --font-heading: var(--font-display);
   --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-body);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Readable Type Scale (12px floor, 16px base) */
   --text-xs: 0.75rem;
@@ -101,11 +110,11 @@
   }
 }
 
-/* Core Flat & Hairline Utility Classes */
+/* Polar Flat & Hairline Utility Classes */
 .sw-glass {
   background-color: var(--sw-surface-elevated);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--sw-border);
   box-shadow: var(--sw-shadow-none);
 }
@@ -115,7 +124,9 @@
   border: 1px solid var(--sw-border);
   border-radius: var(--sw-radius-lg);
   box-shadow: var(--sw-shadow-none);
-  transition: border-color var(--sw-duration-fast) var(--sw-ease-fast);
+  transition:
+    border-color var(--sw-duration-fast) var(--sw-ease-polar),
+    background-color var(--sw-duration-fast) var(--sw-ease-polar);
 }
 
 .sw-card-muted {

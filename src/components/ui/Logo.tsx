@@ -15,11 +15,11 @@ export function Logo({ to = '/', showSubtitle = false, className }: LogoProps) {
     <Link
       to={to}
       className={cn(
-        'inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]',
+        'group inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]',
         className,
       )}
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--sw-primary)] text-[var(--sw-primary-ink)] font-bold">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--sw-primary)] text-[var(--sw-primary-ink)] font-bold transition-transform duration-150 ease-[var(--sw-ease-polar)] group-hover:scale-105">
         <svg
           viewBox="0 0 24 24"
           className="h-5 w-5"

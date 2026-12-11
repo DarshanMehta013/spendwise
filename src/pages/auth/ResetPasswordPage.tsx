@@ -130,7 +130,7 @@ export function ResetPasswordPage() {
         <p className="text-center text-sm text-[var(--sw-text-secondary)]">
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
           >
             Return to Sign In
           </Link>

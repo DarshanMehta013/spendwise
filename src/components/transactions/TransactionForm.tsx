@@ -114,7 +114,7 @@ export function TransactionForm({
         <div
           role="group"
           aria-label="Transaction type"
-          className="grid grid-cols-2 gap-1 rounded-full bg-[var(--sw-surface-muted)] p-1"
+          className="grid grid-cols-2 gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
         >
           {(['expense', 'income'] as const).map((typeOption) => {
             const active = selectedType === typeOption;
@@ -124,12 +124,12 @@ export function TransactionForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTypeSelect(typeOption)}
-                className={`h-9 rounded-full text-sm font-semibold capitalize transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
+                className={`h-9 rounded-full text-sm font-semibold capitalize transition-all duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                   active
                     ? typeOption === 'income'
-                      ? 'bg-[var(--sw-income-soft)] text-[var(--sw-income)] border border-[var(--sw-income)]/30'
-                      : 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)] border border-[var(--sw-expense)]/30'
-                    : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
+                      ? 'border border-[var(--sw-income)]/30 bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
+                      : 'border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
+                    : 'border border-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                 }`}
               >
                 {typeOption}
@@ -139,60 +139,60 @@ export function TransactionForm({
         </div>
       </div>
 
-      {/* Amount & Date */}
+      {/* Prominent Tabular Amount Input */}
+      <Input
+        label="Amount"
+        type="number"
+        step="0.01"
+        min="0.01"
+        inputMode="decimal"
+        placeholder="0.00"
+        className="h-12 text-lg font-semibold sw-tabular"
+        leftIcon={
+          <span className="text-base font-semibold text-[var(--sw-text-muted)]">
+            {currencySymbol}
+          </span>
+        }
+        error={errors.amount?.message}
+        {...register('amount')}
+      />
+
+      {/* Category & Date */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input
-          label="Amount"
-          type="number"
-          step="0.01"
-          min="0.01"
-          inputMode="decimal"
-          placeholder="0.00"
-          className="tabular-nums"
-          leftIcon={
-            <span className="text-sm font-semibold text-[var(--sw-text-muted)]">
-              {currencySymbol}
-            </span>
-          }
-          error={errors.amount?.message}
-          {...register('amount')}
-        />
+        <div className="space-y-1.5">
+          <label
+            htmlFor="tx-category"
+            className="block text-sm font-semibold text-[var(--sw-text-primary)]"
+          >
+            Category
+          </label>
+          <select
+            id="tx-category"
+            aria-invalid={Boolean(errors.category)}
+            className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+            {...register('category')}
+          >
+            {availableCategories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+          {errors.category && (
+            <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
+              {errors.category.message}
+            </p>
+          )}
+        </div>
 
         <Input
           label="Date"
           type="date"
-          className="tabular-nums [color-scheme:light] dark:[color-scheme:dark]"
+          className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
           leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
           error={errors.transactionDate?.message}
           {...register('transactionDate')}
         />
-      </div>
-
-      {/* Category */}
-      <div className="space-y-1.5">
-        <label
-          htmlFor="tx-category"
-          className="block text-sm font-semibold text-[var(--sw-text-primary)]"
-        >
-          Category
-        </label>
-        <select
-          id="tx-category"
-          aria-invalid={Boolean(errors.category)}
-          className="h-11 w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
-          {...register('category')}
-        >
-          {availableCategories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
-        {errors.category && (
-          <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
-            {errors.category.message}
-          </p>
-        )}
       </div>
 
       {/* Note */}
@@ -207,7 +207,7 @@ export function TransactionForm({
           id="tx-note"
           rows={3}
           placeholder="e.g., Weekly groceries, Client invoice #104..."
-          className="w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+          className="w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 py-2.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
           {...register('note')}
         />
         {errors.note && (

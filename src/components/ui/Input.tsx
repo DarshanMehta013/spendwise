@@ -53,12 +53,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId ?? hintId}
             className={cn(
-              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
+              'h-11 w-full rounded-xl border bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 ease-[var(--sw-ease-polar)] focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
               leftIcon && 'pl-10',
               rightElement && 'pr-10',
               error
                 ? 'border-[var(--sw-expense)] focus:border-[var(--sw-expense)] focus:ring-[var(--sw-expense)]/20'
-                : 'border-[var(--sw-border-strong)] focus:border-[var(--sw-focus-ring)] focus:ring-[var(--sw-focus-ring)]/20',
+                : 'border-[var(--sw-border)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:ring-[var(--sw-focus-ring)]/20',
               className,
             )}
             {...props}

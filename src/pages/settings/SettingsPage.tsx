@@ -173,8 +173,8 @@ export function SettingsPage() {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22 }}
-      className="space-y-6"
+      transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+      className="mx-auto max-w-3xl space-y-6"
     >
       <div>
         <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
@@ -186,15 +186,15 @@ export function SettingsPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="space-y-6">
         {/* Profile */}
         <Card className="p-6">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
               <User className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
                 Profile
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
@@ -208,7 +208,7 @@ export function SettingsPage() {
             noValidate
             className="space-y-4"
           >
-            <div className="flex items-center gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-3.5">
+            <div className="flex items-center gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
               {watchedAvatarUrl ? (
                 <img
                   src={watchedAvatarUrl}
@@ -218,7 +218,7 @@ export function SettingsPage() {
                   className="h-14 w-14 shrink-0 rounded-full border border-[var(--sw-border)] object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--sw-secondary)] font-display text-lg font-bold text-[var(--sw-secondary-ink)]">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] font-display text-lg font-bold text-[var(--sw-text-primary)]">
                   {initials || 'SW'}
                 </div>
               )}
@@ -256,27 +256,29 @@ export function SettingsPage() {
               {...register('avatarUrl')}
             />
 
-            <Button type="submit" disabled={isSubmitting || !isDirty}>
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  <span>Saving...</span>
-                </>
-              ) : (
-                <span>Save Profile</span>
-              )}
-            </Button>
+            <div className="pt-1">
+              <Button type="submit" disabled={isSubmitting || !isDirty}>
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  <span>Save Profile</span>
+                )}
+              </Button>
+            </div>
           </form>
         </Card>
 
         {/* Preferences */}
         <Card className="space-y-5 p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
               <Sliders className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
                 Preferences
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
@@ -303,7 +305,7 @@ export function SettingsPage() {
                     defaultCurrency: e.target.value as CurrencyCode,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -311,7 +313,7 @@ export function SettingsPage() {
                   </option>
                 ))}
               </select>
-              <p className="text-xs text-[var(--sw-text-secondary)]">
+              <p className="text-xs text-[var(--sw-text-muted)]">
                 Changes the currency symbol and formatting only; stored
                 transaction amounts are not converted.
               </p>
@@ -334,7 +336,7 @@ export function SettingsPage() {
                     dateFormat: e.target.value as DateFormatPattern,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_DATE_FORMATS.map((fmt) => (
                   <option key={fmt.pattern} value={fmt.pattern}>
@@ -369,7 +371,7 @@ export function SettingsPage() {
                         }))
                       }
                       aria-pressed={active}
-                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
+                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                         active
                           ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
                           : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
@@ -389,62 +391,86 @@ export function SettingsPage() {
                 Dashboard Sections
               </span>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm text-[var(--sw-text-primary)] cursor-pointer hover:bg-[var(--sw-surface-muted)]/50 transition-colors">
-                <span>Show Budget Overview</span>
-                <input
-                  type="checkbox"
-                  checked={prefsDraft.showBudgetOverview}
-                  onChange={(e) =>
-                    setPrefsDraft((prev) => ({
-                      ...prev,
-                      showBudgetOverview: e.target.checked,
-                    }))
-                  }
-                  className="h-4 w-4 rounded accent-[var(--sw-secondary)] dark:accent-[var(--sw-primary)] cursor-pointer"
-                />
+              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
+                <div>
+                  <span className="block font-medium text-[var(--sw-text-primary)]">
+                    Show Budget Overview
+                  </span>
+                  <span className="text-xs text-[var(--sw-text-muted)]">
+                    Display monthly pacing and category limits on the dashboard
+                  </span>
+                </div>
+                <span className="relative inline-flex shrink-0 items-center">
+                  <input
+                    type="checkbox"
+                    checked={prefsDraft.showBudgetOverview}
+                    onChange={(e) =>
+                      setPrefsDraft((prev) => ({
+                        ...prev,
+                        showBudgetOverview: e.target.checked,
+                      }))
+                    }
+                    className="peer sr-only"
+                  />
+                  <span className="h-6 w-11 rounded-full bg-[var(--sw-border-strong)]/40 transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
+                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-[var(--sw-bg)] shadow-xs transition-transform duration-150 peer-checked:translate-x-5 peer-checked:bg-[var(--sw-primary-ink)]" />
+                </span>
               </label>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm text-[var(--sw-text-primary)] cursor-pointer hover:bg-[var(--sw-surface-muted)]/50 transition-colors">
-                <span>Show Recent Transactions</span>
-                <input
-                  type="checkbox"
-                  checked={prefsDraft.showRecentTransactions}
-                  onChange={(e) =>
-                    setPrefsDraft((prev) => ({
-                      ...prev,
-                      showRecentTransactions: e.target.checked,
-                    }))
-                  }
-                  className="h-4 w-4 rounded accent-[var(--sw-secondary)] dark:accent-[var(--sw-primary)] cursor-pointer"
-                />
+              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
+                <div>
+                  <span className="block font-medium text-[var(--sw-text-primary)]">
+                    Show Recent Transactions
+                  </span>
+                  <span className="text-xs text-[var(--sw-text-muted)]">
+                    Display your latest 5 ledger entries on the dashboard
+                  </span>
+                </div>
+                <span className="relative inline-flex shrink-0 items-center">
+                  <input
+                    type="checkbox"
+                    checked={prefsDraft.showRecentTransactions}
+                    onChange={(e) =>
+                      setPrefsDraft((prev) => ({
+                        ...prev,
+                        showRecentTransactions: e.target.checked,
+                      }))
+                    }
+                    className="peer sr-only"
+                  />
+                  <span className="h-6 w-11 rounded-full bg-[var(--sw-border-strong)]/40 transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
+                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-[var(--sw-bg)] shadow-xs transition-transform duration-150 peer-checked:translate-x-5 peer-checked:bg-[var(--sw-primary-ink)]" />
+                </span>
               </label>
             </div>
 
-            <Button
-              type="button"
-              disabled={savingPrefs}
-              onClick={() => void handleSavePreferences()}
-            >
-              {savingPrefs ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  <span>Saving preferences...</span>
-                </>
-              ) : (
-                <span>Save Preferences</span>
-              )}
-            </Button>
+            <div className="pt-1">
+              <Button
+                type="button"
+                disabled={savingPrefs}
+                onClick={() => void handleSavePreferences()}
+              >
+                {savingPrefs ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    <span>Saving preferences...</span>
+                  </>
+                ) : (
+                  <span>Save Preferences</span>
+                )}
+              </Button>
+            </div>
           </div>
         </Card>
 
         {/* Account & Security */}
         <Card className="space-y-5 p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
               <Shield className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
                 Account &amp; Security
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
@@ -485,11 +511,11 @@ export function SettingsPage() {
         {/* Danger Zone */}
         <Card className="space-y-5 border-[var(--sw-expense)]/30 p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
               <AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
                 Danger Zone
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">

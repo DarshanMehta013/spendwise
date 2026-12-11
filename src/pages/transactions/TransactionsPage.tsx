@@ -42,6 +42,11 @@ export function TransactionsPage() {
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [summary, setSummary] = useState({
+    totalIn: 0,
+    totalOut: 0,
+    net: 0,
+  });
   const [page, setPage] = useState(1);
   const [filters, setFilters] =
     useState<TransactionFiltersState>(INITIAL_FILTERS);
@@ -62,12 +67,17 @@ export function TransactionsPage() {
     setIsLoading(true);
     setLoadError(null);
 
-    const { data, error } = await listTransactions({
-      userId: user.id,
-      page,
-      pageSize: PAGE_SIZE,
-      filters,
-    });
+    const [paginatedResult, summaryResult] = await Promise.all([
+      listTransactions({
+        userId: user.id,
+        page,
+        pageSize: PAGE_SIZE,
+        filters,
+      }),
+      listFilteredTransactionsForExport(user.id, filters),
+    ]);
+
+    const { data, error } = paginatedResult;
 
     if (error || !data) {
       setLoadError(error ?? 'Unable to load transactions.');
@@ -75,8 +85,24 @@ export function TransactionsPage() {
       return;
     }
 
+    const summaryItems = summaryResult.data ?? data.items;
+    let totalIn = 0;
+    let totalOut = 0;
+    for (const item of summaryItems) {
+      if (item.type === 'income') {
+        totalIn += item.amount;
+      } else {
+        totalOut += item.amount;
+      }
+    }
+
     setTransactions(data.items);
     setTotalCount(data.totalCount);
+    setSummary({
+      totalIn,
+      totalOut,
+      net: totalIn - totalOut,
+    });
     setIsLoading(false);
   }, [user, page, filters]);
 
@@ -221,12 +247,12 @@ export function TransactionsPage() {
       transition={{ duration: 0.22 }}
       className="space-y-6"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
             Transactions
           </h1>
-          <p className="text-sm text-[var(--sw-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
             Search, filter, sort, and export your income and expenses.
           </p>
         </div>
@@ -235,6 +261,7 @@ export function TransactionsPage() {
           <Button
             type="button"
             variant="outline"
+            size="md"
             disabled={isLoading || isExporting || totalCount === 0}
             onClick={() => void handleExportCsv()}
           >
@@ -246,20 +273,82 @@ export function TransactionsPage() {
             <span>{isExporting ? 'Exporting...' : 'Export CSV'}</span>
           </Button>
 
-          <Button type="button" onClick={openAddModal}>
+          <Button type="button" size="md" onClick={openAddModal}>
             <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Add Transaction</span>
           </Button>
         </div>
       </div>
 
-      <Card variant="muted" className="p-4 sm:p-5">
+      <Card className="p-4 sm:p-5">
         <TransactionFilters
           filters={filters}
           onChange={handleFiltersChange}
           onReset={handleResetFilters}
         />
       </Card>
+
+      {/* Dynamic Filtered Summary Strip */}
+      <div
+        aria-label="Filtered transaction summary"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+      >
+        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+          <p className="text-xs font-medium text-[var(--sw-text-muted)]">Count</p>
+          {isLoading ? (
+            <div className="mt-1.5 h-6 w-16 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
+          ) : (
+            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)] sw-tabular">
+              {totalCount}
+            </p>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+          <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total In</p>
+          {isLoading ? (
+            <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
+          ) : (
+            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-income)] sw-tabular">
+              +{formatCurrency(summary.totalIn)}
+            </p>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+          <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total Out</p>
+          {isLoading ? (
+            <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
+          ) : (
+            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-expense)] sw-tabular">
+              -{formatCurrency(summary.totalOut)}
+            </p>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+          <p className="text-xs font-medium text-[var(--sw-text-muted)]">Net</p>
+          {isLoading ? (
+            <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
+          ) : (
+            <p
+              className={`mt-1 font-display text-lg font-bold tracking-tight sw-tabular ${
+                summary.net > 0
+                  ? 'text-[var(--sw-income)]'
+                  : summary.net < 0
+                    ? 'text-[var(--sw-expense)]'
+                    : 'text-[var(--sw-text-primary)]'
+              }`}
+            >
+              {summary.net > 0
+                ? `+${formatCurrency(summary.net)}`
+                : summary.net < 0
+                  ? `-${formatCurrency(Math.abs(summary.net))}`
+                  : formatCurrency(0)}
+            </p>
+          )}
+        </div>
+      </div>
 
       <TransactionList
         transactions={transactions}

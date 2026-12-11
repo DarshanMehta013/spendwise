@@ -58,7 +58,7 @@ export function TransactionList({
   if (isLoading) {
     return (
       <Card
-        className="space-y-3 p-5 sm:p-6"
+        className="space-y-3 p-4 sm:p-6"
         aria-busy="true"
         aria-label="Loading transactions"
       >
@@ -86,7 +86,7 @@ export function TransactionList({
           variant="outline"
           size="sm"
           onClick={onRetry}
-          className="mt-4"
+          className="mt-5"
         >
           <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           <span>Try Again</span>
@@ -98,7 +98,7 @@ export function TransactionList({
   if (transactions.length === 0) {
     return (
       <Card className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
           <CreditCard className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
         </div>
         <h2 className="font-display text-lg font-bold text-[var(--sw-text-primary)]">
@@ -146,7 +146,7 @@ export function TransactionList({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-surface-muted)] text-xs font-semibold text-[var(--sw-text-secondary)]">
+              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-surface-muted)]/70 text-xs font-semibold uppercase tracking-wider text-[var(--sw-text-muted)]">
                 <th className="px-5 py-3.5 font-semibold">Name / Note</th>
                 <th className="px-5 py-3.5 font-semibold">Category</th>
                 <th className="px-5 py-3.5 font-semibold">Date</th>
@@ -161,7 +161,7 @@ export function TransactionList({
                 return (
                   <tr
                     key={tx.id}
-                    className="transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/60"
+                    className="transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:bg-[var(--sw-surface-muted)]/50"
                   >
                     <td className="max-w-xs truncate px-5 py-3.5 font-medium text-[var(--sw-text-primary)]">
                       {tx.note || (
@@ -173,7 +173,7 @@ export function TransactionList({
                     <td className="px-5 py-3.5">
                       <Badge tone="neutral">{tx.category}</Badge>
                     </td>
-                    <td className="px-5 py-3.5 whitespace-nowrap tabular-nums text-[var(--sw-text-secondary)]">
+                    <td className="px-5 py-3.5 whitespace-nowrap sw-tabular text-[var(--sw-text-secondary)]">
                       {formatDate(tx.transactionDate)}
                     </td>
                     <td className="px-5 py-3.5">
@@ -185,7 +185,7 @@ export function TransactionList({
                       </Badge>
                     </td>
                     <td
-                      className={`px-5 py-3.5 text-right font-semibold tabular-nums whitespace-nowrap ${
+                      className={`px-5 py-3.5 text-right font-semibold sw-tabular whitespace-nowrap ${
                         isIncome
                           ? 'text-[var(--sw-income)]'
                           : 'text-[var(--sw-text-primary)]'
@@ -202,6 +202,7 @@ export function TransactionList({
                           size="sm"
                           aria-label={`Edit ${tx.note || tx.category}`}
                           onClick={() => onEdit(tx)}
+                          className="h-8 w-8 p-0"
                         >
                           <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                         </Button>
@@ -210,7 +211,7 @@ export function TransactionList({
                           variant="ghost"
                           size="sm"
                           aria-label={`Delete ${tx.note || tx.category}`}
-                          className="text-[var(--sw-expense)] hover:text-[var(--sw-expense)]"
+                          className="h-8 w-8 p-0 text-[var(--sw-expense)] hover:bg-[var(--sw-expense-soft)] hover:text-[var(--sw-expense)]"
                           onClick={() => onDelete(tx)}
                         >
                           <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -227,7 +228,7 @@ export function TransactionList({
 
       {/* Pagination */}
       <div className="flex flex-col items-center justify-between gap-3 pt-1 text-xs text-[var(--sw-text-secondary)] sm:flex-row">
-        <p className="tabular-nums">
+        <p className="sw-tabular">
           Showing <span className="font-semibold text-[var(--sw-text-primary)]">{startItem}</span>
           –<span className="font-semibold text-[var(--sw-text-primary)]">{endItem}</span> of{' '}
           <span className="font-semibold text-[var(--sw-text-primary)]">{totalCount}</span>{' '}
@@ -245,7 +246,7 @@ export function TransactionList({
             <ChevronLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Previous</span>
           </Button>
-          <span className="px-2 font-medium tabular-nums text-[var(--sw-text-primary)]">
+          <span className="px-2 font-medium sw-tabular text-[var(--sw-text-primary)]">
             Page {page} of {totalPages}
           </span>
           <Button

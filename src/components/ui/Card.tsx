@@ -10,7 +10,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Flat surface container with 1px hairline border, muted sage variant, and optional glassmorphism.
+ * Flat surface container with 1px hairline border, muted variant, and optional glassmorphism.
  */
 export function Card({
   glass = false,
@@ -20,10 +20,10 @@ export function Card({
   ...props
 }: CardProps) {
   const surfaceClass = glass
-    ? 'sw-glass rounded-[var(--sw-radius-lg)]'
+    ? 'sw-glass rounded-2xl'
     : variant === 'muted'
-      ? 'sw-card-muted'
-      : 'sw-card';
+      ? 'sw-card-muted rounded-2xl'
+      : 'sw-card rounded-2xl';
 
   return (
     <div

@@ -106,6 +106,28 @@ export function SignupPage() {
       subtitle="Start managing your finances with clarity"
     >
       <div className="space-y-5">
+        <div
+          role="tablist"
+          aria-label="Authentication mode"
+          className="grid grid-cols-2 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
+        >
+          <Link
+            to="/login"
+            role="tab"
+            aria-selected="false"
+            className="flex h-9 items-center justify-center rounded-full text-sm font-medium text-[var(--sw-text-secondary)] transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
+          >
+            Sign In
+          </Link>
+          <span
+            role="tab"
+            aria-selected="true"
+            className="flex h-9 items-center justify-center rounded-full bg-[var(--sw-bg)] text-sm font-semibold text-[var(--sw-text-primary)]"
+          >
+            Create Account
+          </span>
+        </div>
+
         <Button
           type="button"
           variant="outline"
@@ -253,7 +275,7 @@ export function SignupPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
           >
             Sign in
           </Link>

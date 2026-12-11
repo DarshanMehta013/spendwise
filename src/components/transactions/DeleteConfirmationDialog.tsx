@@ -30,7 +30,7 @@ export function DeleteConfirmationDialog({
       maxWidthClass="max-w-md"
     >
       <div className="space-y-5">
-        <div className="flex items-start gap-3 rounded-[var(--sw-radius-md)] border border-[var(--sw-expense)]/25 bg-[var(--sw-expense-soft)] p-3.5 text-sm text-[var(--sw-text-primary)]">
+        <div className="flex items-start gap-3 rounded-xl border border-[var(--sw-expense)]/25 bg-[var(--sw-expense-soft)] p-3.5 text-sm text-[var(--sw-text-primary)]">
           <AlertTriangle
             className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sw-expense)]"
             strokeWidth={1.75}

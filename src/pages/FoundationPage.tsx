@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import {
+  ArrowLeft,
   CheckCircle2,
   Layers,
   Lock,
@@ -12,28 +14,28 @@ import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const COLOR_TOKENS = [
-  { name: 'Primary Lime', hex: '#9FE870', swatchClass: 'bg-[var(--sw-primary)]' },
-  { name: 'Forest Ink', hex: '#163300', swatchClass: 'bg-[var(--sw-secondary)]' },
+  { name: 'Primary', hex: '#09090B', swatchClass: 'bg-[var(--sw-primary)]' },
+  { name: 'Accent Indigo', hex: '#4F39F6', swatchClass: 'bg-[var(--sw-accent)]' },
   {
     name: 'Canvas',
-    hex: '#F7F9F5',
+    hex: '#FFFFFF',
     swatchClass: 'bg-[var(--sw-bg)] border border-[var(--sw-border-strong)]',
   },
   {
     name: 'Surface',
-    hex: '#FFFFFF',
+    hex: '#F9FAFB',
     swatchClass: 'bg-[var(--sw-surface)] border border-[var(--sw-border-strong)]',
   },
   {
-    name: 'Muted Sage',
-    hex: '#ECEFEA',
+    name: 'Surface Muted',
+    hex: '#F3F4F6',
     swatchClass: 'bg-[var(--sw-surface-muted)] border border-[var(--sw-border)]',
   },
-  { name: 'Primary Text', hex: '#0E0F0C', swatchClass: 'bg-[var(--sw-text-primary)]' },
-  { name: 'Income', hex: '#137333', swatchClass: 'bg-[var(--sw-income)]' },
-  { name: 'Warning', hex: '#9A4D00', swatchClass: 'bg-[var(--sw-warning)]' },
-  { name: 'Expense', hex: '#C82829', swatchClass: 'bg-[var(--sw-expense)]' },
-  { name: 'Info', hex: '#1459B3', swatchClass: 'bg-[var(--sw-info)]' },
+  { name: 'Primary Text', hex: '#09090B', swatchClass: 'bg-[var(--sw-text-primary)]' },
+  { name: 'Income', hex: '#047857', swatchClass: 'bg-[var(--sw-income)]' },
+  { name: 'Warning', hex: '#B45309', swatchClass: 'bg-[var(--sw-warning)]' },
+  { name: 'Expense', hex: '#C81E1E', swatchClass: 'bg-[var(--sw-expense)]' },
+  { name: 'Info', hex: '#1D4ED8', swatchClass: 'bg-[var(--sw-info)]' },
 ];
 
 const ROADMAP_PHASES = [
@@ -42,25 +44,35 @@ const ROADMAP_PHASES = [
   { phase: 'Phase 2', title: 'Accounts & Categories', status: 'Complete' },
   { phase: 'Phase 3', title: 'Transactions Engine', status: 'Complete' },
   { phase: 'Phase 4', title: 'Budgets & Alerts', status: 'Complete' },
-  { phase: 'Phase 5', title: 'Wise Design DNA & Analytics', status: 'Active' },
+  { phase: 'Phase 5', title: 'Polar Design DNA & Analytics', status: 'Active' },
 ];
 
 /**
- * Design system and architecture reference view using Wise Design DNA tokens
+ * Design system and architecture reference view using Polar Design DNA tokens
  * and synced with ThemeContext.
  */
 export function FoundationPage() {
   return (
     <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] transition-colors duration-150">
-      <header className="sticky top-0 z-10 sw-glass">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <Logo to="/" showSubtitle className="shrink-0 whitespace-nowrap" />
+      <header className="sticky top-0 z-10 border-b border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <Link
+              to="/"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3 py-1.5 text-xs font-medium text-[var(--sw-text-secondary)] transition-colors duration-150 hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] sm:text-sm"
+            >
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span className="hidden sm:inline">Back to home</span>
+              <span className="sm:hidden">Home</span>
+            </Link>
+            <Logo to="/" className="shrink-0 whitespace-nowrap" />
+          </div>
 
-          <div className="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
             <Badge tone="primary" className="hidden sm:inline-flex">
-              Wise Design DNA
+              Polar Design DNA
             </Badge>
-            <ThemeToggle />
+            <ThemeToggle compact />
           </div>
         </div>
       </header>
@@ -72,7 +84,7 @@ export function FoundationPage() {
             SpendWise Foundation
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--sw-text-secondary)]">
-            Built on Wise-inspired high-contrast flat surfaces, Plus Jakarta Sans
+            Built on Polar-inspired high-contrast flat surfaces, Plus Jakarta Sans
             display typography, Inter tabular numerals, strict TypeScript, and
             PostgreSQL Row Level Security.
           </p>
@@ -80,7 +92,7 @@ export function FoundationPage() {
 
         <section className="grid gap-6 md:grid-cols-3">
           <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
               <Layers className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h2 className="text-base font-semibold">Modular Architecture</h2>
@@ -114,27 +126,27 @@ export function FoundationPage() {
         </section>
 
         <section className="grid gap-6 lg:grid-cols-2">
-          <Card>
+          <Card className="min-w-0">
             <div className="mb-4 flex items-center gap-2">
               <Palette
-                className="h-5 w-5 text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
+                className="h-5 w-5 shrink-0 text-[var(--sw-accent)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
               <h2 className="text-lg font-semibold">Design Tokens</h2>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {COLOR_TOKENS.map((token) => (
                 <div
                   key={token.name}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--sw-border)] p-3"
+                  className="flex min-w-0 items-center gap-3 rounded-xl border border-[var(--sw-border)] p-3"
                 >
                   <span
                     className={`h-8 w-8 shrink-0 rounded-lg ${token.swatchClass}`}
                   />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold">{token.name}</p>
-                    <p className="font-mono text-xs tabular-nums text-[var(--sw-text-muted)]">
+                    <p className="sw-tabular font-mono text-xs text-[var(--sw-text-muted)]">
                       {token.hex}
                     </p>
                   </div>
@@ -143,10 +155,10 @@ export function FoundationPage() {
             </div>
           </Card>
 
-          <Card variant="muted">
+          <Card variant="muted" className="min-w-0">
             <div className="mb-4 flex items-center gap-2">
               <Lock
-                className="h-5 w-5 text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
+                className="h-5 w-5 shrink-0 text-[var(--sw-accent)]"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -156,26 +168,29 @@ export function FoundationPage() {
               {ROADMAP_PHASES.map((item) => (
                 <li
                   key={item.phase}
-                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-sm"
+                  className="flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-sm"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <CheckCircle2
                       className={`h-4 w-4 shrink-0 ${
                         item.status === 'Complete'
                           ? 'text-[var(--sw-income)]'
-                          : 'text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]'
+                          : 'text-[var(--sw-accent)]'
                       }`}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
-                    <span className="shrink-0 font-semibold tabular-nums">
+                    <span className="sw-tabular shrink-0 font-semibold">
                       {item.phase}
                     </span>
                     <span className="truncate text-[var(--sw-text-secondary)]">
                       {item.title}
                     </span>
                   </div>
-                  <Badge tone={item.status === 'Complete' ? 'income' : 'primary'}>
+                  <Badge
+                    tone={item.status === 'Complete' ? 'income' : 'primary'}
+                    className="shrink-0"
+                  >
                     {item.status}
                   </Badge>
                 </li>
