@@ -1,5 +1,4 @@
 import {
-  CartesianGrid,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -48,11 +47,6 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
             data={data}
             margin={{ top: 10, right: 12, left: -10, bottom: 0 }}
           >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="var(--sw-chart-grid)"
-              vertical={false}
-            />
             <XAxis
               dataKey="month"
               tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
@@ -79,7 +73,9 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
                 borderColor: 'var(--sw-border)',
                 color: 'var(--sw-text-primary)',
                 borderRadius: '0.75rem',
+                boxShadow: 'var(--sw-shadow-popover)',
                 fontSize: '12px',
+                fontVariantNumeric: 'tabular-nums',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
               labelStyle={{ color: 'var(--sw-text-secondary)' }}

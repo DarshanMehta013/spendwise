@@ -177,24 +177,26 @@ export function SettingsPage() {
       className="space-y-6"
     >
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
           Settings
         </h1>
-        <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
           Manage your profile, currency, date format, theme, and account
           security.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Profile Settings */}
+        {/* Profile */}
         <Card className="p-6">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]">
-              <User className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+              <User className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold">Profile Settings</h2>
+              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+                Profile
+              </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
                 Update your display name and profile avatar
               </p>
@@ -206,23 +208,25 @@ export function SettingsPage() {
             noValidate
             className="space-y-4"
           >
-            <div className="flex items-center gap-4 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-3.5">
+            <div className="flex items-center gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-3.5">
               {watchedAvatarUrl ? (
                 <img
                   src={watchedAvatarUrl}
                   alt={watchedName}
                   loading="lazy"
                   decoding="async"
-                  className="h-14 w-14 shrink-0 rounded-2xl object-cover border border-[var(--sw-border)]"
+                  className="h-14 w-14 shrink-0 rounded-full border border-[var(--sw-border)] object-cover"
                 />
               ) : (
-                <div className="sw-gradient-brand flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-[#FCF1E9] shadow-sm">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[var(--sw-secondary)] font-display text-lg font-bold text-[var(--sw-secondary-ink)]">
                   {initials || 'SW'}
                 </div>
               )}
               <div className="min-w-0">
-                <p className="text-[0.875rem] font-semibold truncate">{watchedName}</p>
-                <p className="text-xs text-[var(--sw-text-secondary)] truncate">
+                <p className="truncate text-sm font-semibold text-[var(--sw-text-primary)]">
+                  {watchedName}
+                </p>
+                <p className="truncate text-xs text-[var(--sw-text-secondary)]">
                   {profile?.email ?? user?.email ?? ''}
                 </p>
               </div>
@@ -265,14 +269,16 @@ export function SettingsPage() {
           </form>
         </Card>
 
-        {/* Application & Dashboard Preferences */}
-        <Card className="p-6 space-y-5">
+        {/* Preferences */}
+        <Card className="space-y-5 p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
-              <Sliders className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
+              <Sliders className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold">Preferences</h2>
+              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+                Preferences
+              </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
                 Currency display, date formatting, theme, and dashboard layout
               </p>
@@ -284,7 +290,7 @@ export function SettingsPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="pref-currency"
-                className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+                className="block text-sm font-semibold text-[var(--sw-text-primary)]"
               >
                 Display Currency
               </label>
@@ -297,7 +303,7 @@ export function SettingsPage() {
                     defaultCurrency: e.target.value as CurrencyCode,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -315,7 +321,7 @@ export function SettingsPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="pref-date-format"
-                className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+                className="block text-sm font-semibold text-[var(--sw-text-primary)]"
               >
                 Date Format
               </label>
@@ -328,7 +334,7 @@ export function SettingsPage() {
                     dateFormat: e.target.value as DateFormatPattern,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_DATE_FORMATS.map((fmt) => (
                   <option key={fmt.pattern} value={fmt.pattern}>
@@ -340,11 +346,15 @@ export function SettingsPage() {
 
             {/* Theme Preference */}
             <div className="space-y-1.5">
-              <span className="flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
-                <Palette className="h-4 w-4 text-[var(--sw-primary)]" aria-hidden="true" />
+              <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--sw-text-primary)]">
+                <Palette
+                  className="h-4 w-4 text-[var(--sw-text-secondary)]"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <span>Theme</span>
               </span>
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
+              <div className="grid grid-cols-3 gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
                 {themeOptions.map((opt) => {
                   const Icon = opt.icon;
                   const active = prefsDraft.themePreference === opt.value;
@@ -359,13 +369,13 @@ export function SettingsPage() {
                         }))
                       }
                       aria-pressed={active}
-                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                         active
-                          ? 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-xs'
+                          ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
                           : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                       <span>{opt.label}</span>
                     </button>
                   );
@@ -375,11 +385,11 @@ export function SettingsPage() {
 
             {/* Dashboard Preferences */}
             <div className="space-y-2.5 pt-1">
-              <span className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
+              <span className="block text-sm font-semibold text-[var(--sw-text-primary)]">
                 Dashboard Sections
               </span>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem] cursor-pointer">
+              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm text-[var(--sw-text-primary)] cursor-pointer hover:bg-[var(--sw-surface-muted)]/50 transition-colors">
                 <span>Show Budget Overview</span>
                 <input
                   type="checkbox"
@@ -390,11 +400,11 @@ export function SettingsPage() {
                       showBudgetOverview: e.target.checked,
                     }))
                   }
-                  className="h-4 w-4 accent-primary rounded cursor-pointer"
+                  className="h-4 w-4 rounded accent-[var(--sw-secondary)] dark:accent-[var(--sw-primary)] cursor-pointer"
                 />
               </label>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem] cursor-pointer">
+              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm text-[var(--sw-text-primary)] cursor-pointer hover:bg-[var(--sw-surface-muted)]/50 transition-colors">
                 <span>Show Recent Transactions</span>
                 <input
                   type="checkbox"
@@ -405,7 +415,7 @@ export function SettingsPage() {
                       showRecentTransactions: e.target.checked,
                     }))
                   }
-                  className="h-4 w-4 accent-primary rounded cursor-pointer"
+                  className="h-4 w-4 rounded accent-[var(--sw-secondary)] dark:accent-[var(--sw-primary)] cursor-pointer"
                 />
               </label>
             </div>
@@ -427,14 +437,16 @@ export function SettingsPage() {
           </div>
         </Card>
 
-        {/* Account Management */}
-        <Card variant="muted" className="p-6 lg:col-span-2 space-y-5">
+        {/* Account & Security */}
+        <Card className="space-y-5 p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
-              <Shield className="h-5 w-5" aria-hidden="true" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
+              <Shield className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base font-semibold">Account Management</h2>
+              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+                Account &amp; Security
+              </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
                 Signed in as {user?.email}
               </p>
@@ -451,7 +463,7 @@ export function SettingsPage() {
               {sendingReset ? (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               ) : (
-                <KeyRound className="h-4 w-4" aria-hidden="true" />
+                <KeyRound className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               )}
               <span>
                 {sendingReset ? 'Sending reset link...' : 'Send Password Reset'}
@@ -464,10 +476,29 @@ export function SettingsPage() {
               disabled={signingOut}
               onClick={() => void handleSignOut()}
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
             </Button>
+          </div>
+        </Card>
 
+        {/* Danger Zone */}
+        <Card className="space-y-5 border-[var(--sw-expense)]/30 p-6">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
+              <AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base font-semibold text-[var(--sw-text-primary)]">
+                Danger Zone
+              </h2>
+              <p className="text-xs text-[var(--sw-text-secondary)]">
+                Permanently delete your account and all associated financial data.
+              </p>
+            </div>
+          </div>
+
+          <div>
             <Button
               type="button"
               variant="danger"
@@ -476,7 +507,7 @@ export function SettingsPage() {
                 setDeleteModalOpen(true);
               }}
             >
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              <Trash2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Delete Account</span>
             </Button>
           </div>
@@ -493,9 +524,10 @@ export function SettingsPage() {
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-xl border border-danger/25 bg-[var(--sw-danger-soft)] p-3.5 text-xs sm:text-[0.875rem] text-[var(--sw-text-primary)]">
+          <div className="flex items-start gap-3 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3.5 text-xs text-[var(--sw-text-primary)] sm:text-sm">
             <AlertTriangle
-              className="mt-0.5 h-5 w-5 shrink-0 text-danger"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sw-expense)]"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
             <p className="leading-relaxed">

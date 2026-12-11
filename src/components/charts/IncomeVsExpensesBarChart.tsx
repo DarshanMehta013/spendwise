@@ -1,7 +1,6 @@
 import {
   Bar,
   BarChart,
-  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -50,11 +49,6 @@ export function IncomeVsExpensesBarChart({
             margin={{ top: 10, right: 12, left: -10, bottom: 0 }}
             barGap={6}
           >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="var(--sw-chart-grid)"
-              vertical={false}
-            />
             <XAxis
               dataKey="month"
               tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
@@ -71,7 +65,7 @@ export function IncomeVsExpensesBarChart({
               }}
             />
             <Tooltip
-              cursor={{ fill: 'var(--sw-chart-grid)' }}
+              cursor={{ fill: 'var(--sw-surface-muted)' }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
                 name,
@@ -81,7 +75,9 @@ export function IncomeVsExpensesBarChart({
                 borderColor: 'var(--sw-border)',
                 color: 'var(--sw-text-primary)',
                 borderRadius: '0.75rem',
+                boxShadow: 'var(--sw-shadow-popover)',
                 fontSize: '12px',
+                fontVariantNumeric: 'tabular-nums',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
               labelStyle={{ color: 'var(--sw-text-secondary)' }}

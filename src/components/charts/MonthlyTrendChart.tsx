@@ -1,7 +1,6 @@
 import {
   Area,
   AreaChart,
-  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -57,11 +56,6 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
                 <stop offset="95%" stopColor="var(--sw-chart-expense)" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="var(--sw-chart-grid)"
-              vertical={false}
-            />
             <XAxis
               dataKey="month"
               tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
@@ -88,7 +82,9 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
                 borderColor: 'var(--sw-border)',
                 color: 'var(--sw-text-primary)',
                 borderRadius: '0.75rem',
+                boxShadow: 'var(--sw-shadow-popover)',
                 fontSize: '12px',
+                fontVariantNumeric: 'tabular-nums',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
               labelStyle={{ color: 'var(--sw-text-secondary)' }}
