@@ -10,7 +10,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Reusable surface container with SpendWise elevation, muted neutral variant, and optional glassmorphism.
+ * Flat surface container with 1px hairline border, muted sage variant, and optional glassmorphism.
  */
 export function Card({
   glass = false,

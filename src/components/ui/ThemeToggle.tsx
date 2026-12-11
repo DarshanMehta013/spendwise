@@ -29,7 +29,7 @@ export function ThemeToggle({ compact = false }: ThemeToggleProps) {
         </>
       ) : (
         <>
-          <Moon className="h-4 w-4 text-[var(--sw-primary)]" aria-hidden="true" />
+          <Moon className="h-4 w-4 text-[var(--sw-text-primary)]" aria-hidden="true" />
           {!compact && <span>Dark</span>}
         </>
       )}

@@ -10,7 +10,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 /**
- * Accessible form input with label, icon slots, and inline validation error display.
+ * Accessible form input with label, icon slots, 16px text floor, and inline validation states.
  */
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   (
@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+            className="block text-sm font-semibold text-[var(--sw-text-primary)]"
           >
             {label}
           </label>
@@ -43,7 +43,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="pointer-events-none absolute left-3.5 text-[var(--sw-text-secondary)]">
+            <span className="pointer-events-none absolute left-3.5 text-[var(--sw-text-muted)]">
               {leftIcon}
             </span>
           )}
@@ -53,12 +53,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId ?? hintId}
             className={cn(
-              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 transition-colors focus:border-[var(--sw-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-primary)]/20 disabled:cursor-not-allowed disabled:opacity-50',
+              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
               leftIcon && 'pl-10',
               rightElement && 'pr-10',
               error
-                ? 'border-[var(--sw-danger)] focus:border-[var(--sw-danger)] focus:ring-[var(--sw-danger)]/20'
-                : 'border-[var(--sw-border-strong)]',
+                ? 'border-[var(--sw-expense)] focus:border-[var(--sw-expense)] focus:ring-[var(--sw-expense)]/20'
+                : 'border-[var(--sw-border-strong)] focus:border-[var(--sw-focus-ring)] focus:ring-[var(--sw-focus-ring)]/20',
               className,
             )}
             {...props}
@@ -71,11 +71,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <p id={errorId} role="alert" className="text-xs font-medium text-[var(--sw-danger)]">
+          <p id={errorId} role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
             {error}
           </p>
         ) : hint ? (
-          <p id={hintId} className="text-xs text-[var(--sw-text-secondary)]">
+          <p id={hintId} className="text-xs text-[var(--sw-text-muted)]">
             {hint}
           </p>
         ) : null}

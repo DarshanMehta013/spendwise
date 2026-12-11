@@ -1,7 +1,16 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 
-type BadgeTone = 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'neutral';
+type BadgeTone =
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'income'
+  | 'warning'
+  | 'danger'
+  | 'expense'
+  | 'info'
+  | 'neutral';
 
 interface BadgeProps {
   tone?: BadgeTone;
@@ -11,13 +20,17 @@ interface BadgeProps {
 
 const toneClasses: Record<BadgeTone, string> = {
   primary:
-    'bg-[var(--sw-primary-soft)] text-[var(--sw-primary-hover)] dark:text-[var(--sw-primary)]',
-  secondary: 'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]',
-  success: 'bg-[var(--sw-success-soft)] text-[var(--sw-success)]',
+    'bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]',
+  secondary:
+    'bg-[var(--sw-secondary)] text-[var(--sw-secondary-ink)]',
+  success: 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]',
+  income: 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]',
   warning: 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]',
-  danger: 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]',
+  danger: 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]',
+  expense: 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]',
+  info: 'bg-[var(--sw-info-soft)] text-[var(--sw-info)]',
   neutral:
-    'bg-black/5 text-[var(--sw-text-secondary)] dark:bg-white/10 dark:text-[var(--sw-text-secondary)]',
+    'bg-[var(--sw-surface-muted)] text-[var(--sw-text-secondary)]',
 };
 
 /**
@@ -27,7 +40,7 @@ export function Badge({ tone = 'neutral', children, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium',
+        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5',
         toneClasses[tone],
         className,
       )}

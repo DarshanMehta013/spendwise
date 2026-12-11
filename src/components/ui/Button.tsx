@@ -12,25 +12,25 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--sw-primary)] text-[#FCF1E9] hover:bg-[var(--sw-primary-hover)] shadow-sm shadow-[var(--sw-primary)]/20',
+    'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)] hover:bg-[var(--sw-primary-hover)]',
   secondary:
-    'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)] border border-[var(--sw-secondary)]/40 hover:bg-[var(--sw-secondary)]/35 shadow-sm',
+    'bg-[var(--sw-secondary)] text-[var(--sw-secondary-ink)] hover:bg-[var(--sw-secondary-hover)]',
   outline:
-    'border border-[var(--sw-border-strong)] bg-transparent text-[var(--sw-text-primary)] hover:bg-[var(--sw-primary-soft)]/50',
+    'border border-[var(--sw-border-strong)] bg-transparent text-[var(--sw-text-primary)] hover:bg-[var(--sw-surface-muted)]',
   ghost:
-    'bg-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] hover:bg-[var(--sw-primary-soft)]/50',
+    'bg-transparent text-[var(--sw-text-secondary)] hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)]',
   danger:
-    'bg-[var(--sw-danger)] text-white hover:opacity-90 shadow-sm shadow-[var(--sw-danger)]/20',
+    'bg-[var(--sw-expense)] text-white hover:opacity-90',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs rounded-lg gap-1.5',
-  md: 'h-10 px-4 text-[0.875rem] rounded-xl gap-2',
-  lg: 'h-11 px-5 text-[1rem] rounded-xl gap-2',
+  sm: 'h-9 px-4 text-sm gap-1.5',
+  md: 'h-11 px-5 text-sm gap-2',
+  lg: 'h-12 px-6 text-base gap-2',
 };
 
 /**
- * Reusable foundation button component aligned with SpendWise design tokens.
+ * Reusable pill button component aligned with Wise Design DNA tokens.
  */
 export function Button({
   variant = 'primary',
@@ -44,7 +44,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+        'inline-flex items-center justify-center rounded-full font-semibold shadow-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
         variantClasses[variant],
         sizeClasses[size],
         className,

@@ -16,7 +16,7 @@ interface StatCardProps {
 }
 
 /**
- * KPI summary card for financial metrics.
+ * KPI summary card for financial metrics with tabular numerals.
  */
 export function StatCard({
   label,
@@ -26,31 +26,31 @@ export function StatCard({
   deltaLabel,
   deltaTone = 'neutral',
   icon,
-  iconBgClass = 'bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]',
+  iconBgClass = 'bg-[var(--sw-surface-muted)] text-[var(--sw-text-primary)]',
   isPlaceholder = false,
 }: StatCardProps) {
   return (
-    <Card className="p-5 hover:-translate-y-0.5">
+    <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <p className="font-body text-xs font-medium uppercase tracking-wider text-[var(--sw-text-secondary)]">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-body text-sm font-medium text-[var(--sw-text-secondary)]">
               {label}
             </p>
             {isPlaceholder && (
-              <Badge tone="neutral" className="font-body text-[10px] px-1.5 py-0">
+              <Badge tone="neutral" className="px-2 py-0 text-xs">
                 Sample
               </Badge>
             )}
           </div>
-          <p className="mt-2 font-body text-2xl font-bold tracking-tight tabular-nums text-[var(--sw-text-primary)] truncate">
+          <p className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums text-[var(--sw-text-primary)]">
             {value}
           </p>
         </div>
 
         <div
           className={cn(
-            'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
+            'flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
             iconBgClass,
           )}
         >
@@ -59,18 +59,18 @@ export function StatCard({
       </div>
 
       {delta ? (
-        <div className="mt-3 flex items-center gap-2 font-body">
-          <Badge tone={deltaTone} className="font-body tabular-nums">
+        <div className="mt-3 flex flex-wrap items-center gap-2 font-body">
+          <Badge tone={deltaTone} className="tabular-nums">
             {delta}
           </Badge>
           {deltaLabel && (
-            <span className="text-xs text-[var(--sw-text-secondary)]">
+            <span className="text-xs text-[var(--sw-text-muted)]">
               {deltaLabel}
             </span>
           )}
         </div>
       ) : subtitle ? (
-        <p className="mt-3 font-body text-xs text-[var(--sw-text-secondary)] truncate">
+        <p className="mt-3 font-body text-xs leading-relaxed text-[var(--sw-text-secondary)]">
           {subtitle}
         </p>
       ) : null}
