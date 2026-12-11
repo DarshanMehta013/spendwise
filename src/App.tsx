@@ -5,11 +5,8 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/auth/PublicOnlyRoute';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 
-const LoginPage = lazy(() =>
-  import('@/pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })),
-);
-const SignupPage = lazy(() =>
-  import('@/pages/auth/SignupPage').then((m) => ({ default: m.SignupPage })),
+const AuthPage = lazy(() =>
+  import('@/pages/auth/AuthPage').then((m) => ({ default: m.AuthPage })),
 );
 const ForgotPasswordPage = lazy(() =>
   import('@/pages/auth/ForgotPasswordPage').then((m) => ({
@@ -61,9 +58,9 @@ export function App() {
 
         {/* Public-only auth routes (redirect authenticated users to /dashboard) */}
         <Route element={<PublicOnlyRoute />}>
-          <Route path="/" element={<LoginPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<SignupPage />} />
+          <Route path="/" element={<AuthPage />} />
+          <Route path="/login" element={<AuthPage />} />
+          <Route path="/register" element={<AuthPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         </Route>
 

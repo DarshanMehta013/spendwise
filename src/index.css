@@ -110,30 +110,32 @@
   }
 }
 
-/* Polar Flat & Hairline Utility Classes */
+/* Neo-Brutalist Surface & Utility Classes */
 .sw-glass {
   background-color: var(--sw-surface-elevated);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--sw-border);
-  box-shadow: var(--sw-shadow-none);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--sw-border-brutal);
+  box-shadow: var(--sw-brutal-shadow);
 }
 
 .sw-card {
   background-color: var(--sw-surface);
-  border: 1px solid var(--sw-border);
+  border: 2px solid var(--sw-border-brutal);
   border-radius: var(--sw-radius-lg);
-  box-shadow: var(--sw-shadow-none);
+  box-shadow: var(--sw-brutal-shadow);
   transition:
+    transform var(--sw-duration-fast) var(--sw-ease-polar),
+    box-shadow var(--sw-duration-fast) var(--sw-ease-polar),
     border-color var(--sw-duration-fast) var(--sw-ease-polar),
     background-color var(--sw-duration-fast) var(--sw-ease-polar);
 }
 
 .sw-card-muted {
   background-color: var(--sw-surface-muted);
-  border: none;
+  border: 2px solid var(--sw-border-brutal);
   border-radius: var(--sw-radius-lg);
-  box-shadow: var(--sw-shadow-none);
+  box-shadow: var(--sw-brutal-shadow-sm);
 }
 
 .sw-tabular {
