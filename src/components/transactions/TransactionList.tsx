@@ -12,6 +12,7 @@ import { TransactionCard } from '@/components/transactions/TransactionCard';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Skeleton } from '@/components/ui/Skeleton';
 import type { Transaction } from '@/types';
 import { formatCurrency, formatDate } from '@/utils/format';
 
@@ -56,12 +57,13 @@ export function TransactionList({
 
   if (isLoading) {
     return (
-      <Card className="p-5 sm:p-6 space-y-3" aria-busy="true">
+      <Card
+        className="space-y-3 p-5 sm:p-6"
+        aria-busy="true"
+        aria-label="Loading transactions"
+      >
         {Array.from({ length: 5 }).map((_, idx) => (
-          <div
-            key={idx}
-            className="h-12 w-full animate-pulse rounded-xl bg-[var(--sw-surface-muted)]"
-          />
+          <Skeleton key={idx} className="h-12 w-full" rounded="md" />
         ))}
       </Card>
     );
@@ -70,11 +72,13 @@ export function TransactionList({
   if (error) {
     return (
       <Card className="flex flex-col items-center justify-center py-14 text-center">
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-danger">
-          <AlertCircle className="h-5 w-5" aria-hidden="true" />
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
+          <AlertCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         </div>
-        <h2 className="font-body text-base font-semibold">Failed to load transactions</h2>
-        <p className="mt-1 max-w-md font-body text-xs sm:text-base text-[var(--sw-text-secondary)]">
+        <h2 className="font-display text-lg font-bold text-[var(--sw-text-primary)]">
+          Failed to load transactions
+        </h2>
+        <p className="mt-1 max-w-md text-sm text-[var(--sw-text-secondary)]">
           {error}
         </p>
         <Button
@@ -84,7 +88,7 @@ export function TransactionList({
           onClick={onRetry}
           className="mt-4"
         >
-          <RefreshCw className="h-4 w-4" aria-hidden="true" />
+          <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           <span>Try Again</span>
         </Button>
       </Card>
@@ -94,15 +98,15 @@ export function TransactionList({
   if (transactions.length === 0) {
     return (
       <Card className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
-          <CreditCard className="h-6 w-6" aria-hidden="true" />
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+          <CreditCard className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
         </div>
-        <h2 className="font-body text-lg font-semibold">
+        <h2 className="font-display text-lg font-bold text-[var(--sw-text-primary)]">
           {hasActiveFilters
             ? 'No matching transactions'
             : 'No transactions recorded yet'}
         </h2>
-        <p className="mt-1.5 max-w-md font-body text-base text-[var(--sw-text-secondary)]">
+        <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
           {hasActiveFilters
             ? 'Try adjusting your search or filter criteria.'
             : 'Add your first income or expense entry to start tracking your finances.'}
@@ -114,7 +118,7 @@ export function TransactionList({
             </Button>
           ) : (
             <Button type="button" onClick={onAdd}>
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>Add Transaction</span>
             </Button>
           )}
@@ -138,17 +142,17 @@ export function TransactionList({
       </div>
 
       {/* Desktop / Tablet Table */}
-      <Card className="hidden md:block p-0 overflow-hidden">
+      <Card className="hidden overflow-hidden p-0 md:block">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] font-body text-left text-[0.875rem]">
+          <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-surface-muted)] text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
-                <th className="px-5 py-3.5 font-medium">Name / Note</th>
-                <th className="px-5 py-3.5 font-medium">Category</th>
-                <th className="px-5 py-3.5 font-medium">Date</th>
-                <th className="px-5 py-3.5 font-medium">Type</th>
-                <th className="px-5 py-3.5 text-right font-medium">Amount</th>
-                <th className="px-5 py-3.5 text-right font-medium">Actions</th>
+              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-surface-muted)] text-xs font-semibold text-[var(--sw-text-secondary)]">
+                <th className="px-5 py-3.5 font-semibold">Name / Note</th>
+                <th className="px-5 py-3.5 font-semibold">Category</th>
+                <th className="px-5 py-3.5 font-semibold">Date</th>
+                <th className="px-5 py-3.5 font-semibold">Type</th>
+                <th className="px-5 py-3.5 text-right font-semibold">Amount</th>
+                <th className="px-5 py-3.5 text-right font-semibold">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--sw-border)]">
@@ -157,9 +161,9 @@ export function TransactionList({
                 return (
                   <tr
                     key={tx.id}
-                    className="hover:bg-[var(--sw-surface-muted)]/60 transition-colors"
+                    className="transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/60"
                   >
-                    <td className="px-5 py-3.5 font-medium max-w-xs truncate">
+                    <td className="max-w-xs truncate px-5 py-3.5 font-medium text-[var(--sw-text-primary)]">
                       {tx.note || (
                         <span className="text-[var(--sw-text-secondary)]">
                           {tx.category}
@@ -169,20 +173,22 @@ export function TransactionList({
                     <td className="px-5 py-3.5">
                       <Badge tone="neutral">{tx.category}</Badge>
                     </td>
-                    <td className="px-5 py-3.5 font-body tabular-nums text-[var(--sw-text-secondary)] whitespace-nowrap">
+                    <td className="px-5 py-3.5 whitespace-nowrap tabular-nums text-[var(--sw-text-secondary)]">
                       {formatDate(tx.transactionDate)}
                     </td>
                     <td className="px-5 py-3.5">
                       <Badge
-                        tone={isIncome ? 'success' : 'danger'}
+                        tone={isIncome ? 'income' : 'expense'}
                         className="capitalize"
                       >
                         {tx.type}
                       </Badge>
                     </td>
                     <td
-                      className={`px-5 py-3.5 text-right font-body font-semibold tabular-nums whitespace-nowrap ${
-                        isIncome ? 'text-[var(--sw-success)]' : 'text-[var(--sw-text-primary)]'
+                      className={`px-5 py-3.5 text-right font-semibold tabular-nums whitespace-nowrap ${
+                        isIncome
+                          ? 'text-[var(--sw-income)]'
+                          : 'text-[var(--sw-text-primary)]'
                       }`}
                     >
                       {isIncome ? '+' : '-'}
@@ -197,17 +203,17 @@ export function TransactionList({
                           aria-label={`Edit ${tx.note || tx.category}`}
                           onClick={() => onEdit(tx)}
                         >
-                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                         </Button>
                         <Button
                           type="button"
                           variant="ghost"
                           size="sm"
                           aria-label={`Delete ${tx.note || tx.category}`}
-                          className="text-danger hover:text-danger"
+                          className="text-[var(--sw-expense)] hover:text-[var(--sw-expense)]"
                           onClick={() => onDelete(tx)}
                         >
-                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                         </Button>
                       </div>
                     </td>
@@ -220,7 +226,7 @@ export function TransactionList({
       </Card>
 
       {/* Pagination */}
-      <div className="flex flex-col items-center justify-between gap-3 pt-1 font-body text-xs text-[var(--sw-text-secondary)] sm:flex-row">
+      <div className="flex flex-col items-center justify-between gap-3 pt-1 text-xs text-[var(--sw-text-secondary)] sm:flex-row">
         <p className="tabular-nums">
           Showing <span className="font-semibold text-[var(--sw-text-primary)]">{startItem}</span>
           –<span className="font-semibold text-[var(--sw-text-primary)]">{endItem}</span> of{' '}
@@ -236,7 +242,7 @@ export function TransactionList({
             disabled={page <= 1}
             onClick={() => onPageChange(page - 1)}
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <ChevronLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Previous</span>
           </Button>
           <span className="px-2 font-medium tabular-nums text-[var(--sw-text-primary)]">
@@ -250,7 +256,7 @@ export function TransactionList({
             onClick={() => onPageChange(page + 1)}
           >
             <span>Next</span>
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ChevronRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </Button>
         </div>
       </div>

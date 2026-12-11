@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowDownRight,
   ArrowUpRight,
+  Download,
   PiggyBank,
   Plus,
   RefreshCw,
@@ -18,6 +20,7 @@ import { DeleteConfirmationDialog } from '@/components/transactions/DeleteConfir
 import { TransactionModal } from '@/components/transactions/TransactionModal';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { StatCard } from '@/components/ui/StatCard';
 import { useAuth } from '@/hooks/useAuth';
 import { useDashboardData } from '@/hooks/useDashboardData';
@@ -27,8 +30,24 @@ import {
   deleteTransaction,
   updateTransaction,
 } from '@/services/transactionService';
-import type { Transaction, TransactionInput } from '@/types';
+import type {
+  Transaction,
+  TransactionFiltersState,
+  TransactionInput,
+} from '@/types';
+import { downloadTransactionsCsv } from '@/utils/csvExport';
 import { formatCurrency } from '@/utils/format';
+
+const DEFAULT_EXPORT_FILTERS: TransactionFiltersState = {
+  search: '',
+  type: 'all',
+  category: 'all',
+  startDate: '',
+  endDate: '',
+  minAmount: '',
+  maxAmount: '',
+  sortBy: 'newest',
+};
 
 export function DashboardPage() {
   const { user } = useAuth();
@@ -60,6 +79,15 @@ export function DashboardPage() {
     setEditingTx(tx);
     setModalError(null);
     setModalOpen(true);
+  };
+
+  const handleExportCsv = () => {
+    if (transactions.length === 0) {
+      toast.info('No transactions available to export.');
+      return;
+    }
+    downloadTransactionsCsv(transactions, DEFAULT_EXPORT_FILTERS);
+    toast.success(`Exported ${transactions.length} transactions to CSV.`);
   };
 
   const handleSaveTransaction = async (values: TransactionInput) => {
@@ -130,53 +158,45 @@ export function DashboardPage() {
       transition={{ duration: 0.22 }}
       className="space-y-6"
     >
-      {/* Header + Quick Add */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Financial Overview
-          </h1>
-          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
-            Live balances, cashflow, and spending for{' '}
-            <span className="font-medium text-[var(--sw-text-primary)]">
-              {metrics.currentMonthLabel}
-            </span>
-            .
-          </p>
-        </div>
-
-        <Button type="button" onClick={openAddModal}>
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Quick Add Transaction</span>
-        </Button>
+      {/* Page Header */}
+      <div className="flex flex-col gap-1">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
+          Financial Overview
+        </h1>
+        <p className="text-sm text-[var(--sw-text-secondary)]">
+          Live balances, cashflow, and spending for{' '}
+          <span className="font-semibold text-[var(--sw-text-primary)]">
+            {metrics.currentMonthLabel}
+          </span>
+          .
+        </p>
       </div>
 
       {/* Loading State */}
       {isLoading ? (
-        <div className="space-y-6" aria-busy="true">
+        <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
+          <Skeleton className="h-28 w-full" rounded="lg" />
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-32 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)]"
-              />
+              <Skeleton key={idx} className="h-32 w-full" rounded="lg" />
             ))}
           </div>
           <div className="grid gap-6 lg:grid-cols-5">
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)] lg:col-span-3" />
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)] lg:col-span-2" />
+            <Skeleton className="h-80 w-full lg:col-span-3" rounded="lg" />
+            <Skeleton className="h-80 w-full lg:col-span-2" rounded="lg" />
           </div>
+          <Skeleton className="h-56 w-full" rounded="lg" />
         </div>
       ) : error ? (
         /* Error State */
         <Card className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
+            <AlertCircle className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-semibold">
+          <h2 className="font-display text-lg font-bold text-[var(--sw-text-primary)]">
             Unable to load financial dashboard
           </h2>
-          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
             {error}
           </p>
           <Button
@@ -185,30 +205,84 @@ export function DashboardPage() {
             onClick={() => void refresh()}
             className="mt-5"
           >
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Retry</span>
           </Button>
         </Card>
       ) : transactions.length === 0 ? (
         /* First-Time User Empty State */
         <Card className="flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="sw-gradient-brand mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-[#FCF1E9] shadow-md">
-            <Wallet className="h-7 w-7" aria-hidden="true" />
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+            <Wallet className="h-7 w-7" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <h2 className="text-xl font-bold">Welcome to your SpendWise Ledger</h2>
-          <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
+          <h2 className="font-display text-xl font-bold text-[var(--sw-text-primary)]">
+            Welcome to your SpendWise Ledger
+          </h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--sw-text-secondary)]">
             You haven&apos;t recorded any transactions yet. Add your first
             income or expense entry to see your live balance, monthly savings
             rate, and spending breakdown.
           </p>
-          <Button type="button" onClick={openAddModal} className="mt-6">
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Add First Transaction</span>
-          </Button>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Button type="button" onClick={openAddModal}>
+              <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Add First Transaction</span>
+            </Button>
+            <Link
+              to="/budgets"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--sw-border-strong)] px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors hover:bg-[var(--sw-surface-muted)]"
+            >
+              <PiggyBank className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Set Budgets</span>
+            </Link>
+          </div>
         </Card>
       ) : (
         /* Real Financial Dashboard */
         <>
+          {/* Balance + Quick Actions Row */}
+          <Card className="p-5 sm:p-6">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--sw-text-muted)]">
+                  Total Balance
+                </p>
+                <p className="mt-1 font-display text-3xl font-extrabold tracking-tight tabular-nums text-[var(--sw-text-primary)] sm:text-4xl">
+                  {formatCurrency(metrics.totalBalance)}
+                </p>
+                <p className="mt-1 text-xs tabular-nums text-[var(--sw-text-secondary)]">
+                  Net of {formatCurrency(metrics.allTimeIncome)} income and{' '}
+                  {formatCurrency(metrics.allTimeExpenses)} expenses
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button type="button" onClick={openAddModal}>
+                  <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Add expense</span>
+                </Button>
+
+                <Link
+                  to="/budgets"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[var(--sw-border-strong)] bg-transparent px-5 text-sm font-semibold text-[var(--sw-text-primary)] transition-colors duration-150 hover:bg-[var(--sw-surface-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]"
+                >
+                  <PiggyBank className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Budgets</span>
+                </Link>
+
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleExportCsv}
+                >
+                  <Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Export CSV</span>
+                </Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* 4-KPI Strip */}
           <section
             aria-label="Key financial metrics"
             className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -217,32 +291,33 @@ export function DashboardPage() {
               label="Total Balance"
               value={formatCurrency(metrics.totalBalance)}
               subtitle={`All-time income (${formatCurrency(metrics.allTimeIncome)}) − expenses (${formatCurrency(metrics.allTimeExpenses)})`}
-              icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]"
+              icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
             />
             <StatCard
               label="Income This Month"
               value={formatCurrency(metrics.monthlyIncome)}
               subtitle={metrics.currentMonthLabel}
-              icon={<ArrowUpRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-success-soft)] text-[var(--sw-success)]"
+              icon={<ArrowUpRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-income-soft)] text-[var(--sw-income)]"
             />
             <StatCard
               label="Expenses This Month"
               value={formatCurrency(metrics.monthlyExpenses)}
               subtitle={metrics.currentMonthLabel}
-              icon={<ArrowDownRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]"
+              icon={<ArrowDownRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]"
             />
             <StatCard
               label="Savings Rate"
               value={savingsRateValue}
               subtitle={savingsRateSubtitle}
-              icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]"
+              icon={<PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-info-soft)] text-[var(--sw-info)]"
             />
           </section>
 
+          {/* 6-Month Trend & Category Breakdown */}
           <section
             aria-label="Financial charts"
             className="grid gap-6 lg:grid-cols-5"

@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, DollarSign, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { usePreferences } from '@/hooks/usePreferences';
 import { budgetSchema, type BudgetFormValues } from '@/schemas/budget';
 import type { Budget } from '@/types';
 import { EXPENSE_CATEGORIES } from '@/utils/categories';
+import { SUPPORTED_CURRENCIES } from '@/utils/format';
 
 interface BudgetFormModalProps {
   open: boolean;
@@ -32,6 +34,10 @@ export function BudgetFormModal({
   onClose,
 }: BudgetFormModalProps) {
   const isEditing = Boolean(initialBudget);
+  const { preferences } = usePreferences();
+  const currencySymbol =
+    SUPPORTED_CURRENCIES.find((c) => c.code === preferences.defaultCurrency)
+      ?.symbol ?? '₹';
 
   const defaultCategory =
     initialBudget?.category ??
@@ -86,10 +92,11 @@ export function BudgetFormModal({
         {submitError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs font-medium text-[var(--sw-expense)]"
           >
             <AlertCircle
               className="mt-0.5 h-4 w-4 shrink-0"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
             <span>{submitError}</span>
@@ -99,14 +106,14 @@ export function BudgetFormModal({
         <div className="space-y-1.5">
           <label
             htmlFor="budget-category"
-            className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+            className="block text-sm font-semibold text-[var(--sw-text-primary)]"
           >
             Expense Category
           </label>
           <select
             id="budget-category"
             aria-invalid={Boolean(errors.category)}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
             {...register('category')}
           >
             {EXPENSE_CATEGORIES.map((cat) => {
@@ -120,7 +127,7 @@ export function BudgetFormModal({
             })}
           </select>
           {errors.category && (
-            <p role="alert" className="text-xs font-medium text-danger">
+            <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
               {errors.category.message}
             </p>
           )}
@@ -133,7 +140,11 @@ export function BudgetFormModal({
           min="0.01"
           inputMode="decimal"
           placeholder="500.00"
-          leftIcon={<DollarSign className="h-4 w-4" />}
+          leftIcon={
+            <span className="text-sm font-semibold tabular-nums">
+              {currencySymbol}
+            </span>
+          }
           error={errors.monthlyLimit?.message}
           {...register('monthlyLimit')}
         />

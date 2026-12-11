@@ -21,25 +21,27 @@ export function TransactionCard({
   const isIncome = transaction.type === 'income';
 
   return (
-    <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4 shadow-xs">
-      <div className="flex items-start justify-between gap-3 font-body">
+    <div className="rounded-[var(--sw-radius-lg)] border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <p className="font-body font-semibold text-[0.875rem] text-[var(--sw-text-primary)] truncate">
+          <p className="truncate text-sm font-semibold text-[var(--sw-text-primary)]">
             {transaction.note || transaction.category}
           </p>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--sw-text-secondary)]">
-            <Badge tone={isIncome ? 'success' : 'neutral'}>
+            <Badge tone={isIncome ? 'income' : 'neutral'}>
               {transaction.category}
             </Badge>
-            <span className="tabular-nums">
+            <span className="tabular-nums text-[var(--sw-text-muted)]">
               {formatDate(transaction.transactionDate)}
             </span>
           </div>
         </div>
 
         <p
-          className={`shrink-0 font-body text-[0.875rem] font-bold tabular-nums ${
-            isIncome ? 'text-[var(--sw-success)]' : 'text-[var(--sw-text-primary)]'
+          className={`shrink-0 text-sm font-bold tabular-nums ${
+            isIncome
+              ? 'text-[var(--sw-income)]'
+              : 'text-[var(--sw-text-primary)]'
           }`}
         >
           {isIncome ? '+' : '-'}
@@ -48,7 +50,7 @@ export function TransactionCard({
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-[var(--sw-border)] pt-2.5">
-        <Badge tone={isIncome ? 'success' : 'danger'} className="capitalize">
+        <Badge tone={isIncome ? 'income' : 'expense'} className="capitalize">
           {transaction.type}
         </Badge>
         <div className="flex items-center gap-1">
@@ -59,7 +61,7 @@ export function TransactionCard({
             aria-label={`Edit ${transaction.note || transaction.category}`}
             onClick={() => onEdit(transaction)}
           >
-            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+            <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
             <span>Edit</span>
           </Button>
           <Button
@@ -67,10 +69,10 @@ export function TransactionCard({
             variant="ghost"
             size="sm"
             aria-label={`Delete ${transaction.note || transaction.category}`}
-            className="text-danger hover:text-danger"
+            className="text-[var(--sw-expense)] hover:text-[var(--sw-expense)]"
             onClick={() => onDelete(transaction)}
           >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
             <span>Delete</span>
           </Button>
         </div>

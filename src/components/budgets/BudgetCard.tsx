@@ -21,40 +21,45 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
 
   const barColorClass =
     status === 'exceeded'
-      ? 'bg-[var(--sw-danger)]'
+      ? 'bg-[var(--sw-expense)]'
       : status === 'warning'
         ? 'bg-[var(--sw-warning)]'
-        : 'bg-[var(--sw-success)]';
+        : 'bg-[var(--sw-income)]';
 
   const statusBadge =
     status === 'exceeded'
-      ? { tone: 'danger' as const, label: 'Budget Exceeded' }
+      ? { tone: 'expense' as const, label: 'Exceeded' }
       : status === 'warning'
-        ? { tone: 'warning' as const, label: 'Approaching Limit' }
-        : { tone: 'success' as const, label: 'On Track' };
+        ? { tone: 'warning' as const, label: 'Warning' }
+        : { tone: 'income' as const, label: 'On track' };
 
   return (
-    <Card className="p-5 flex flex-col justify-between gap-4">
-      <div className="space-y-3">
+    <Card className="flex flex-col justify-between gap-4 p-5">
+      <div className="space-y-3.5">
         <div className="flex items-start justify-between gap-2">
-          <div>
-            <h3 className="text-base font-semibold text-[var(--sw-text-primary)]">
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-semibold text-[var(--sw-text-primary)]">
               {budget.category}
             </h3>
-            <p className="text-xs text-[var(--sw-text-secondary)]">
-              Limit: {formatCurrency(budget.monthlyLimit)}
+            <p className="mt-0.5 text-xs text-[var(--sw-text-muted)] tabular-nums">
+              Monthly limit {formatCurrency(budget.monthlyLimit)}
             </p>
           </div>
           <Badge tone={statusBadge.tone}>{statusBadge.label}</Badge>
         </div>
 
-        {/* Progress Bar */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[var(--sw-text-primary)]">
-              Spent: {formatCurrency(actualExpenses)}
+        {/* Monarch-style Rounded Progress Bar */}
+        <div className="space-y-2">
+          <div className="flex items-baseline justify-between gap-2 text-xs">
+            <span className="tabular-nums">
+              <span className="font-semibold text-[var(--sw-text-primary)]">
+                {formatCurrency(actualExpenses)}
+              </span>{' '}
+              <span className="text-[var(--sw-text-muted)]">
+                / {formatCurrency(budget.monthlyLimit)}
+              </span>
             </span>
-            <span className="font-semibold text-[var(--sw-text-secondary)]">
+            <span className="font-semibold tabular-nums text-[var(--sw-text-secondary)]">
               {usagePercentage.toFixed(1)}%
             </span>
           </div>
@@ -65,7 +70,7 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label={`${budget.category} budget usage`}
-            className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--sw-surface-muted)] border border-[var(--sw-border)]"
+            className="h-2 w-full overflow-hidden rounded-full bg-[var(--sw-surface-muted)]"
           >
             <div
               className={`h-full rounded-full transition-all duration-300 ${barColorClass}`}
@@ -76,9 +81,9 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
 
         {/* Remaining / Alert Message */}
         <div
-          className={`flex items-start gap-2 rounded-xl px-3 py-2 text-xs ${
+          className={`flex items-start gap-2 rounded-xl px-3 py-2 text-xs font-medium tabular-nums ${
             status === 'exceeded'
-              ? 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]'
+              ? 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
               : status === 'warning'
                 ? 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]'
                 : 'bg-[var(--sw-surface-muted)] text-[var(--sw-text-secondary)]'
@@ -86,12 +91,14 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
         >
           {status === 'normal' ? (
             <CheckCircle2
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--sw-success)]"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--sw-income)]"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
           ) : (
             <AlertTriangle
               className="mt-0.5 h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.75}
               aria-hidden="true"
             />
           )}
@@ -113,7 +120,7 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
           aria-label={`Edit ${budget.category} budget`}
           onClick={() => onEdit(budget)}
         >
-          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+          <Pencil className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
           <span>Edit</span>
         </Button>
         <Button
@@ -121,10 +128,10 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
           variant="ghost"
           size="sm"
           aria-label={`Delete ${budget.category} budget`}
-          className="text-danger hover:text-danger"
+          className="text-[var(--sw-expense)] hover:bg-[var(--sw-expense-soft)] hover:text-[var(--sw-expense)]"
           onClick={() => onDelete(budget)}
         >
-          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <Trash2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
           <span>Delete</span>
         </Button>
       </div>

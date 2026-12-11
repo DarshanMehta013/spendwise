@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { addMonths, format, startOfMonth, subMonths } from 'date-fns';
 import { motion } from 'framer-motion';
 import {
@@ -46,28 +46,6 @@ export function BudgetsPage() {
 
   const [deletingBudget, setDeletingBudget] = useState<Budget | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  // Track already-shown alert toasts so the same budget/status never duplicates
-  const alertedKeysRef = useRef<Set<string>>(new Set());
-
-  useEffect(() => {
-    for (const item of items) {
-      if (item.status === 'normal') continue;
-      const key = `${item.budget.id}:${item.budget.month}:${item.status}`;
-      if (alertedKeysRef.current.has(key)) continue;
-
-      alertedKeysRef.current.add(key);
-      if (item.status === 'exceeded') {
-        toast.error(
-          `${item.budget.category} budget exceeded (${item.usagePercentage.toFixed(0)}% used).`,
-        );
-      } else {
-        toast.warning(
-          `${item.budget.category} budget is at ${item.usagePercentage.toFixed(0)}% of its limit.`,
-        );
-      }
-    }
-  }, [items]);
 
   const usedCategories = budgets.map((b) => b.category);
 
@@ -150,41 +128,43 @@ export function BudgetsPage() {
       {/* Header & Month Navigation */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
             Budgets
           </h1>
-          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
+          <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
             Set monthly category spending limits and monitor real-time usage.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
+          <div className="inline-flex items-center gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
             <Button
               type="button"
               variant="ghost"
               size="sm"
+              className="h-8 w-8 p-0"
               aria-label="Previous month"
               onClick={() => setSelectedMonth((prev) => subMonths(prev, 1))}
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             </Button>
-            <span className="min-w-32 text-center text-[0.875rem] font-semibold px-2">
+            <span className="min-w-36 px-2 text-center text-sm font-semibold tabular-nums text-[var(--sw-text-primary)]">
               {monthLabel}
             </span>
             <Button
               type="button"
               variant="ghost"
               size="sm"
+              className="h-8 w-8 p-0"
               aria-label="Next month"
               onClick={() => setSelectedMonth((prev) => addMonths(prev, 1))}
             >
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
             </Button>
           </div>
 
           <Button type="button" onClick={openCreateModal}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Create Budget</span>
           </Button>
         </div>
@@ -212,11 +192,13 @@ export function BudgetsPage() {
         </div>
       ) : error ? (
         <Card className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
+            <AlertCircle className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-semibold">Unable to load budgets</h2>
-          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
+          <h2 className="text-lg font-semibold text-[var(--sw-text-primary)]">
+            Unable to load budgets
+          </h2>
+          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
             {error}
           </p>
           <Button
@@ -225,24 +207,24 @@ export function BudgetsPage() {
             onClick={() => void refresh()}
             className="mt-5"
           >
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            <RefreshCw className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Retry</span>
           </Button>
         </Card>
       ) : items.length === 0 ? (
         <Card variant="muted" className="flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]">
-            <PiggyBank className="h-6 w-6" aria-hidden="true" />
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+            <PiggyBank className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
           </div>
-          <h2 className="text-lg font-semibold">
+          <h2 className="text-lg font-semibold text-[var(--sw-text-primary)]">
             No budgets set for {monthLabel}
           </h2>
-          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
             Create your first monthly category limit to track spending progress
-            and receive early threshold alerts.
+            and monitor category thresholds.
           </p>
           <Button type="button" onClick={openCreateModal} className="mt-5">
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Create Budget</span>
           </Button>
         </Card>
@@ -257,15 +239,15 @@ export function BudgetsPage() {
               label="Total Allocated"
               value={formatCurrency(summary.totalAllocated)}
               subtitle={`${items.length} active ${items.length === 1 ? 'budget' : 'budgets'}`}
-              icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]"
+              icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
             />
             <StatCard
               label="Total Spent"
               value={formatCurrency(summary.totalSpent)}
               subtitle={`${summary.overallUsagePercentage.toFixed(1)}% of allocated`}
-              icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]"
+              icon={<PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
+              iconBgClass="bg-[var(--sw-surface-muted)] text-[var(--sw-text-primary)]"
             />
             <StatCard
               label="Remaining Budget"
@@ -275,24 +257,24 @@ export function BudgetsPage() {
                   ? 'Over total budget'
                   : `Available for ${monthLabel}`
               }
-              icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
+              icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
               iconBgClass={
                 summary.totalRemaining < 0
-                  ? 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]'
-                  : 'bg-[var(--sw-success-soft)] text-[var(--sw-success)]'
+                  ? 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
+                  : 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
               }
             />
             <StatCard
               label="Budget Alerts"
               value={String(summary.warningCount + summary.exceededCount)}
               subtitle={`${summary.exceededCount} exceeded · ${summary.warningCount} warning`}
-              icon={<AlertTriangle className="h-5 w-5" aria-hidden="true" />}
+              icon={<AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
               iconBgClass={
                 summary.exceededCount > 0
-                  ? 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]'
+                  ? 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
                   : summary.warningCount > 0
                     ? 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]'
-                    : 'bg-[var(--sw-success-soft)] text-[var(--sw-success)]'
+                    : 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
               }
             />
           </section>
