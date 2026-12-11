@@ -20,10 +20,10 @@ export function Card({
   ...props
 }: CardProps) {
   const surfaceClass = glass
-    ? 'sw-glass rounded-2xl'
+    ? 'sw-glass rounded-xl'
     : variant === 'muted'
-      ? 'sw-card-muted rounded-2xl'
-      : 'sw-card rounded-2xl';
+      ? 'sw-card-muted rounded-xl'
+      : 'sw-card rounded-xl';
 
   return (
     <div

@@ -2,7 +2,6 @@ import {
   createContext,
   useCallback,
   useEffect,
-  useState,
   type ReactNode,
 } from 'react';
 import type { ResolvedTheme, ThemeMode } from '@/types';
@@ -18,61 +17,26 @@ export interface ThemeContextValue {
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches
-    ? 'dark'
-    : 'light';
-}
-
-function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'system';
-  const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark' || stored === 'system') {
-    return stored;
-  }
-  return 'system';
-}
-
 /**
- * Provides persistent light/dark/system theme state backed by localStorage.
+ * Provides light-only theme state (Warm Cream / Ink Black / Deep Burgundy).
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
-
-  const resolvedTheme: ResolvedTheme =
-    theme === 'system' ? systemTheme : theme;
-
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setSystemTheme(event.matches ? 'dark' : 'light');
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    document.documentElement.classList.remove('dark');
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'light');
   }, []);
 
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', resolvedTheme === 'dark');
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme, resolvedTheme]);
-
-  const setTheme = useCallback((mode: ThemeMode) => {
-    setThemeState(mode);
+  const setTheme = useCallback((_mode: ThemeMode) => {
+    document.documentElement.classList.remove('dark');
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => {
-      const currentResolved = prev === 'system' ? getSystemTheme() : prev;
-      return currentResolved === 'light' ? 'dark' : 'light';
-    });
+    document.documentElement.classList.remove('dark');
   }, []);
 
   return (
     <ThemeContext.Provider
-      value={{ theme, resolvedTheme, setTheme, toggleTheme }}
+      value={{ theme: 'light', resolvedTheme: 'light', setTheme, toggleTheme }}
     >
       {children}
     </ThemeContext.Provider>
