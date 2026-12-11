@@ -2,15 +2,17 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { format } from 'date-fns';
-import { AlertCircle, Calendar, DollarSign, Loader2 } from 'lucide-react';
+import { AlertCircle, Calendar, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { usePreferences } from '@/hooks/usePreferences';
 import {
   transactionSchema,
   type TransactionFormValues,
 } from '@/schemas/transaction';
 import type { Transaction, TransactionInput, TransactionType } from '@/types';
 import { getCategoriesForType } from '@/utils/categories';
+import { SUPPORTED_CURRENCIES } from '@/utils/format';
 
 interface TransactionFormProps {
   initialTransaction?: Transaction | null;
@@ -30,6 +32,10 @@ export function TransactionForm({
 }: TransactionFormProps) {
   const isEditing = Boolean(initialTransaction);
   const todayIso = format(new Date(), 'yyyy-MM-dd');
+  const { preferences } = usePreferences();
+  const currencySymbol =
+    SUPPORTED_CURRENCIES.find((c) => c.code === preferences.defaultCurrency)
+      ?.symbol ?? '₹';
 
   const {
     register,
@@ -93,31 +99,36 @@ export function TransactionForm({
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+          className="flex items-start gap-2.5 rounded-[var(--sw-radius-md)] border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs font-medium text-[var(--sw-expense)]"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>{submitError}</span>
         </div>
       )}
 
       {/* Transaction Type Switcher */}
       <div className="space-y-1.5">
-        <span className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
+        <span className="block text-sm font-semibold text-[var(--sw-text-primary)]">
           Type
         </span>
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
+        <div
+          role="group"
+          aria-label="Transaction type"
+          className="grid grid-cols-2 gap-1 rounded-full bg-[var(--sw-surface-muted)] p-1"
+        >
           {(['expense', 'income'] as const).map((typeOption) => {
             const active = selectedType === typeOption;
             return (
               <button
                 key={typeOption}
                 type="button"
+                aria-pressed={active}
                 onClick={() => handleTypeSelect(typeOption)}
-                className={`h-9 rounded-lg text-[0.875rem] font-medium capitalize transition-all cursor-pointer ${
+                className={`h-9 rounded-full text-sm font-semibold capitalize transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                   active
                     ? typeOption === 'income'
-                      ? 'bg-[var(--sw-success)] text-white shadow-xs'
-                      : 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-xs'
+                      ? 'bg-[var(--sw-income-soft)] text-[var(--sw-income)] border border-[var(--sw-income)]/30'
+                      : 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)] border border-[var(--sw-expense)]/30'
                     : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                 }`}
               >
@@ -137,7 +148,12 @@ export function TransactionForm({
           min="0.01"
           inputMode="decimal"
           placeholder="0.00"
-          leftIcon={<DollarSign className="h-4 w-4" />}
+          className="tabular-nums"
+          leftIcon={
+            <span className="text-sm font-semibold text-[var(--sw-text-muted)]">
+              {currencySymbol}
+            </span>
+          }
           error={errors.amount?.message}
           {...register('amount')}
         />
@@ -145,7 +161,8 @@ export function TransactionForm({
         <Input
           label="Date"
           type="date"
-          leftIcon={<Calendar className="h-4 w-4" />}
+          className="tabular-nums [color-scheme:light] dark:[color-scheme:dark]"
+          leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
           error={errors.transactionDate?.message}
           {...register('transactionDate')}
         />
@@ -155,14 +172,14 @@ export function TransactionForm({
       <div className="space-y-1.5">
         <label
           htmlFor="tx-category"
-          className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+          className="block text-sm font-semibold text-[var(--sw-text-primary)]"
         >
           Category
         </label>
         <select
           id="tx-category"
           aria-invalid={Boolean(errors.category)}
-          className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-11 w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
           {...register('category')}
         >
           {availableCategories.map((cat) => (
@@ -172,7 +189,7 @@ export function TransactionForm({
           ))}
         </select>
         {errors.category && (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
             {errors.category.message}
           </p>
         )}
@@ -182,19 +199,19 @@ export function TransactionForm({
       <div className="space-y-1.5">
         <label
           htmlFor="tx-note"
-          className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
+          className="block text-sm font-semibold text-[var(--sw-text-primary)]"
         >
-          Note <span className="text-xs text-[var(--sw-text-secondary)]">(optional)</span>
+          Note <span className="text-xs font-normal text-[var(--sw-text-muted)]">(optional)</span>
         </label>
         <textarea
           id="tx-note"
           rows={3}
           placeholder="e.g., Weekly groceries, Client invoice #104..."
-          className="w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-[var(--sw-radius-md)] border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
           {...register('note')}
         />
         {errors.note && (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
             {errors.note.message}
           </p>
         )}

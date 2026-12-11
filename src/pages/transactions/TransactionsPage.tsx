@@ -223,10 +223,10 @@ export function TransactionsPage() {
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-[var(--sw-text-primary)] sm:text-3xl">
             Transactions
           </h1>
-          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
+          <p className="text-sm text-[var(--sw-text-secondary)]">
             Search, filter, sort, and export your income and expenses.
           </p>
         </div>
@@ -241,13 +241,13 @@ export function TransactionsPage() {
             {isExporting ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
             ) : (
-              <Download className="h-4 w-4" aria-hidden="true" />
+              <Download className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             )}
             <span>{isExporting ? 'Exporting...' : 'Export CSV'}</span>
           </Button>
 
           <Button type="button" onClick={openAddModal}>
-            <Plus className="h-4 w-4" aria-hidden="true" />
+            <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Add Transaction</span>
           </Button>
         </div>
