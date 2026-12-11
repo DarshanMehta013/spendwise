@@ -71,6 +71,7 @@ export function ExpenseCategoryChart({
                     fontSize: '12px',
                   }}
                   itemStyle={{ color: 'var(--sw-text-primary)' }}
+                  labelStyle={{ color: 'var(--sw-text-secondary)' }}
                 />
               </PieChart>
             </ResponsiveContainer>

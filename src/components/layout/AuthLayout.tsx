@@ -53,10 +53,10 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             {!isConfigured && (
               <div
                 role="alert"
-                className="mb-5 flex items-start gap-2.5 rounded-xl border border-warning/30 bg-[var(--sw-warning-soft)] p-3 text-xs text-[var(--sw-text-primary)]"
+                className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--sw-warning)]/30 bg-[var(--sw-warning-soft)] p-3 text-xs text-[var(--sw-text-primary)]"
               >
                 <AlertTriangle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-warning"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sw-warning)]"
                   aria-hidden="true"
                 />
                 <span>
@@ -70,7 +70,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
             {children}
 
             <div className="mt-6 flex items-center justify-center gap-2 border-t border-[var(--sw-border)] pt-4 text-xs text-[var(--sw-text-secondary)]">
-              <ShieldCheck className="h-4 w-4 text-secondary" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-[var(--sw-secondary-text)]" aria-hidden="true" />
               <span>Secured by Supabase Auth &amp; PostgreSQL RLS</span>
             </div>
           </Card>

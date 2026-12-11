@@ -60,7 +60,7 @@ export function TransactionList({
         {Array.from({ length: 5 }).map((_, idx) => (
           <div
             key={idx}
-            className="h-12 w-full animate-pulse rounded-xl bg-black/5 dark:bg-white/5"
+            className="h-12 w-full animate-pulse rounded-xl bg-[var(--sw-surface-muted)]"
           />
         ))}
       </Card>
@@ -94,7 +94,7 @@ export function TransactionList({
   if (transactions.length === 0) {
     return (
       <Card className="flex flex-col items-center justify-center py-16 text-center">
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-primary">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
           <CreditCard className="h-6 w-6" aria-hidden="true" />
         </div>
         <h2 className="font-body text-lg font-semibold">
@@ -142,7 +142,7 @@ export function TransactionList({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] font-body text-left text-[0.875rem]">
             <thead>
-              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-bg)]/60 text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
+              <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-surface-muted)] text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
                 <th className="px-5 py-3.5 font-medium">Name / Note</th>
                 <th className="px-5 py-3.5 font-medium">Category</th>
                 <th className="px-5 py-3.5 font-medium">Date</th>
@@ -157,7 +157,7 @@ export function TransactionList({
                 return (
                   <tr
                     key={tx.id}
-                    className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors"
+                    className="hover:bg-[var(--sw-surface-muted)]/60 transition-colors"
                   >
                     <td className="px-5 py-3.5 font-medium max-w-xs truncate">
                       {tx.note || (
@@ -182,7 +182,7 @@ export function TransactionList({
                     </td>
                     <td
                       className={`px-5 py-3.5 text-right font-body font-semibold tabular-nums whitespace-nowrap ${
-                        isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
+                        isIncome ? 'text-[var(--sw-success)]' : 'text-[var(--sw-text-primary)]'
                       }`}
                     >
                       {isIncome ? '+' : '-'}

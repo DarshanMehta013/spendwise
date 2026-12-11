@@ -33,7 +33,7 @@ export function RecentTransactionsCard({
         </div>
         <Link
           to="/transactions"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sw-primary)] hover:underline"
         >
           <span>View all</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function RecentTransactionsCard({
               return (
                 <tr
                   key={tx.id}
-                  className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02]"
+                  className="hover:bg-[var(--sw-surface-muted)]/60 transition-colors"
                 >
                   <td className="py-3 font-medium max-w-[200px] truncate">
                     {tx.note || tx.category}
@@ -79,7 +79,7 @@ export function RecentTransactionsCard({
                   </td>
                   <td
                     className={`py-3 text-right font-body text-[0.875rem] font-semibold tabular-nums whitespace-nowrap ${
-                      isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
+                      isIncome ? 'text-[var(--sw-success)]' : 'text-[var(--sw-text-primary)]'
                     }`}
                   >
                     {isIncome ? '+' : '-'}

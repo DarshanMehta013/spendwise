@@ -50,7 +50,7 @@ export function ResetPasswordPage() {
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{authError}</span>
@@ -127,7 +127,7 @@ export function ResetPasswordPage() {
         <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
           <Link
             to="/login"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-[var(--sw-primary)] hover:underline"
           >
             Return to Sign In
           </Link>

@@ -119,7 +119,7 @@ export function LoginPage() {
         {authError && (
           <div
             role="alert"
-            className="space-y-2 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+            className="space-y-2 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
+                  className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function LoginPage() {
             <div className="flex justify-end">
               <Link
                 to="/forgot-password"
-                className="text-xs font-medium text-primary hover:underline"
+                className="text-xs font-medium text-[var(--sw-primary)] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -205,7 +205,7 @@ export function LoginPage() {
           Don&apos;t have an account?{' '}
           <Link
             to="/register"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-[var(--sw-primary)] hover:underline"
           >
             Create one
           </Link>

@@ -24,42 +24,42 @@ const FEATURES = [
     title: 'Multi-Account Clarity',
     description:
       'Track checking, savings, credit, and cash balances in one unified ledger.',
-    tone: 'bg-[var(--sw-primary-soft)] text-primary',
+    tone: 'bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]',
   },
   {
     icon: PieChart,
     title: 'Smart Category Budgets',
     description:
       'Set monthly or weekly limits per category and catch overspending early.',
-    tone: 'bg-[var(--sw-secondary-soft)] text-secondary',
+    tone: 'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]',
   },
   {
     icon: BarChart3,
     title: 'Cashflow Intelligence',
     description:
       'Visualize income vs. expenses, savings rate, and spending velocity over time.',
-    tone: 'bg-[var(--sw-success-soft)] text-success',
+    tone: 'bg-[var(--sw-success-soft)] text-[var(--sw-success)]',
   },
   {
     icon: ShieldCheck,
     title: 'Row-Level Isolation',
     description:
       'Built on PostgreSQL Row Level Security so your financial data stays strictly yours.',
-    tone: 'bg-[var(--sw-warning-soft)] text-warning',
+    tone: 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]',
   },
   {
     icon: CreditCard,
     title: 'Fast Transaction Logging',
     description:
       'Filter, search, categorize, and audit every transaction with zero friction.',
-    tone: 'bg-[var(--sw-primary-soft)] text-primary',
+    tone: 'bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]',
   },
   {
     icon: TrendingUp,
     title: 'Actionable Net Worth',
     description:
       'See where every dollar goes and measure progress toward your savings goals.',
-    tone: 'bg-[var(--sw-secondary-soft)] text-secondary',
+    tone: 'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]',
   },
 ];
 
@@ -74,7 +74,7 @@ export function LandingPage() {
   return (
     <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--sw-border)] bg-[var(--sw-surface)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Logo to="/" showSubtitle />
 
@@ -138,7 +138,7 @@ export function LandingPage() {
 
             <h1 className="font-heading text-4xl font-bold leading-snug sm:text-5xl lg:text-6xl">
               Master your cashflow with{' '}
-              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <span className="text-[var(--sw-primary)] underline decoration-[var(--sw-secondary)] decoration-4 underline-offset-8">
                 calm precision
               </span>
             </h1>
@@ -194,18 +194,18 @@ export function LandingPage() {
             </div>
 
             <div className="grid gap-4 font-body sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-4">
+              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Total Balance (Sample)
                 </p>
                 <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
                   $24,850.00
                 </p>
-                <p className="mt-1 text-xs font-medium tabular-nums text-success">
+                <p className="mt-1 text-xs font-medium tabular-nums text-[var(--sw-success)]">
                   +4.2% this month
                 </p>
               </div>
-              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-4">
+              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Monthly Income (Sample)
                 </p>
@@ -216,25 +216,25 @@ export function LandingPage() {
                   2 income sources
                 </p>
               </div>
-              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-4">
+              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Monthly Expenses (Sample)
                 </p>
                 <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
                   $3,720.50
                 </p>
-                <p className="mt-1 text-xs font-medium tabular-nums text-danger">
+                <p className="mt-1 text-xs font-medium tabular-nums text-[var(--sw-danger)]">
                   58.1% of income
                 </p>
               </div>
-              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-4">
+              <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Savings Rate (Sample)
                 </p>
                 <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
                   41.9%
                 </p>
-                <p className="mt-1 text-xs font-medium tabular-nums text-secondary">
+                <p className="mt-1 text-xs font-medium tabular-nums text-[var(--sw-secondary-text)]">
                   Above 25% target
                 </p>
               </div>
@@ -292,7 +292,7 @@ export function LandingPage() {
                 {BENEFITS.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2.5 text-[0.875rem]">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-success"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sw-secondary-text)]"
                       aria-hidden="true"
                     />
                     <span>{benefit}</span>
@@ -301,9 +301,9 @@ export function LandingPage() {
               </ul>
             </div>
 
-            <Card className="p-6 sm:p-8">
+            <Card variant="muted" className="p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-primary">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
                   <Lock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -326,11 +326,11 @@ export function LandingPage() {
 
         {/* CTA Section */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <div className="sw-gradient-brand rounded-3xl p-8 text-center text-white shadow-lg sm:p-12">
+          <div className="sw-gradient-brand rounded-3xl p-8 text-center text-[#FCF1E9] shadow-lg sm:p-12">
             <h2 className="font-heading text-2xl font-bold leading-snug sm:text-3xl">
               Ready to take control of your spending?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl font-body text-base text-white/85">
+            <p className="mx-auto mt-3 max-w-xl font-body text-base text-[#FCF1E9]/90">
               Explore the SpendWise dashboard UI or preview the authentication
               experience today.
             </p>
@@ -338,7 +338,7 @@ export function LandingPage() {
               <Link to="/register">
                 <Button
                   size="lg"
-                  className="bg-white text-primary hover:bg-white/90"
+                  className="bg-[#FCF1E9] text-[#B45C18] hover:bg-white font-semibold"
                 >
                   Create Free Account
                 </Button>
@@ -347,7 +347,7 @@ export function LandingPage() {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-white/40 text-white hover:bg-white/10"
+                  className="border-[#FCF1E9]/45 text-[#FCF1E9] hover:bg-[#FCF1E9]/15"
                 >
                   Open Dashboard Preview
                 </Button>
@@ -358,7 +358,7 @@ export function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--sw-border)] bg-[var(--sw-surface)]">
+      <footer className="border-t border-[var(--sw-border)] bg-[var(--sw-surface-muted)]">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 font-body text-[0.875rem] text-[var(--sw-text-secondary)] sm:flex-row sm:px-6">
           <Logo to="/" />
           <div className="flex flex-wrap items-center gap-6">

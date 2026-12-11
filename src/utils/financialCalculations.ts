@@ -29,15 +29,15 @@ export interface DashboardMetrics {
 }
 
 const CHART_PALETTE = [
-  '#5145CD',
-  '#14B8A6',
-  '#F59E0B',
-  '#EF4444',
-  '#16A34A',
-  '#6366F1',
-  '#0EA5E9',
-  '#EC4899',
-  '#8B5CF6',
+  '#E37E31',
+  '#3D8613',
+  '#EAAD7B',
+  '#DC2626',
+  '#66DF20',
+  '#B05F1C',
+  '#29590D',
+  '#E06F1F',
+  '#874312',
 ];
 
 /**

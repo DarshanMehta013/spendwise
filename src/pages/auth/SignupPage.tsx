@@ -80,7 +80,7 @@ export function SignupPage() {
         subtitle="One quick step to activate your account"
       >
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-success-soft)] text-success">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
           <p className="text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
@@ -148,7 +148,7 @@ export function SignupPage() {
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-danger/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-danger"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{authError}</span>
@@ -188,7 +188,7 @@ export function SignupPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -216,7 +216,7 @@ export function SignupPage() {
                     ? 'Hide confirm password'
                     : 'Show confirm password'
                 }
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -248,7 +248,7 @@ export function SignupPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-primary hover:underline"
+            className="font-semibold text-[var(--sw-primary)] hover:underline"
           >
             Sign in
           </Link>

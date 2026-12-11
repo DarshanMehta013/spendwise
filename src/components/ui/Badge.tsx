@@ -10,11 +10,12 @@ interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  primary: 'bg-[var(--sw-primary-soft)] text-primary',
-  secondary: 'bg-[var(--sw-secondary-soft)] text-secondary',
-  success: 'bg-[var(--sw-success-soft)] text-success',
-  warning: 'bg-[var(--sw-warning-soft)] text-warning',
-  danger: 'bg-[var(--sw-danger-soft)] text-danger',
+  primary:
+    'bg-[var(--sw-primary-soft)] text-[var(--sw-primary-hover)] dark:text-[var(--sw-primary)]',
+  secondary: 'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]',
+  success: 'bg-[var(--sw-success-soft)] text-[var(--sw-success)]',
+  warning: 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]',
+  danger: 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]',
   neutral:
     'bg-black/5 text-[var(--sw-text-secondary)] dark:bg-white/10 dark:text-[var(--sw-text-secondary)]',
 };

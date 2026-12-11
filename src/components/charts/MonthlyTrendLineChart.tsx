@@ -32,11 +32,11 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
 
         <div className="flex items-center gap-4 text-xs">
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-income)]" />
             Income
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-expense)]" />
             Expenses
           </span>
         </div>
@@ -50,17 +50,17 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--sw-border)"
+              stroke="var(--sw-chart-grid)"
               vertical={false}
             />
             <XAxis
               dataKey="month"
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) => {
@@ -69,6 +69,7 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
               }}
             />
             <Tooltip
+              cursor={{ stroke: 'var(--sw-border-strong)', strokeDasharray: '3 3' }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
                 name,
@@ -81,23 +82,24 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
                 fontSize: '12px',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
+              labelStyle={{ color: 'var(--sw-text-secondary)' }}
             />
             <Line
               type="monotone"
               dataKey="income"
               name="Income"
-              stroke="#14B8A6"
+              stroke="var(--sw-chart-income)"
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: '#14B8A6', strokeWidth: 0 }}
+              dot={{ r: 3.5, fill: 'var(--sw-chart-income)', strokeWidth: 0 }}
               activeDot={{ r: 5.5 }}
             />
             <Line
               type="monotone"
               dataKey="expenses"
               name="Expenses"
-              stroke="#5145CD"
+              stroke="var(--sw-chart-expense)"
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: '#5145CD', strokeWidth: 0 }}
+              dot={{ r: 3.5, fill: 'var(--sw-chart-expense)', strokeWidth: 0 }}
               activeDot={{ r: 5.5 }}
             />
           </LineChart>

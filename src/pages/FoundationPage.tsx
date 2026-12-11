@@ -15,11 +15,18 @@ import { Card } from '@/components/ui/Card';
 import type { ThemeMode } from '@/types';
 
 const COLOR_TOKENS = [
-  { name: 'Primary', hex: '#5145CD', swatchClass: 'bg-primary' },
-  { name: 'Secondary', hex: '#14B8A6', swatchClass: 'bg-secondary' },
-  { name: 'Success', hex: '#16A34A', swatchClass: 'bg-success' },
-  { name: 'Warning', hex: '#F59E0B', swatchClass: 'bg-warning' },
-  { name: 'Danger', hex: '#EF4444', swatchClass: 'bg-danger' },
+  { name: 'Primary', hex: '#E37E31', swatchClass: 'bg-[var(--sw-primary)]' },
+  { name: 'Secondary', hex: '#B3EF8F', swatchClass: 'bg-[var(--sw-secondary)]' },
+  { name: 'Accent', hex: '#65E85E', swatchClass: 'bg-[var(--sw-accent)]' },
+  {
+    name: 'Background',
+    hex: '#FDF7F2',
+    swatchClass: 'bg-[var(--sw-bg)] border border-[var(--sw-border-strong)]',
+  },
+  { name: 'Text', hex: '#160B03', swatchClass: 'bg-[var(--sw-text-primary)]' },
+  { name: 'Success', hex: '#16A34A', swatchClass: 'bg-[var(--sw-success)]' },
+  { name: 'Warning', hex: '#E0731F', swatchClass: 'bg-[var(--sw-warning)]' },
+  { name: 'Danger', hex: '#DC2626', swatchClass: 'bg-[var(--sw-danger)]' },
 ];
 
 const ROADMAP_PHASES = [
@@ -49,7 +56,7 @@ export function FoundationPage() {
       <header className="sticky top-0 z-10 sw-glass">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="sw-gradient-brand flex h-10 w-10 items-center justify-center rounded-xl text-white font-bold shadow-md">
+            <div className="sw-gradient-brand flex h-10 w-10 items-center justify-center rounded-xl text-[#FCF1E9] font-bold shadow-md">
               S
             </div>
             <div>
@@ -100,7 +107,7 @@ export function FoundationPage() {
 
         <section className="grid gap-6 md:grid-cols-3">
           <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-primary">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
               <Layers className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Modular Architecture</h2>
@@ -110,8 +117,8 @@ export function FoundationPage() {
             </p>
           </Card>
 
-          <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-secondary">
+          <Card variant="muted">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Security by Design</h2>
@@ -122,7 +129,7 @@ export function FoundationPage() {
           </Card>
 
           <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-success">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
               <Route className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Strict Type Safety</h2>
@@ -136,7 +143,7 @@ export function FoundationPage() {
         <section className="grid gap-6 lg:grid-cols-2">
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <Palette className="h-5 w-5 text-primary" />
+              <Palette className="h-5 w-5 text-[var(--sw-primary)]" />
               <h2 className="text-lg font-semibold">Design Tokens</h2>
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -159,22 +166,22 @@ export function FoundationPage() {
             </div>
           </Card>
 
-          <Card>
+          <Card variant="muted">
             <div className="mb-4 flex items-center gap-2">
-              <Lock className="h-5 w-5 text-secondary" />
+              <Lock className="h-5 w-5 text-[var(--sw-secondary-text)]" />
               <h2 className="text-lg font-semibold">Implementation Roadmap</h2>
             </div>
             <ul className="space-y-2.5">
               {ROADMAP_PHASES.map((item) => (
                 <li
                   key={item.phase}
-                  className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem]"
+                  className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-[0.875rem]"
                 >
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2
                       className={`h-4 w-4 ${
                         item.status === 'Active'
-                          ? 'text-secondary'
+                          ? 'text-[var(--sw-secondary-text)]'
                           : 'text-[var(--sw-text-secondary)] opacity-40'
                       }`}
                     />

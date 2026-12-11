@@ -253,7 +253,7 @@ export function TransactionsPage() {
         </div>
       </div>
 
-      <Card className="p-4 sm:p-5">
+      <Card variant="muted" className="p-4 sm:p-5">
         <TransactionFilters
           filters={filters}
           onChange={handleFiltersChange}

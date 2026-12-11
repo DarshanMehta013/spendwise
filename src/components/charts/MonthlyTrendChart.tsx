@@ -31,11 +31,11 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
 
         <div className="flex items-center gap-4 text-xs">
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-income)]" />
             Income
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-expense)]" />
             Expenses
           </span>
         </div>
@@ -49,27 +49,27 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
           >
             <defs>
               <linearGradient id="swIncomeGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#14B8A6" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#14B8A6" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--sw-chart-income)" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="var(--sw-chart-income)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="swExpenseGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#5145CD" stopOpacity={0.28} />
-                <stop offset="95%" stopColor="#5145CD" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--sw-chart-expense)" stopOpacity={0.28} />
+                <stop offset="95%" stopColor="var(--sw-chart-expense)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--sw-border)"
+              stroke="var(--sw-chart-grid)"
               vertical={false}
             />
             <XAxis
               dataKey="month"
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) => {
@@ -78,6 +78,7 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
               }}
             />
             <Tooltip
+              cursor={{ stroke: 'var(--sw-border-strong)', strokeDasharray: '3 3' }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
                 name,
@@ -90,12 +91,13 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
                 fontSize: '12px',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
+              labelStyle={{ color: 'var(--sw-text-secondary)' }}
             />
             <Area
               type="monotone"
               dataKey="income"
               name="Income"
-              stroke="#14B8A6"
+              stroke="var(--sw-chart-income)"
               strokeWidth={2.2}
               fill="url(#swIncomeGrad)"
             />
@@ -103,7 +105,7 @@ export function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
               type="monotone"
               dataKey="expenses"
               name="Expenses"
-              stroke="#5145CD"
+              stroke="var(--sw-chart-expense)"
               strokeWidth={2.2}
               fill="url(#swExpenseGrad)"
             />

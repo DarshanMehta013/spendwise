@@ -111,10 +111,10 @@ export function DashboardLayout() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary',
+                    'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)]',
                     isActive
-                      ? 'bg-primary text-white shadow-sm shadow-primary/25'
-                      : 'text-[var(--sw-text-secondary)] hover:bg-black/5 hover:text-[var(--sw-text-primary)] dark:hover:bg-white/5',
+                      ? 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-sm shadow-[var(--sw-primary)]/25'
+                      : 'text-[var(--sw-text-secondary)] hover:bg-[var(--sw-primary-soft)] hover:text-[var(--sw-text-primary)]',
                   )
                 }
               >
@@ -126,7 +126,7 @@ export function DashboardLayout() {
         </nav>
       </div>
 
-      <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3.5 text-xs">
+      <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] dark:bg-[var(--sw-surface-muted)] p-3.5 text-xs shadow-[var(--sw-shadow-sm)]">
         <p className="font-semibold text-[var(--sw-text-primary)] truncate">
           {displayName}
         </p>
@@ -137,7 +137,7 @@ export function DashboardLayout() {
           type="button"
           disabled={signingOut}
           onClick={handleLogout}
-          className="mt-3 inline-flex items-center gap-1.5 font-semibold text-danger hover:underline cursor-pointer disabled:opacity-50"
+          className="mt-3 inline-flex items-center gap-1.5 font-semibold text-[var(--sw-danger)] hover:underline cursor-pointer disabled:opacity-50"
         >
           <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
@@ -150,13 +150,13 @@ export function DashboardLayout() {
     <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] flex">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-[0.875rem] focus:font-semibold focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[var(--sw-primary)] focus:px-4 focus:py-2 focus:text-[0.875rem] focus:font-semibold focus:text-[#FCF1E9] focus:shadow-lg"
       >
         Skip to main content
       </a>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block lg:w-64 lg:shrink-0 border-r border-[var(--sw-border)] bg-[var(--sw-surface)]">
+      <aside className="hidden lg:block lg:w-64 lg:shrink-0 border-r border-[var(--sw-border)] bg-[var(--sw-surface-muted)] dark:bg-[var(--sw-surface)]">
         <div className="sticky top-0 h-screen">{renderSidebarContent()}</div>
       </aside>
 
@@ -179,7 +179,7 @@ export function DashboardLayout() {
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
               aria-label="Mobile navigation drawer"
-              className="relative z-10 h-full w-72 border-r border-[var(--sw-border)] bg-[var(--sw-surface)] shadow-xl"
+              className="relative z-10 h-full w-72 border-r border-[var(--sw-border)] bg-[var(--sw-surface-muted)] dark:bg-[var(--sw-surface)] shadow-xl"
             >
               {renderSidebarContent()}
             </motion.aside>
@@ -197,7 +197,7 @@ export function DashboardLayout() {
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="rounded-xl border border-[var(--sw-border)] p-2 text-[var(--sw-text-primary)] hover:bg-black/5 dark:hover:bg-white/5 lg:hidden cursor-pointer"
+                className="rounded-xl border border-[var(--sw-border)] p-2 text-[var(--sw-text-primary)] hover:bg-[var(--sw-primary-soft)] lg:hidden cursor-pointer"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -231,10 +231,10 @@ export function DashboardLayout() {
                   }}
                   aria-label="Notifications"
                   aria-expanded={notificationsOpen}
-                  className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] transition-colors cursor-pointer"
+                  className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] text-[var(--sw-text-secondary)] hover:bg-[var(--sw-primary-soft)]/50 hover:text-[var(--sw-text-primary)] transition-colors cursor-pointer"
                 >
                   <Bell className="h-4 w-4" />
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-secondary" />
+                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--sw-accent)]" />
                 </button>
 
                 {notificationsOpen && (
@@ -262,7 +262,7 @@ export function DashboardLayout() {
                   }}
                   aria-label="User profile menu"
                   aria-expanded={profileMenuOpen}
-                  className="flex items-center gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-2.5 py-1.5 text-[0.875rem] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-2.5 py-1.5 text-[0.875rem] hover:bg-[var(--sw-primary-soft)]/50 transition-colors cursor-pointer"
                 >
                   {profile?.avatarUrl ? (
                     <img
@@ -273,7 +273,7 @@ export function DashboardLayout() {
                       className="h-6 w-6 rounded-lg object-cover"
                     />
                   ) : (
-                    <div className="sw-gradient-brand flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold text-white">
+                    <div className="sw-gradient-brand flex h-6 w-6 items-center justify-center rounded-lg text-xs font-bold text-[#FCF1E9]">
                       <User className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                   )}
@@ -300,7 +300,7 @@ export function DashboardLayout() {
                       <Link
                         to="/settings"
                         role="menuitem"
-                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium hover:bg-black/5 dark:hover:bg-white/5"
+                        className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium hover:bg-[var(--sw-primary-soft)]"
                       >
                         <Settings className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Settings</span>
@@ -310,7 +310,7 @@ export function DashboardLayout() {
                         role="menuitem"
                         disabled={signingOut}
                         onClick={handleLogout}
-                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-danger hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer disabled:opacity-50"
+                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[var(--sw-danger)] hover:bg-[var(--sw-danger-soft)] cursor-pointer disabled:opacity-50"
                       >
                         <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>

@@ -53,11 +53,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId ?? hintId}
             className={cn(
-              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50',
+              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 transition-colors focus:border-[var(--sw-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-primary)]/20 disabled:cursor-not-allowed disabled:opacity-50',
               leftIcon && 'pl-10',
               rightElement && 'pr-10',
               error
-                ? 'border-danger focus:border-danger focus:ring-danger/20'
+                ? 'border-[var(--sw-danger)] focus:border-[var(--sw-danger)] focus:ring-[var(--sw-danger)]/20'
                 : 'border-[var(--sw-border-strong)]',
               className,
             )}
@@ -71,7 +71,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error ? (
-          <p id={errorId} role="alert" className="text-xs font-medium text-danger">
+          <p id={errorId} role="alert" className="text-xs font-medium text-[var(--sw-danger)]">
             {error}
           </p>
         ) : hint ? (

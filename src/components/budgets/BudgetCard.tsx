@@ -21,10 +21,10 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
 
   const barColorClass =
     status === 'exceeded'
-      ? 'bg-danger'
+      ? 'bg-[var(--sw-danger)]'
       : status === 'warning'
-        ? 'bg-warning'
-        : 'bg-secondary';
+        ? 'bg-[var(--sw-warning)]'
+        : 'bg-[var(--sw-success)]';
 
   const statusBadge =
     status === 'exceeded'
@@ -65,7 +65,7 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label={`${budget.category} budget usage`}
-            className="h-2.5 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10"
+            className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--sw-surface-muted)] border border-[var(--sw-border)]"
           >
             <div
               className={`h-full rounded-full transition-all duration-300 ${barColorClass}`}
@@ -78,15 +78,15 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
         <div
           className={`flex items-start gap-2 rounded-xl px-3 py-2 text-xs ${
             status === 'exceeded'
-              ? 'bg-[var(--sw-danger-soft)] text-danger'
+              ? 'bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]'
               : status === 'warning'
-                ? 'bg-[var(--sw-warning-soft)] text-warning'
-                : 'bg-[var(--sw-bg)] text-[var(--sw-text-secondary)]'
+                ? 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]'
+                : 'bg-[var(--sw-surface-muted)] text-[var(--sw-text-secondary)]'
           }`}
         >
           {status === 'normal' ? (
             <CheckCircle2
-              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--sw-success)]"
               aria-hidden="true"
             />
           ) : (

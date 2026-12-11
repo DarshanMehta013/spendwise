@@ -105,7 +105,7 @@ export function TransactionForm({
         <span className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
           Type
         </span>
-        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-1">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
           {(['expense', 'income'] as const).map((typeOption) => {
             const active = selectedType === typeOption;
             return (
@@ -116,8 +116,8 @@ export function TransactionForm({
                 className={`h-9 rounded-lg text-[0.875rem] font-medium capitalize transition-all cursor-pointer ${
                   active
                     ? typeOption === 'income'
-                      ? 'bg-success text-white shadow-xs'
-                      : 'bg-primary text-white shadow-xs'
+                      ? 'bg-[var(--sw-success)] text-white shadow-xs'
+                      : 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-xs'
                     : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                 }`}
               >

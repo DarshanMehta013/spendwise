@@ -33,11 +33,11 @@ export function IncomeVsExpensesBarChart({
 
         <div className="flex items-center gap-4 text-xs">
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-income)]" />
             Income
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-expense)]" />
             Expenses
           </span>
         </div>
@@ -52,17 +52,17 @@ export function IncomeVsExpensesBarChart({
           >
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--sw-border)"
+              stroke="var(--sw-chart-grid)"
               vertical={false}
             />
             <XAxis
               dataKey="month"
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#8490A5', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) => {
@@ -71,7 +71,7 @@ export function IncomeVsExpensesBarChart({
               }}
             />
             <Tooltip
-              cursor={{ fill: 'rgba(132, 144, 165, 0.08)' }}
+              cursor={{ fill: 'var(--sw-chart-grid)' }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
                 name,
@@ -84,18 +84,19 @@ export function IncomeVsExpensesBarChart({
                 fontSize: '12px',
               }}
               itemStyle={{ color: 'var(--sw-text-primary)' }}
+              labelStyle={{ color: 'var(--sw-text-secondary)' }}
             />
             <Bar
               dataKey="income"
               name="Income"
-              fill="#14B8A6"
+              fill="var(--sw-chart-income)"
               radius={[6, 6, 0, 0]}
               maxBarSize={28}
             />
             <Bar
               dataKey="expenses"
               name="Expenses"
-              fill="#5145CD"
+              fill="var(--sw-chart-expense)"
               radius={[6, 6, 0, 0]}
               maxBarSize={28}
             />

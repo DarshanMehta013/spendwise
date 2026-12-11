@@ -39,7 +39,7 @@ export function TransactionCard({
 
         <p
           className={`shrink-0 font-body text-[0.875rem] font-bold tabular-nums ${
-            isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
+            isIncome ? 'text-[var(--sw-success)]' : 'text-[var(--sw-text-primary)]'
           }`}
         >
           {isIncome ? '+' : '-'}

@@ -190,7 +190,7 @@ export function SettingsPage() {
         {/* Profile Settings */}
         <Card className="p-6">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-secondary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]">
               <User className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -206,7 +206,7 @@ export function SettingsPage() {
             noValidate
             className="space-y-4"
           >
-            <div className="flex items-center gap-4 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3.5">
+            <div className="flex items-center gap-4 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-3.5">
               {watchedAvatarUrl ? (
                 <img
                   src={watchedAvatarUrl}
@@ -216,7 +216,7 @@ export function SettingsPage() {
                   className="h-14 w-14 shrink-0 rounded-2xl object-cover border border-[var(--sw-border)]"
                 />
               ) : (
-                <div className="sw-gradient-brand flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-white shadow-sm">
+                <div className="sw-gradient-brand flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-lg font-bold text-[#FCF1E9] shadow-sm">
                   {initials || 'SW'}
                 </div>
               )}
@@ -268,7 +268,7 @@ export function SettingsPage() {
         {/* Application & Dashboard Preferences */}
         <Card className="p-6 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
               <Sliders className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
@@ -341,10 +341,10 @@ export function SettingsPage() {
             {/* Theme Preference */}
             <div className="space-y-1.5">
               <span className="flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
-                <Palette className="h-4 w-4 text-primary" aria-hidden="true" />
+                <Palette className="h-4 w-4 text-[var(--sw-primary)]" aria-hidden="true" />
                 <span>Theme</span>
               </span>
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-1">
+              <div className="grid grid-cols-3 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
                 {themeOptions.map((opt) => {
                   const Icon = opt.icon;
                   const active = prefsDraft.themePreference === opt.value;
@@ -361,7 +361,7 @@ export function SettingsPage() {
                       aria-pressed={active}
                       className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         active
-                          ? 'bg-primary text-white shadow-xs'
+                          ? 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-xs'
                           : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                       }`}
                     >
@@ -428,9 +428,9 @@ export function SettingsPage() {
         </Card>
 
         {/* Account Management */}
-        <Card className="p-6 lg:col-span-2 space-y-5">
+        <Card variant="muted" className="p-6 lg:col-span-2 space-y-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-success">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
               <Shield className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>

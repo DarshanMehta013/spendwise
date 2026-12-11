@@ -26,7 +26,7 @@ export function StatCard({
   deltaLabel,
   deltaTone = 'neutral',
   icon,
-  iconBgClass = 'bg-[var(--sw-primary-soft)] text-primary',
+  iconBgClass = 'bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]',
   isPlaceholder = false,
 }: StatCardProps) {
   return (

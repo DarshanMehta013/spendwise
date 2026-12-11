@@ -158,19 +158,19 @@ export function DashboardPage() {
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-32 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5"
+                className="h-32 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)]"
               />
             ))}
           </div>
           <div className="grid gap-6 lg:grid-cols-5">
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5 lg:col-span-3" />
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5 lg:col-span-2" />
+            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)] lg:col-span-3" />
+            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)] lg:col-span-2" />
           </div>
         </div>
       ) : error ? (
         /* Error State */
         <Card className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-danger">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-lg font-semibold">
@@ -192,7 +192,7 @@ export function DashboardPage() {
       ) : transactions.length === 0 ? (
         /* First-Time User Empty State */
         <Card className="flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="sw-gradient-brand mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-md">
+          <div className="sw-gradient-brand mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-[#FCF1E9] shadow-md">
             <Wallet className="h-7 w-7" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold">Welcome to your SpendWise Ledger</h2>
@@ -218,28 +218,28 @@ export function DashboardPage() {
               value={formatCurrency(metrics.totalBalance)}
               subtitle={`All-time income (${formatCurrency(metrics.allTimeIncome)}) − expenses (${formatCurrency(metrics.allTimeExpenses)})`}
               icon={<Wallet className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-primary-soft)] text-primary"
+              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]"
             />
             <StatCard
               label="Income This Month"
               value={formatCurrency(metrics.monthlyIncome)}
               subtitle={metrics.currentMonthLabel}
               icon={<ArrowUpRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-success-soft)] text-success"
+              iconBgClass="bg-[var(--sw-success-soft)] text-[var(--sw-success)]"
             />
             <StatCard
               label="Expenses This Month"
               value={formatCurrency(metrics.monthlyExpenses)}
               subtitle={metrics.currentMonthLabel}
               icon={<ArrowDownRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-danger-soft)] text-danger"
+              iconBgClass="bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]"
             />
             <StatCard
               label="Savings Rate"
               value={savingsRateValue}
               subtitle={savingsRateSubtitle}
               icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-secondary-soft)] text-secondary"
+              iconBgClass="bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]"
             />
           </section>
 

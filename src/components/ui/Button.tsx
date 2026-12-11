@@ -12,14 +12,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary text-white hover:bg-[#4338CA] shadow-sm shadow-primary/20',
+    'bg-[var(--sw-primary)] text-[#FCF1E9] hover:bg-[var(--sw-primary-hover)] shadow-sm shadow-[var(--sw-primary)]/20',
   secondary:
-    'bg-secondary text-white hover:bg-[#0D9488] shadow-sm shadow-secondary/20',
+    'bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)] border border-[var(--sw-secondary)]/40 hover:bg-[var(--sw-secondary)]/35 shadow-sm',
   outline:
-    'border border-[var(--sw-border-strong)] bg-transparent text-[var(--sw-text-primary)] hover:bg-black/5 dark:hover:bg-white/5',
+    'border border-[var(--sw-border-strong)] bg-transparent text-[var(--sw-text-primary)] hover:bg-[var(--sw-primary-soft)]/50',
   ghost:
-    'bg-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] hover:bg-black/5 dark:hover:bg-white/5',
-  danger: 'bg-danger text-white hover:bg-[#DC2626] shadow-sm shadow-danger/20',
+    'bg-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] hover:bg-[var(--sw-primary-soft)]/50',
+  danger:
+    'bg-[var(--sw-danger)] text-white hover:opacity-90 shadow-sm shadow-[var(--sw-danger)]/20',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -43,7 +44,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+        'inline-flex items-center justify-center font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-primary)] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
         variantClasses[variant],
         sizeClasses[size],
         className,

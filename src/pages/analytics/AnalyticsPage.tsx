@@ -67,7 +67,7 @@ export function AnalyticsPage() {
         <div
           role="group"
           aria-label="Analytics date period"
-          className="inline-flex flex-wrap gap-1 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-1"
+          className="inline-flex flex-wrap gap-1 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
         >
           {PERIOD_OPTIONS.map((opt) => {
             const active = period === opt.value;
@@ -79,7 +79,7 @@ export function AnalyticsPage() {
                 aria-pressed={active}
                 className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-primary text-white shadow-xs'
+                    ? 'bg-[var(--sw-primary)] text-[#FCF1E9] shadow-xs'
                     : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                 }`}
               >
@@ -97,18 +97,18 @@ export function AnalyticsPage() {
             {Array.from({ length: 5 }).map((_, idx) => (
               <div
                 key={idx}
-                className="h-32 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5"
+                className="h-32 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)]"
               />
             ))}
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5" />
-            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-black/5 dark:bg-white/5" />
+            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)]" />
+            <div className="h-80 animate-pulse rounded-[var(--sw-radius-lg)] bg-[var(--sw-surface-muted)]" />
           </div>
         </div>
       ) : error ? (
         <Card className="flex flex-col items-center justify-center py-16 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-danger">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]">
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-lg font-semibold">Unable to load analytics</h2>
@@ -127,7 +127,7 @@ export function AnalyticsPage() {
         </Card>
       ) : transactions.length === 0 ? (
         <Card className="flex flex-col items-center justify-center px-6 py-16 text-center">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-primary">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
             <BarChart3 className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold">No analytics data yet</h2>
@@ -154,14 +154,14 @@ export function AnalyticsPage() {
               value={formatCurrency(analytics.totalIncome)}
               subtitle={analytics.periodLabel}
               icon={<ArrowUpRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-success-soft)] text-success"
+              iconBgClass="bg-[var(--sw-success-soft)] text-[var(--sw-success)]"
             />
             <StatCard
               label="Total Expenses"
               value={formatCurrency(analytics.totalExpenses)}
               subtitle={analytics.periodLabel}
               icon={<ArrowDownRight className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-danger-soft)] text-danger"
+              iconBgClass="bg-[var(--sw-danger-soft)] text-[var(--sw-danger)]"
             />
             <StatCard
               label="Savings"
@@ -172,7 +172,7 @@ export function AnalyticsPage() {
                   : 'No income in period'
               }
               icon={<PiggyBank className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-secondary-soft)] text-secondary"
+              iconBgClass="bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]"
             />
             <StatCard
               label="Top Category"
@@ -187,14 +187,14 @@ export function AnalyticsPage() {
                   : 'No expenses in period'
               }
               icon={<Flame className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-warning-soft)] text-warning"
+              iconBgClass="bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]"
             />
             <StatCard
               label="Avg Monthly Spend"
               value={formatCurrency(analytics.averageMonthlyExpenses)}
               subtitle={`Across ${analytics.periodLabel.toLowerCase()}`}
               icon={<Calculator className="h-5 w-5" aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-primary-soft)] text-primary"
+              iconBgClass="bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]"
             />
           </section>
 
@@ -219,7 +219,7 @@ export function AnalyticsPage() {
               />
             </div>
 
-            <Card className="p-5 sm:p-6 lg:col-span-3">
+            <Card variant="muted" className="p-5 sm:p-6 lg:col-span-3">
               <div className="mb-4">
                 <h2 className="text-base font-semibold">
                   Spending Distribution
@@ -261,7 +261,7 @@ export function AnalyticsPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--sw-surface)] border border-[var(--sw-border)]">
                         <div
                           className="h-full rounded-full transition-all duration-300"
                           style={{
