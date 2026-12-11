@@ -47,10 +47,10 @@ export function ForgotPasswordPage() {
         subtitle="Password reset instructions sent"
       >
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
+          <p className="text-sm leading-relaxed text-[var(--sw-text-secondary)]">
             If an account exists for{' '}
             <span className="font-semibold text-[var(--sw-text-primary)]">
               {sentEmail}
@@ -58,7 +58,7 @@ export function ForgotPasswordPage() {
             , you will receive a password reset link shortly.
           </p>
           <Link to="/login" className="block pt-2">
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" size="lg" className="w-full">
               Back to Sign In
             </Button>
           </Link>
@@ -76,7 +76,7 @@ export function ForgotPasswordPage() {
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs text-[var(--sw-expense)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{authError}</span>
@@ -96,8 +96,9 @@ export function ForgotPasswordPage() {
 
           <Button
             type="submit"
+            size="lg"
             disabled={!isConfigured || isSubmitting}
-            className="w-full h-11"
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -110,11 +111,11 @@ export function ForgotPasswordPage() {
           </Button>
         </form>
 
-        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
+        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
           Remembered your password?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
           >
             Sign in
           </Link>

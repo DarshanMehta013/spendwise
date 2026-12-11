@@ -80,10 +80,10 @@ export function SignupPage() {
         subtitle="One quick step to activate your account"
       >
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
+          <p className="text-sm leading-relaxed text-[var(--sw-text-secondary)]">
             We sent a verification link to{' '}
             <span className="font-semibold text-[var(--sw-text-primary)]">
               {verificationEmail}
@@ -91,7 +91,7 @@ export function SignupPage() {
             . Click the link in your inbox to complete signup.
           </p>
           <Link to="/login" className="block pt-2">
-            <Button variant="outline" className="w-full">
+            <Button variant="outline" size="lg" className="w-full">
               Return to Sign In
             </Button>
           </Link>
@@ -109,7 +109,8 @@ export function SignupPage() {
         <Button
           type="button"
           variant="outline"
-          className="w-full h-11"
+          size="lg"
+          className="w-full"
           disabled={!isConfigured || googleLoading || isSubmitting}
           onClick={handleGoogleClick}
         >
@@ -138,17 +139,18 @@ export function SignupPage() {
           <span>Sign up with Google</span>
         </Button>
 
-        <div className="relative flex items-center justify-center">
-          <span className="w-full border-t border-[var(--sw-border)]" />
-          <span className="bg-[var(--sw-surface)] px-3 text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
-            or
+        <div className="flex items-center gap-3">
+          <span className="h-px flex-1 bg-[var(--sw-border)]" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--sw-text-muted)]">
+            OR
           </span>
+          <span className="h-px flex-1 bg-[var(--sw-border)]" />
         </div>
 
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs text-[var(--sw-expense)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{authError}</span>
@@ -181,14 +183,16 @@ export function SignupPage() {
             type={showPassword ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Min. 8 chars, 1 uppercase, 1 number"
+            hint="Use at least 8 characters with 1 uppercase letter and 1 number."
             leftIcon={<Lock className="h-4 w-4" />}
             error={errors.password?.message}
+            className="tabular-nums"
             rightElement={
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -216,7 +220,7 @@ export function SignupPage() {
                     ? 'Hide confirm password'
                     : 'Show confirm password'
                 }
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] cursor-pointer"
               >
                 {showConfirmPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -230,8 +234,9 @@ export function SignupPage() {
 
           <Button
             type="submit"
+            size="lg"
             disabled={!isConfigured || isSubmitting || googleLoading}
-            className="w-full h-11"
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -244,11 +249,11 @@ export function SignupPage() {
           </Button>
         </form>
 
-        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
+        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
           >
             Sign in
           </Link>

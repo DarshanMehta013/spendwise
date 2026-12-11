@@ -1,141 +1,114 @@
-import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   Layers,
   Lock,
-  Moon,
   Palette,
   Route,
   ShieldCheck,
-  Sun,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import type { ThemeMode } from '@/types';
+import { Logo } from '@/components/ui/Logo';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const COLOR_TOKENS = [
-  { name: 'Primary', hex: '#E37E31', swatchClass: 'bg-[var(--sw-primary)]' },
-  { name: 'Secondary', hex: '#B3EF8F', swatchClass: 'bg-[var(--sw-secondary)]' },
-  { name: 'Accent', hex: '#65E85E', swatchClass: 'bg-[var(--sw-accent)]' },
+  { name: 'Primary Lime', hex: '#9FE870', swatchClass: 'bg-[var(--sw-primary)]' },
+  { name: 'Forest Ink', hex: '#163300', swatchClass: 'bg-[var(--sw-secondary)]' },
   {
-    name: 'Background',
-    hex: '#FDF7F2',
+    name: 'Canvas',
+    hex: '#F7F9F5',
     swatchClass: 'bg-[var(--sw-bg)] border border-[var(--sw-border-strong)]',
   },
-  { name: 'Text', hex: '#160B03', swatchClass: 'bg-[var(--sw-text-primary)]' },
-  { name: 'Success', hex: '#16A34A', swatchClass: 'bg-[var(--sw-success)]' },
-  { name: 'Warning', hex: '#E0731F', swatchClass: 'bg-[var(--sw-warning)]' },
-  { name: 'Danger', hex: '#DC2626', swatchClass: 'bg-[var(--sw-danger)]' },
+  {
+    name: 'Surface',
+    hex: '#FFFFFF',
+    swatchClass: 'bg-[var(--sw-surface)] border border-[var(--sw-border-strong)]',
+  },
+  {
+    name: 'Muted Sage',
+    hex: '#ECEFEA',
+    swatchClass: 'bg-[var(--sw-surface-muted)] border border-[var(--sw-border)]',
+  },
+  { name: 'Primary Text', hex: '#0E0F0C', swatchClass: 'bg-[var(--sw-text-primary)]' },
+  { name: 'Income', hex: '#137333', swatchClass: 'bg-[var(--sw-income)]' },
+  { name: 'Warning', hex: '#9A4D00', swatchClass: 'bg-[var(--sw-warning)]' },
+  { name: 'Expense', hex: '#C82829', swatchClass: 'bg-[var(--sw-expense)]' },
+  { name: 'Info', hex: '#1459B3', swatchClass: 'bg-[var(--sw-info)]' },
 ];
 
 const ROADMAP_PHASES = [
-  { phase: 'Phase 0', title: 'Architecture & Foundation', status: 'Active' },
-  { phase: 'Phase 1', title: 'Supabase Schema, RLS & Auth', status: 'Planned' },
-  { phase: 'Phase 2', title: 'Accounts & Categories', status: 'Planned' },
-  { phase: 'Phase 3', title: 'Transactions Engine', status: 'Planned' },
-  { phase: 'Phase 4', title: 'Budgets & Alerts', status: 'Planned' },
-  { phase: 'Phase 5', title: 'Dashboard & Analytics', status: 'Planned' },
-  { phase: 'Phase 6', title: 'Settings & Polish', status: 'Planned' },
+  { phase: 'Phase 0', title: 'Architecture & Foundation', status: 'Complete' },
+  { phase: 'Phase 1', title: 'Supabase Schema, RLS & Auth', status: 'Complete' },
+  { phase: 'Phase 2', title: 'Accounts & Categories', status: 'Complete' },
+  { phase: 'Phase 3', title: 'Transactions Engine', status: 'Complete' },
+  { phase: 'Phase 4', title: 'Budgets & Alerts', status: 'Complete' },
+  { phase: 'Phase 5', title: 'Wise Design DNA & Analytics', status: 'Active' },
 ];
 
 /**
- * Phase 0 Foundation view: previews the SpendWise design system and architecture
- * without mock financial data or unimplemented backend integrations.
+ * Design system and architecture reference view using Wise Design DNA tokens
+ * and synced with ThemeContext.
  */
 export function FoundationPage() {
-  const [theme, setTheme] = useState<ThemeMode>('light');
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle('dark', theme === 'dark');
-  }, [theme]);
-
   return (
-    <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] transition-colors duration-150">
       <header className="sticky top-0 z-10 sw-glass">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="sw-gradient-brand flex h-10 w-10 items-center justify-center rounded-xl text-[#FCF1E9] font-bold shadow-md">
-              S
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-tight">SpendWise</span>
-              <p className="text-xs text-[var(--sw-text-secondary)]">
-                Personal Finance Intelligence Platform
-              </p>
-            </div>
-          </div>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+          <Logo to="/" showSubtitle className="shrink-0 whitespace-nowrap" />
 
-          <div className="flex items-center gap-3">
-            <Badge tone="primary">Phase 0 · Foundation</Badge>
-            <Button
-              variant="outline"
-              size="sm"
-              aria-label="Toggle color theme"
-              onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-            >
-              {theme === 'light' ? (
-                <>
-                  <Moon className="h-4 w-4" />
-                  <span>Dark</span>
-                </>
-              ) : (
-                <>
-                  <Sun className="h-4 w-4" />
-                  <span>Light</span>
-                </>
-              )}
-            </Button>
+          <div className="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+            <Badge tone="primary" className="hidden sm:inline-flex">
+              Wise Design DNA
+            </Badge>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
         <section className="space-y-3">
-          <Badge tone="secondary">Architecture & Design System Ready</Badge>
-          <h1 className="text-3xl font-bold sm:text-4xl">
-            Foundation Initialized
+          <Badge tone="income">Design System &amp; Architecture</Badge>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+            SpendWise Foundation
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--sw-text-secondary)]">
-            This workspace contains the Phase 0 project scaffold, strict TypeScript
-            configuration, Tailwind CSS design tokens, folder architecture, and
-            technical documentation. Authentication, database integration, and
-            financial modules will be built incrementally in subsequent phases.
+            Built on Wise-inspired high-contrast flat surfaces, Plus Jakarta Sans
+            display typography, Inter tabular numerals, strict TypeScript, and
+            PostgreSQL Row Level Security.
           </p>
         </section>
 
         <section className="grid gap-6 md:grid-cols-3">
           <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary)]">
-              <Layers className="h-5 w-5" />
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-primary-soft)] text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]">
+              <Layers className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h2 className="text-base font-semibold">Modular Architecture</h2>
-            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
+            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
               Separated layers for UI primitives, feature modules, Zod schemas,
               Supabase services, hooks, and contexts.
             </p>
           </Card>
 
           <Card variant="muted">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-secondary-soft)] text-[var(--sw-secondary-text)]">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
+              <ShieldCheck className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h2 className="text-base font-semibold">Security by Design</h2>
-            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
-              PostgreSQL Row Level Security (RLS) per user, strict client-only anon
-              keys, and zero hardcoded secrets.
+            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
+              PostgreSQL Row Level Security (RLS) per user, strict client-only
+              anon keys, and zero hardcoded secrets.
             </p>
           </Card>
 
           <Card>
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-success-soft)] text-[var(--sw-success)]">
-              <Route className="h-5 w-5" />
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
+              <Route className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <h2 className="text-base font-semibold">Strict Type Safety</h2>
-            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
-              TypeScript strict mode with path aliases, Zod runtime validation, and
-              Recharts-ready analytics structure.
+            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
+              TypeScript strict mode with path aliases, Zod runtime validation,
+              and Recharts analytics pipelines.
             </p>
           </Card>
         </section>
@@ -143,10 +116,14 @@ export function FoundationPage() {
         <section className="grid gap-6 lg:grid-cols-2">
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <Palette className="h-5 w-5 text-[var(--sw-primary)]" />
+              <Palette
+                className="h-5 w-5 text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <h2 className="text-lg font-semibold">Design Tokens</h2>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2">
               {COLOR_TOKENS.map((token) => (
                 <div
                   key={token.name}
@@ -156,8 +133,8 @@ export function FoundationPage() {
                     className={`h-8 w-8 shrink-0 rounded-lg ${token.swatchClass}`}
                   />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold truncate">{token.name}</p>
-                    <p className="text-xs text-[var(--sw-text-secondary)]">
+                    <p className="truncate text-xs font-semibold">{token.name}</p>
+                    <p className="font-mono text-xs tabular-nums text-[var(--sw-text-muted)]">
                       {token.hex}
                     </p>
                   </div>
@@ -168,29 +145,37 @@ export function FoundationPage() {
 
           <Card variant="muted">
             <div className="mb-4 flex items-center gap-2">
-              <Lock className="h-5 w-5 text-[var(--sw-secondary-text)]" />
+              <Lock
+                className="h-5 w-5 text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <h2 className="text-lg font-semibold">Implementation Roadmap</h2>
             </div>
             <ul className="space-y-2.5">
               {ROADMAP_PHASES.map((item) => (
                 <li
                   key={item.phase}
-                  className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-[0.875rem]"
+                  className="flex items-center justify-between gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-sm"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <CheckCircle2
-                      className={`h-4 w-4 ${
-                        item.status === 'Active'
-                          ? 'text-[var(--sw-secondary-text)]'
-                          : 'text-[var(--sw-text-secondary)] opacity-40'
+                      className={`h-4 w-4 shrink-0 ${
+                        item.status === 'Complete'
+                          ? 'text-[var(--sw-income)]'
+                          : 'text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)]'
                       }`}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
                     />
-                    <span className="font-medium">{item.phase}</span>
-                    <span className="text-[var(--sw-text-secondary)]">
+                    <span className="shrink-0 font-semibold tabular-nums">
+                      {item.phase}
+                    </span>
+                    <span className="truncate text-[var(--sw-text-secondary)]">
                       {item.title}
                     </span>
                   </div>
-                  <Badge tone={item.status === 'Active' ? 'success' : 'neutral'}>
+                  <Badge tone={item.status === 'Complete' ? 'income' : 'primary'}>
                     {item.status}
                   </Badge>
                 </li>

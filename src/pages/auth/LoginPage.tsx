@@ -4,11 +4,19 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { toast } from 'sonner';
+import { z } from 'zod';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { useAuth } from '@/hooks/useAuth';
 import { loginSchema, type LoginFormValues } from '@/schemas/auth';
+
+const loginFormSchema = loginSchema.extend({
+  password: z
+    .string()
+    .min(1, 'Password is required')
+    .min(8, 'Password must be at least 8 characters'),
+});
 
 export function LoginPage() {
   const { login, loginWithGoogle, resendVerificationEmail, isConfigured } =
@@ -26,7 +34,7 @@ export function LoginPage() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(loginFormSchema),
     mode: 'onTouched',
   });
 
@@ -80,7 +88,8 @@ export function LoginPage() {
         <Button
           type="button"
           variant="outline"
-          className="w-full h-11"
+          size="lg"
+          className="w-full"
           disabled={!isConfigured || googleLoading || isSubmitting}
           onClick={handleGoogleClick}
         >
@@ -109,17 +118,18 @@ export function LoginPage() {
           <span>Continue with Google</span>
         </Button>
 
-        <div className="relative flex items-center justify-center">
-          <span className="w-full border-t border-[var(--sw-border)]" />
-          <span className="bg-[var(--sw-surface)] px-3 text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
-            or
+        <div className="flex items-center gap-3">
+          <span className="h-px flex-1 bg-[var(--sw-border)]" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-[var(--sw-text-muted)]">
+            OR
           </span>
+          <span className="h-px flex-1 bg-[var(--sw-border)]" />
         </div>
 
         {authError && (
           <div
             role="alert"
-            className="space-y-2 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
+            className="space-y-2 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs text-[var(--sw-expense)]"
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -164,7 +174,7 @@ export function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-[var(--sw-primary)] cursor-pointer"
+                  className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -178,7 +188,7 @@ export function LoginPage() {
             <div className="flex justify-end">
               <Link
                 to="/forgot-password"
-                className="text-xs font-medium text-[var(--sw-primary)] hover:underline"
+                className="text-xs font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -187,8 +197,9 @@ export function LoginPage() {
 
           <Button
             type="submit"
+            size="lg"
             disabled={!isConfigured || isSubmitting || googleLoading}
-            className="w-full h-11"
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -201,11 +212,11 @@ export function LoginPage() {
           </Button>
         </form>
 
-        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
+        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
           Don&apos;t have an account?{' '}
           <Link
             to="/register"
-            className="font-semibold text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
           >
             Create one
           </Link>

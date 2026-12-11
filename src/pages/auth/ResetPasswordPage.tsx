@@ -50,7 +50,7 @@ export function ResetPasswordPage() {
         {authError && (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-danger)]/30 bg-[var(--sw-danger-soft)] p-3 text-xs text-[var(--sw-danger)]"
+            className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3 text-xs text-[var(--sw-expense)]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{authError}</span>
@@ -63,14 +63,16 @@ export function ResetPasswordPage() {
             type={showPassword ? 'text' : 'password'}
             autoComplete="new-password"
             placeholder="Min. 8 chars, 1 uppercase, 1 number"
+            hint="Use at least 8 characters with 1 uppercase letter and 1 number."
             leftIcon={<Lock className="h-4 w-4" />}
             error={errors.password?.message}
+            className="tabular-nums"
             rightElement={
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] cursor-pointer"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -96,7 +98,7 @@ export function ResetPasswordPage() {
                 aria-label={
                   showConfirm ? 'Hide confirm password' : 'Show confirm password'
                 }
-                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] cursor-pointer"
               >
                 {showConfirm ? (
                   <EyeOff className="h-4 w-4" />
@@ -110,8 +112,9 @@ export function ResetPasswordPage() {
 
           <Button
             type="submit"
+            size="lg"
             disabled={!isConfigured || isSubmitting}
-            className="w-full h-11"
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -124,10 +127,10 @@ export function ResetPasswordPage() {
           </Button>
         </form>
 
-        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
+        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
           <Link
             to="/login"
-            className="font-semibold text-[var(--sw-primary)] hover:underline"
+            className="font-semibold text-[var(--sw-primary-ink)] dark:text-[var(--sw-primary)] hover:underline"
           >
             Return to Sign In
           </Link>
