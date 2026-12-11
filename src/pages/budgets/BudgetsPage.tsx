@@ -153,7 +153,7 @@ export function BudgetsPage() {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Budgets
           </h1>
-          <p className="text-sm text-[var(--sw-text-secondary)]">
+          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
             Set monthly category spending limits and monitor real-time usage.
           </p>
         </div>
@@ -169,7 +169,7 @@ export function BudgetsPage() {
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <span className="min-w-32 text-center text-sm font-semibold px-2">
+            <span className="min-w-32 text-center text-[0.875rem] font-semibold px-2">
               {monthLabel}
             </span>
             <Button
@@ -216,7 +216,7 @@ export function BudgetsPage() {
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-lg font-semibold">Unable to load budgets</h2>
-          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
             {error}
           </p>
           <Button
@@ -237,7 +237,7 @@ export function BudgetsPage() {
           <h2 className="text-lg font-semibold">
             No budgets set for {monthLabel}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
             Create your first monthly category limit to track spending progress
             and receive early threshold alerts.
           </p>

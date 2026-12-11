@@ -74,7 +74,7 @@ export function TransactionFilters({
                 category: 'all',
               });
             }}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="all">All Types</option>
             <option value="expense">Expenses</option>
@@ -93,7 +93,7 @@ export function TransactionFilters({
             id="filter-category"
             value={filters.category}
             onChange={(e) => onChange({ ...filters, category: e.target.value })}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="all">All Categories</option>
             {categoryOptions.map((cat) => (
@@ -121,7 +121,7 @@ export function TransactionFilters({
                 sortBy: e.target.value as TransactionSortOption,
               })
             }
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>

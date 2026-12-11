@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-[var(--sw-text-primary)]"
+            className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
           >
             {label}
           </label>
@@ -53,7 +53,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={errorId ?? hintId}
             className={cn(
-              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50',
+              'h-11 w-full rounded-xl border bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50',
               leftIcon && 'pl-10',
               rightElement && 'pr-10',
               error

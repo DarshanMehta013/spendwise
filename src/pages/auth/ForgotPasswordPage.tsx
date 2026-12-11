@@ -50,7 +50,7 @@ export function ForgotPasswordPage() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-success-soft)] text-success">
             <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-sm leading-relaxed text-[var(--sw-text-secondary)]">
+          <p className="text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
             If an account exists for{' '}
             <span className="font-semibold text-[var(--sw-text-primary)]">
               {sentEmail}
@@ -110,7 +110,7 @@ export function ForgotPasswordPage() {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
+        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
           Remembered your password?{' '}
           <Link
             to="/login"

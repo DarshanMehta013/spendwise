@@ -35,11 +35,11 @@ export function Logo({ to = '/', showSubtitle = false, className }: LogoProps) {
         </svg>
       </div>
       <div className="leading-tight">
-        <span className="block text-base font-bold tracking-tight text-[var(--sw-text-primary)]">
+        <span className="block font-heading text-base font-bold leading-snug text-[var(--sw-text-primary)]">
           SpendWise
         </span>
         {showSubtitle && (
-          <span className="block text-[11px] font-medium text-[var(--sw-text-secondary)]">
+          <span className="block font-body text-[11px] font-medium text-[var(--sw-text-secondary)]">
             Finance Intelligence
           </span>
         )}

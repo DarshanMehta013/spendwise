@@ -80,7 +80,7 @@ export function LandingPage() {
 
           <nav
             aria-label="Primary landing navigation"
-            className="hidden items-center gap-6 text-sm font-medium text-[var(--sw-text-secondary)] md:flex"
+            className="hidden items-center gap-6 font-body text-[0.875rem] font-medium text-[var(--sw-text-secondary)] md:flex"
           >
             <a
               href="#features"
@@ -136,14 +136,14 @@ export function LandingPage() {
               <span>Personal Finance Intelligence Platform</span>
             </Badge>
 
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-4xl font-bold leading-snug sm:text-5xl lg:text-6xl">
               Master your cashflow with{' '}
               <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                 calm precision
               </span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--sw-text-secondary)] sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl font-body text-base leading-relaxed text-[var(--sw-text-secondary)] sm:text-lg">
               SpendWise brings together your accounts, categorized transactions,
               monthly budgets, and cashflow analytics in one clean, secure
               workspace.
@@ -177,10 +177,10 @@ export function LandingPage() {
                 <Badge tone="secondary" className="mb-2">
                   Interactive UI Preview · Sample Data
                 </Badge>
-                <h2 className="text-2xl font-bold">
+                <h2 className="font-heading text-2xl font-bold leading-snug">
                   Designed for instant financial clarity
                 </h2>
-                <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
+                <p className="mt-1 font-body text-[0.875rem] text-[var(--sw-text-secondary)]">
                   Preview of the SpendWise workspace layout before live
                   PostgreSQL data is connected.
                 </p>
@@ -193,13 +193,15 @@ export function LandingPage() {
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 font-body sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-4">
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Total Balance (Sample)
                 </p>
-                <p className="mt-1.5 text-2xl font-bold">$24,850.00</p>
-                <p className="mt-1 text-xs font-medium text-success">
+                <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
+                  $24,850.00
+                </p>
+                <p className="mt-1 text-xs font-medium tabular-nums text-success">
                   +4.2% this month
                 </p>
               </div>
@@ -207,7 +209,9 @@ export function LandingPage() {
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Monthly Income (Sample)
                 </p>
-                <p className="mt-1.5 text-2xl font-bold">$6,400.00</p>
+                <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
+                  $6,400.00
+                </p>
                 <p className="mt-1 text-xs text-[var(--sw-text-secondary)]">
                   2 income sources
                 </p>
@@ -216,8 +220,10 @@ export function LandingPage() {
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Monthly Expenses (Sample)
                 </p>
-                <p className="mt-1.5 text-2xl font-bold">$3,720.50</p>
-                <p className="mt-1 text-xs font-medium text-danger">
+                <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
+                  $3,720.50
+                </p>
+                <p className="mt-1 text-xs font-medium tabular-nums text-danger">
                   58.1% of income
                 </p>
               </div>
@@ -225,8 +231,10 @@ export function LandingPage() {
                 <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                   Savings Rate (Sample)
                 </p>
-                <p className="mt-1.5 text-2xl font-bold">41.9%</p>
-                <p className="mt-1 text-xs font-medium text-secondary">
+                <p className="mt-1.5 font-body text-2xl font-bold tabular-nums">
+                  41.9%
+                </p>
+                <p className="mt-1 text-xs font-medium tabular-nums text-secondary">
                   Above 25% target
                 </p>
               </div>
@@ -240,7 +248,7 @@ export function LandingPage() {
             <Badge tone="primary" className="mb-3">
               Core Capabilities
             </Badge>
-            <h2 className="text-3xl font-bold">
+            <h2 className="font-heading text-3xl font-bold leading-snug">
               Everything you need to run personal finances like a pro
             </h2>
           </div>
@@ -255,8 +263,10 @@ export function LandingPage() {
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-base font-semibold">{feature.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--sw-text-secondary)]">
+                  <h3 className="font-body text-base font-semibold">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 font-body text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
                     {feature.description}
                   </p>
                 </Card>
@@ -270,17 +280,17 @@ export function LandingPage() {
           <div className="grid items-center gap-8 lg:grid-cols-2">
             <div className="space-y-4">
               <Badge tone="secondary">Why SpendWise</Badge>
-              <h2 className="text-3xl font-bold">
+              <h2 className="font-heading text-3xl font-bold leading-snug">
                 Built for speed, privacy, and everyday clarity
               </h2>
-              <p className="text-sm leading-relaxed text-[var(--sw-text-secondary)] sm:text-base">
+              <p className="font-body text-base leading-relaxed text-[var(--sw-text-secondary)]">
                 Instead of bloated widgets or noisy ads, SpendWise gives you a
                 focused workspace where every chart and table answers a real
                 financial question.
               </p>
-              <ul className="space-y-3 pt-2">
+              <ul className="space-y-3 pt-2 font-body">
                 {BENEFITS.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-2.5 text-sm">
+                  <li key={benefit} className="flex items-start gap-2.5 text-[0.875rem]">
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-success"
                       aria-hidden="true"
@@ -297,13 +307,15 @@ export function LandingPage() {
                   <Lock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-semibold">Privacy-First Architecture</h3>
-                  <p className="text-xs text-[var(--sw-text-secondary)]">
+                  <h3 className="font-body font-semibold">
+                    Privacy-First Architecture
+                  </h3>
+                  <p className="font-body text-xs text-[var(--sw-text-secondary)]">
                     PostgreSQL Row Level Security
                   </p>
                 </div>
               </div>
-              <p className="text-sm leading-relaxed text-[var(--sw-text-secondary)]">
+              <p className="font-body text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
                 Every account, transaction, and budget row is scoped to your
                 authenticated user ID at the database layer—never relying solely
                 on client-side filtering.
@@ -315,10 +327,10 @@ export function LandingPage() {
         {/* CTA Section */}
         <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="sw-gradient-brand rounded-3xl p-8 text-center text-white shadow-lg sm:p-12">
-            <h2 className="text-2xl font-bold sm:text-3xl">
+            <h2 className="font-heading text-2xl font-bold leading-snug sm:text-3xl">
               Ready to take control of your spending?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-white/85 sm:text-base">
+            <p className="mx-auto mt-3 max-w-xl font-body text-base text-white/85">
               Explore the SpendWise dashboard UI or preview the authentication
               experience today.
             </p>
@@ -347,7 +359,7 @@ export function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-[var(--sw-border)] bg-[var(--sw-surface)]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-[var(--sw-text-secondary)] sm:flex-row sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 font-body text-[0.875rem] text-[var(--sw-text-secondary)] sm:flex-row sm:px-6">
           <Logo to="/" />
           <div className="flex flex-wrap items-center gap-6">
             <Link

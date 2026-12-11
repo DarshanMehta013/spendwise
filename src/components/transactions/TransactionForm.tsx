@@ -102,7 +102,7 @@ export function TransactionForm({
 
       {/* Transaction Type Switcher */}
       <div className="space-y-1.5">
-        <span className="block text-sm font-medium text-[var(--sw-text-primary)]">
+        <span className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
           Type
         </span>
         <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-1">
@@ -113,7 +113,7 @@ export function TransactionForm({
                 key={typeOption}
                 type="button"
                 onClick={() => handleTypeSelect(typeOption)}
-                className={`h-9 rounded-lg text-sm font-medium capitalize transition-all cursor-pointer ${
+                className={`h-9 rounded-lg text-[0.875rem] font-medium capitalize transition-all cursor-pointer ${
                   active
                     ? typeOption === 'income'
                       ? 'bg-success text-white shadow-xs'
@@ -155,14 +155,14 @@ export function TransactionForm({
       <div className="space-y-1.5">
         <label
           htmlFor="tx-category"
-          className="block text-sm font-medium text-[var(--sw-text-primary)]"
+          className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
         >
           Category
         </label>
         <select
           id="tx-category"
           aria-invalid={Boolean(errors.category)}
-          className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           {...register('category')}
         >
           {availableCategories.map((cat) => (
@@ -182,7 +182,7 @@ export function TransactionForm({
       <div className="space-y-1.5">
         <label
           htmlFor="tx-note"
-          className="block text-sm font-medium text-[var(--sw-text-primary)]"
+          className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
         >
           Note <span className="text-xs text-[var(--sw-text-secondary)]">(optional)</span>
         </label>
@@ -190,7 +190,7 @@ export function TransactionForm({
           id="tx-note"
           rows={3}
           placeholder="e.g., Weekly groceries, Client invoice #104..."
-          className="w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-sm text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 py-2.5 text-[0.875rem] text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-secondary)]/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           {...register('note')}
         />
         {errors.note && (

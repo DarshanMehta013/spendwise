@@ -32,7 +32,7 @@ export function ExpenseCategoryChart({
 
       {data.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center py-12 text-center">
-          <p className="text-sm font-medium text-[var(--sw-text-primary)]">
+          <p className="text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
             No expenses in {monthLabel}
           </p>
           <p className="mt-1 max-w-xs text-xs text-[var(--sw-text-secondary)]">

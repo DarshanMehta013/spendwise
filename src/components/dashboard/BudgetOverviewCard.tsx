@@ -45,7 +45,7 @@ export function BudgetOverviewCard({
       </div>
 
       {budgetItems.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--sw-border-strong)] p-4 text-sm text-[var(--sw-text-secondary)]">
+        <div className="rounded-xl border border-dashed border-[var(--sw-border-strong)] p-4 text-base text-[var(--sw-text-secondary)]">
           No budgets configured for {monthLabel}.{' '}
           <Link to="/budgets" className="font-semibold text-primary hover:underline">
             Set category budgets

@@ -45,7 +45,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           <Card className="p-6 sm:p-8">
             <div className="mb-6 space-y-1.5 text-center">
               <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-              <p className="text-sm text-[var(--sw-text-secondary)]">
+              <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
                 {subtitle}
               </p>
             </div>

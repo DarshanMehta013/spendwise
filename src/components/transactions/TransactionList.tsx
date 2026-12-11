@@ -73,8 +73,8 @@ export function TransactionList({
         <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sw-danger-soft)] text-danger">
           <AlertCircle className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h2 className="text-base font-semibold">Failed to load transactions</h2>
-        <p className="mt-1 max-w-md text-xs sm:text-sm text-[var(--sw-text-secondary)]">
+        <h2 className="font-body text-base font-semibold">Failed to load transactions</h2>
+        <p className="mt-1 max-w-md font-body text-xs sm:text-base text-[var(--sw-text-secondary)]">
           {error}
         </p>
         <Button
@@ -97,12 +97,12 @@ export function TransactionList({
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--sw-primary-soft)] text-primary">
           <CreditCard className="h-6 w-6" aria-hidden="true" />
         </div>
-        <h2 className="text-lg font-semibold">
+        <h2 className="font-body text-lg font-semibold">
           {hasActiveFilters
             ? 'No matching transactions'
             : 'No transactions recorded yet'}
         </h2>
-        <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
+        <p className="mt-1.5 max-w-md font-body text-base text-[var(--sw-text-secondary)]">
           {hasActiveFilters
             ? 'Try adjusting your search or filter criteria.'
             : 'Add your first income or expense entry to start tracking your finances.'}
@@ -140,7 +140,7 @@ export function TransactionList({
       {/* Desktop / Tablet Table */}
       <Card className="hidden md:block p-0 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-sm">
+          <table className="w-full min-w-[680px] font-body text-left text-[0.875rem]">
             <thead>
               <tr className="border-b border-[var(--sw-border)] bg-[var(--sw-bg)]/60 text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
                 <th className="px-5 py-3.5 font-medium">Name / Note</th>
@@ -169,7 +169,7 @@ export function TransactionList({
                     <td className="px-5 py-3.5">
                       <Badge tone="neutral">{tx.category}</Badge>
                     </td>
-                    <td className="px-5 py-3.5 text-[var(--sw-text-secondary)] whitespace-nowrap">
+                    <td className="px-5 py-3.5 font-body tabular-nums text-[var(--sw-text-secondary)] whitespace-nowrap">
                       {formatDate(tx.transactionDate)}
                     </td>
                     <td className="px-5 py-3.5">
@@ -181,7 +181,7 @@ export function TransactionList({
                       </Badge>
                     </td>
                     <td
-                      className={`px-5 py-3.5 text-right font-semibold whitespace-nowrap ${
+                      className={`px-5 py-3.5 text-right font-body font-semibold tabular-nums whitespace-nowrap ${
                         isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
                       }`}
                     >
@@ -220,8 +220,8 @@ export function TransactionList({
       </Card>
 
       {/* Pagination */}
-      <div className="flex flex-col items-center justify-between gap-3 pt-1 text-xs text-[var(--sw-text-secondary)] sm:flex-row">
-        <p>
+      <div className="flex flex-col items-center justify-between gap-3 pt-1 font-body text-xs text-[var(--sw-text-secondary)] sm:flex-row">
+        <p className="tabular-nums">
           Showing <span className="font-semibold text-[var(--sw-text-primary)]">{startItem}</span>
           –<span className="font-semibold text-[var(--sw-text-primary)]">{endItem}</span> of{' '}
           <span className="font-semibold text-[var(--sw-text-primary)]">{totalCount}</span>{' '}
@@ -239,7 +239,7 @@ export function TransactionList({
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>Previous</span>
           </Button>
-          <span className="px-2 font-medium text-[var(--sw-text-primary)]">
+          <span className="px-2 font-medium tabular-nums text-[var(--sw-text-primary)]">
             Page {page} of {totalPages}
           </span>
           <Button

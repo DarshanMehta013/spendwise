@@ -111,7 +111,7 @@ export function DashboardLayout() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary',
+                    'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary',
                     isActive
                       ? 'bg-primary text-white shadow-sm shadow-primary/25'
                       : 'text-[var(--sw-text-secondary)] hover:bg-black/5 hover:text-[var(--sw-text-primary)] dark:hover:bg-white/5',
@@ -150,7 +150,7 @@ export function DashboardLayout() {
     <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] flex">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-[0.875rem] focus:font-semibold focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
@@ -203,7 +203,7 @@ export function DashboardLayout() {
               </button>
 
               {/* Breadcrumbs */}
-              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm min-w-0">
+              <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[0.875rem] min-w-0">
                 <Link
                   to="/"
                   className="hidden sm:inline text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)] transition-colors"
@@ -243,7 +243,7 @@ export function DashboardLayout() {
                     aria-label="Notifications"
                     className="absolute right-0 mt-2 w-72 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4 shadow-lg"
                   >
-                    <p className="text-sm font-semibold">Notifications</p>
+                    <p className="text-[0.875rem] font-semibold">Notifications</p>
                     <p className="mt-1.5 text-xs leading-relaxed text-[var(--sw-text-secondary)]">
                       Budget threshold alerts and activity notifications will
                       appear here once financial tables are connected.
@@ -262,7 +262,7 @@ export function DashboardLayout() {
                   }}
                   aria-label="User profile menu"
                   aria-expanded={profileMenuOpen}
-                  className="flex items-center gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-2.5 py-1.5 text-sm hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-2.5 py-1.5 text-[0.875rem] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   {profile?.avatarUrl ? (
                     <img

@@ -124,7 +124,7 @@ export function ResetPasswordPage() {
           </Button>
         </form>
 
-        <p className="text-center text-sm text-[var(--sw-text-secondary)]">
+        <p className="text-center text-[0.875rem] text-[var(--sw-text-secondary)]">
           <Link
             to="/login"
             className="font-semibold text-primary hover:underline"

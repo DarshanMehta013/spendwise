@@ -99,14 +99,14 @@ export function BudgetFormModal({
         <div className="space-y-1.5">
           <label
             htmlFor="budget-category"
-            className="block text-sm font-medium text-[var(--sw-text-primary)]"
+            className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
           >
             Expense Category
           </label>
           <select
             id="budget-category"
             aria-invalid={Boolean(errors.category)}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             {...register('category')}
           >
             {EXPENSE_CATEGORIES.map((cat) => {

@@ -23,7 +23,7 @@ export function PlaceholderBanner({
       <div className="flex items-start gap-3">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         <div>
-          <p className="text-sm font-semibold text-[var(--sw-text-primary)]">
+          <p className="text-[0.875rem] font-semibold text-[var(--sw-text-primary)]">
             {title}
           </p>
           <p className="text-xs text-[var(--sw-text-secondary)]">

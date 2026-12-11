@@ -24,8 +24,10 @@ export function RecentTransactionsCard({
     <Card className="p-5 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">Recent Transactions</h2>
-          <p className="text-xs text-[var(--sw-text-secondary)]">
+          <h2 className="font-body text-base font-semibold text-[var(--sw-text-primary)]">
+            Recent Transactions
+          </h2>
+          <p className="font-body text-xs text-[var(--sw-text-secondary)]">
             Your latest recorded activity
           </p>
         </div>
@@ -39,7 +41,7 @@ export function RecentTransactionsCard({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[580px] text-left text-sm">
+        <table className="w-full min-w-[580px] font-body text-left text-base">
           <thead>
             <tr className="border-b border-[var(--sw-border)] text-xs uppercase tracking-wider text-[var(--sw-text-secondary)]">
               <th className="pb-3 font-medium">Name / Note</th>
@@ -64,7 +66,7 @@ export function RecentTransactionsCard({
                   <td className="py-3">
                     <Badge tone="neutral">{tx.category}</Badge>
                   </td>
-                  <td className="py-3 text-[var(--sw-text-secondary)] whitespace-nowrap">
+                  <td className="py-3 font-body tabular-nums text-[var(--sw-text-secondary)] whitespace-nowrap">
                     {formatDate(tx.transactionDate)}
                   </td>
                   <td className="py-3">
@@ -76,7 +78,7 @@ export function RecentTransactionsCard({
                     </Badge>
                   </td>
                   <td
-                    className={`py-3 text-right font-semibold whitespace-nowrap ${
+                    className={`py-3 text-right font-body text-[0.875rem] font-semibold tabular-nums whitespace-nowrap ${
                       isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
                     }`}
                   >

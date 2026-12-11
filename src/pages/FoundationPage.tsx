@@ -90,7 +90,7 @@ export function FoundationPage() {
           <h1 className="text-3xl font-bold sm:text-4xl">
             Foundation Initialized
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-[var(--sw-text-secondary)] sm:text-base">
+          <p className="max-w-2xl text-base leading-relaxed text-[var(--sw-text-secondary)]">
             This workspace contains the Phase 0 project scaffold, strict TypeScript
             configuration, Tailwind CSS design tokens, folder architecture, and
             technical documentation. Authentication, database integration, and
@@ -104,7 +104,7 @@ export function FoundationPage() {
               <Layers className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Modular Architecture</h2>
-            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
+            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
               Separated layers for UI primitives, feature modules, Zod schemas,
               Supabase services, hooks, and contexts.
             </p>
@@ -115,7 +115,7 @@ export function FoundationPage() {
               <ShieldCheck className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Security by Design</h2>
-            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
+            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
               PostgreSQL Row Level Security (RLS) per user, strict client-only anon
               keys, and zero hardcoded secrets.
             </p>
@@ -126,7 +126,7 @@ export function FoundationPage() {
               <Route className="h-5 w-5" />
             </div>
             <h2 className="text-base font-semibold">Strict Type Safety</h2>
-            <p className="mt-1.5 text-sm text-[var(--sw-text-secondary)]">
+            <p className="mt-1.5 text-[0.875rem] text-[var(--sw-text-secondary)]">
               TypeScript strict mode with path aliases, Zod runtime validation, and
               Recharts-ready analytics structure.
             </p>
@@ -168,7 +168,7 @@ export function FoundationPage() {
               {ROADMAP_PHASES.map((item) => (
                 <li
                   key={item.phase}
-                  className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm"
+                  className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem]"
                 >
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2

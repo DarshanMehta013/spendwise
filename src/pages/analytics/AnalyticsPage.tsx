@@ -55,7 +55,7 @@ export function AnalyticsPage() {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Analytics
           </h1>
-          <p className="text-sm text-[var(--sw-text-secondary)]">
+          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
             Real-time financial insights and spending distribution for{' '}
             <span className="font-medium text-[var(--sw-text-primary)]">
               {analytics.periodLabel}
@@ -112,7 +112,7 @@ export function AnalyticsPage() {
             <AlertCircle className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-lg font-semibold">Unable to load analytics</h2>
-          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
             {error}
           </p>
           <Button
@@ -131,7 +131,7 @@ export function AnalyticsPage() {
             <BarChart3 className="h-6 w-6" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold">No analytics data yet</h2>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--sw-text-secondary)]">
+          <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
             Add income and expense transactions to unlock category breakdowns,
             cashflow comparisons, and spending trends.
           </p>
@@ -231,7 +231,7 @@ export function AnalyticsPage() {
 
               {analytics.expenseBreakdown.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-14 text-center">
-                  <p className="text-sm font-medium">
+                  <p className="text-[0.875rem] font-medium">
                     No expense transactions in {analytics.periodLabel}
                   </p>
                   <p className="mt-1 text-xs text-[var(--sw-text-secondary)]">
@@ -242,7 +242,7 @@ export function AnalyticsPage() {
                 <div className="space-y-4">
                   {analytics.expenseBreakdown.map((item) => (
                     <div key={item.name} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center justify-between text-[0.875rem]">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className="h-3 w-3 shrink-0 rounded-full"
@@ -252,7 +252,7 @@ export function AnalyticsPage() {
                             {item.name}
                           </span>
                         </div>
-                        <div className="flex items-center gap-3 shrink-0 text-xs sm:text-sm">
+                        <div className="flex items-center gap-3 shrink-0 text-xs sm:text-[0.875rem] tabular-nums">
                           <span className="font-semibold">
                             {formatCurrency(item.value)}
                           </span>

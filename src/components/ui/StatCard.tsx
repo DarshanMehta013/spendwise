@@ -34,16 +34,16 @@ export function StatCard({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <p className="text-xs font-medium uppercase tracking-wider text-[var(--sw-text-secondary)]">
+            <p className="font-body text-xs font-medium uppercase tracking-wider text-[var(--sw-text-secondary)]">
               {label}
             </p>
             {isPlaceholder && (
-              <Badge tone="neutral" className="text-[10px] px-1.5 py-0">
+              <Badge tone="neutral" className="font-body text-[10px] px-1.5 py-0">
                 Sample
               </Badge>
             )}
           </div>
-          <p className="mt-2 text-2xl font-bold tracking-tight text-[var(--sw-text-primary)] truncate">
+          <p className="mt-2 font-body text-2xl font-bold tracking-tight tabular-nums text-[var(--sw-text-primary)] truncate">
             {value}
           </p>
         </div>
@@ -59,8 +59,10 @@ export function StatCard({
       </div>
 
       {delta ? (
-        <div className="mt-3 flex items-center gap-2">
-          <Badge tone={deltaTone}>{delta}</Badge>
+        <div className="mt-3 flex items-center gap-2 font-body">
+          <Badge tone={deltaTone} className="font-body tabular-nums">
+            {delta}
+          </Badge>
           {deltaLabel && (
             <span className="text-xs text-[var(--sw-text-secondary)]">
               {deltaLabel}
@@ -68,7 +70,7 @@ export function StatCard({
           )}
         </div>
       ) : subtitle ? (
-        <p className="mt-3 text-xs text-[var(--sw-text-secondary)] truncate">
+        <p className="mt-3 font-body text-xs text-[var(--sw-text-secondary)] truncate">
           {subtitle}
         </p>
       ) : null}

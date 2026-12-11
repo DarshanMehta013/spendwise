@@ -22,21 +22,23 @@ export function TransactionCard({
 
   return (
     <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4 shadow-xs">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3 font-body">
         <div className="min-w-0 space-y-1">
-          <p className="font-semibold text-sm text-[var(--sw-text-primary)] truncate">
+          <p className="font-body font-semibold text-[0.875rem] text-[var(--sw-text-primary)] truncate">
             {transaction.note || transaction.category}
           </p>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--sw-text-secondary)]">
             <Badge tone={isIncome ? 'success' : 'neutral'}>
               {transaction.category}
             </Badge>
-            <span>{formatDate(transaction.transactionDate)}</span>
+            <span className="tabular-nums">
+              {formatDate(transaction.transactionDate)}
+            </span>
           </div>
         </div>
 
         <p
-          className={`shrink-0 text-sm font-bold ${
+          className={`shrink-0 font-body text-[0.875rem] font-bold tabular-nums ${
             isIncome ? 'text-success' : 'text-[var(--sw-text-primary)]'
           }`}
         >

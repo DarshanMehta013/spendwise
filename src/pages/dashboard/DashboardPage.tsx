@@ -136,7 +136,7 @@ export function DashboardPage() {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Financial Overview
           </h1>
-          <p className="text-sm text-[var(--sw-text-secondary)]">
+          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
             Live balances, cashflow, and spending for{' '}
             <span className="font-medium text-[var(--sw-text-primary)]">
               {metrics.currentMonthLabel}
@@ -176,7 +176,7 @@ export function DashboardPage() {
           <h2 className="text-lg font-semibold">
             Unable to load financial dashboard
           </h2>
-          <p className="mt-1.5 max-w-md text-sm text-[var(--sw-text-secondary)]">
+          <p className="mt-1.5 max-w-md text-[0.875rem] text-[var(--sw-text-secondary)]">
             {error}
           </p>
           <Button
@@ -196,7 +196,7 @@ export function DashboardPage() {
             <Wallet className="h-7 w-7" aria-hidden="true" />
           </div>
           <h2 className="text-xl font-bold">Welcome to your SpendWise Ledger</h2>
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--sw-text-secondary)]">
+          <p className="mt-2 max-w-md text-[0.875rem] leading-relaxed text-[var(--sw-text-secondary)]">
             You haven&apos;t recorded any transactions yet. Add your first
             income or expense entry to see your live balance, monthly savings
             rate, and spending breakdown.

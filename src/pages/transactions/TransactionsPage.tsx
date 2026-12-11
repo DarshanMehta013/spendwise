@@ -226,7 +226,7 @@ export function TransactionsPage() {
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Transactions
           </h1>
-          <p className="text-sm text-[var(--sw-text-secondary)]">
+          <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
             Search, filter, sort, and export your income and expenses.
           </p>
         </div>

@@ -180,7 +180,7 @@ export function SettingsPage() {
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
           Settings
         </h1>
-        <p className="text-sm text-[var(--sw-text-secondary)]">
+        <p className="text-[0.875rem] text-[var(--sw-text-secondary)]">
           Manage your profile, currency, date format, theme, and account
           security.
         </p>
@@ -221,7 +221,7 @@ export function SettingsPage() {
                 </div>
               )}
               <div className="min-w-0">
-                <p className="text-sm font-semibold truncate">{watchedName}</p>
+                <p className="text-[0.875rem] font-semibold truncate">{watchedName}</p>
                 <p className="text-xs text-[var(--sw-text-secondary)] truncate">
                   {profile?.email ?? user?.email ?? ''}
                 </p>
@@ -284,7 +284,7 @@ export function SettingsPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="pref-currency"
-                className="block text-sm font-medium text-[var(--sw-text-primary)]"
+                className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
               >
                 Display Currency
               </label>
@@ -297,7 +297,7 @@ export function SettingsPage() {
                     defaultCurrency: e.target.value as CurrencyCode,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
@@ -315,7 +315,7 @@ export function SettingsPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="pref-date-format"
-                className="block text-sm font-medium text-[var(--sw-text-primary)]"
+                className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]"
               >
                 Date Format
               </label>
@@ -328,7 +328,7 @@ export function SettingsPage() {
                     dateFormat: e.target.value as DateFormatPattern,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-sm text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="h-11 w-full rounded-xl border border-[var(--sw-border-strong)] bg-[var(--sw-surface)] px-3.5 text-[0.875rem] text-[var(--sw-text-primary)] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
               >
                 {SUPPORTED_DATE_FORMATS.map((fmt) => (
                   <option key={fmt.pattern} value={fmt.pattern}>
@@ -340,7 +340,7 @@ export function SettingsPage() {
 
             {/* Theme Preference */}
             <div className="space-y-1.5">
-              <span className="flex items-center gap-1.5 text-sm font-medium text-[var(--sw-text-primary)]">
+              <span className="flex items-center gap-1.5 text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
                 <Palette className="h-4 w-4 text-primary" aria-hidden="true" />
                 <span>Theme</span>
               </span>
@@ -375,11 +375,11 @@ export function SettingsPage() {
 
             {/* Dashboard Preferences */}
             <div className="space-y-2.5 pt-1">
-              <span className="block text-sm font-medium text-[var(--sw-text-primary)]">
+              <span className="block text-[0.875rem] font-medium text-[var(--sw-text-primary)]">
                 Dashboard Sections
               </span>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm cursor-pointer">
+              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem] cursor-pointer">
                 <span>Show Budget Overview</span>
                 <input
                   type="checkbox"
@@ -394,7 +394,7 @@ export function SettingsPage() {
                 />
               </label>
 
-              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-sm cursor-pointer">
+              <label className="flex items-center justify-between rounded-xl border border-[var(--sw-border)] px-3.5 py-2.5 text-[0.875rem] cursor-pointer">
                 <span>Show Recent Transactions</span>
                 <input
                   type="checkbox"
@@ -493,7 +493,7 @@ export function SettingsPage() {
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-xl border border-danger/25 bg-[var(--sw-danger-soft)] p-3.5 text-xs sm:text-sm text-[var(--sw-text-primary)]">
+          <div className="flex items-start gap-3 rounded-xl border border-danger/25 bg-[var(--sw-danger-soft)] p-3.5 text-xs sm:text-[0.875rem] text-[var(--sw-text-primary)]">
             <AlertTriangle
               className="mt-0.5 h-5 w-5 shrink-0 text-danger"
               aria-hidden="true"
