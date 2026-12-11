@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { AlertTriangle, ShieldCheck } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Logo } from '@/components/ui/Logo';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 
 interface AuthLayoutProps {
@@ -22,7 +21,6 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
     <div className="flex min-h-screen flex-col bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5">
         <Logo to="/" />
-        <ThemeToggle compact />
       </header>
 
       <main className="flex flex-1 items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
@@ -32,7 +30,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-[460px]"
         >
-          <Card className="rounded-2xl border-[3px] border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-6 shadow-[var(--sw-brutal-shadow-lg)] sm:p-8">
+          <Card className="rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-6 shadow-[var(--sw-brutal-shadow)] sm:p-8">
             <div className="mb-6 flex justify-center">
               <Logo to="/" showSubtitle />
             </div>

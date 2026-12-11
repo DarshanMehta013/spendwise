@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { LayoutGroup, motion } from 'framer-motion';
 import {
   BarChart3,
-  Bell,
   ChevronRight,
   CreditCard,
   LayoutDashboard,
@@ -12,9 +12,15 @@ import {
   User,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { OfflineStatusPill } from '@/components/pwa/OfflineStatusPill';
 import { Logo } from '@/components/ui/Logo';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
+import {
+  getPeriodicSyncStatus,
+  registerPeriodicSync,
+  runFallbackPeriodicRefreshIfStale,
+} from '@/lib/pwa/periodicSync';
+import { initSyncManager } from '@/lib/pwa/syncManager';
 import { cn } from '@/utils/cn';
 
 const NAV_ITEMS = [
@@ -42,14 +48,15 @@ export function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, logout } = useAuth();
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
-  const notificationsRef = useRef<HTMLDivElement>(null);
   const profileMenuRef = useRef<HTMLDivElement>(null);
 
   const currentTitle = ROUTE_TITLES[location.pathname] ?? 'Workspace';
+  const activeNavIndex = NAV_ITEMS.findIndex((item) =>
+    location.pathname.startsWith(item.to),
+  );
   const displayName =
     profile?.fullName ||
     (user?.user_metadata?.full_name as string | undefined) ||
@@ -58,26 +65,47 @@ export function DashboardLayout() {
   const displayEmail = profile?.email || user?.email || '';
 
   useEffect(() => {
-    setNotificationsOpen(false);
     setProfileMenuOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
+    const userId = user?.id;
+    const cleanupSync = initSyncManager(userId);
+    let cancelled = false;
+
+    void registerPeriodicSync().then((status) => {
+      if (!cancelled && status !== 'registered') {
+        void runFallbackPeriodicRefreshIfStale(userId);
+      }
+    });
+
+    const handleVisibilityRefresh = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        getPeriodicSyncStatus() !== 'registered'
+      ) {
+        void runFallbackPeriodicRefreshIfStale(userId);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityRefresh);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibilityRefresh);
+      cleanupSync();
+    };
+  }, [user?.id]);
+
+  useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setNotificationsOpen(false);
         setProfileMenuOpen(false);
       }
     };
 
     const handlePointerDown = (event: MouseEvent | TouchEvent) => {
       const target = event.target as Node;
-      if (
-        notificationsRef.current &&
-        !notificationsRef.current.contains(target)
-      ) {
-        setNotificationsOpen(false);
-      }
       if (
         profileMenuRef.current &&
         !profileMenuRef.current.contains(target)
@@ -118,15 +146,15 @@ export function DashboardLayout() {
         Skip to main content
       </a>
 
-      {/* Desktop Sidebar (240px hairline-bordered) */}
-      <aside className="hidden lg:block lg:w-60 lg:shrink-0 border-r border-[var(--sw-border)] bg-[var(--sw-surface)]">
-        <div className="sticky top-0 flex h-screen flex-col justify-between p-4">
-          <div className="space-y-6">
-            <div className="px-2 pt-1">
-              <Logo to="/dashboard" showSubtitle />
-            </div>
+      {/* Desktop Sidebar (240px Neo-Brutalist bordered, pinned full viewport height) */}
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-60 lg:shrink-0 lg:flex-col lg:justify-between overflow-y-auto border-r-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-4">
+        <div className="space-y-6">
+          <div className="px-2 pt-1">
+            <Logo to="/dashboard" showSubtitle />
+          </div>
 
-            <nav aria-label="Workspace navigation" className="space-y-1">
+          <LayoutGroup id="desktop-nav">
+            <nav aria-label="Workspace navigation" className="space-y-1.5">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -135,45 +163,81 @@ export function DashboardLayout() {
                     to={item.to}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--sw-focus-ring)]',
+                        'relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--sw-focus-ring)]',
                         isActive
-                          ? 'bg-[var(--sw-primary)] font-semibold text-[var(--sw-primary-ink)]'
+                          ? 'font-bold text-[var(--sw-primary-ink)]'
                           : 'text-[var(--sw-text-secondary)] hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)]',
                       )
                     }
                   >
-                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span className="truncate">{item.label}</span>
+                    {({ isActive }) => (
+                      <>
+                        {isActive && (
+                          <motion.span
+                            layout
+                            layoutId="desktop-nav-jelly-pill"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 360,
+                              damping: 24,
+                              mass: 0.75,
+                            }}
+                            className="absolute inset-0 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-primary)] shadow-[var(--sw-brutal-shadow-sm)]"
+                          />
+                        )}
+                        <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                        <span className="relative z-10 truncate">{item.label}</span>
+                      </>
+                    )}
                   </NavLink>
                 );
               })}
             </nav>
+          </LayoutGroup>
+        </div>
+
+        <div className="mt-6 space-y-3 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] p-3.5 text-xs shadow-[var(--sw-brutal-shadow-sm)]">
+          <div className="flex items-center gap-2.5">
+            {profile?.avatarUrl ? (
+              <img
+                src={profile.avatarUrl}
+                alt={displayName}
+                loading="lazy"
+                decoding="async"
+                className="h-9 w-9 shrink-0 rounded-lg border-2 border-[#151515] object-cover"
+              />
+            ) : (
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#151515] bg-[#873B50] font-display text-xs font-extrabold text-[#F7F2E8] shadow-[2px_2px_0px_#151515]">
+                {displayName.slice(0, 2).toUpperCase()}
+              </div>
+            )}
+
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-bold text-[var(--sw-text-primary)]">
+                {displayName}
+              </p>
+              <p className="truncate text-[11px] text-[var(--sw-text-muted)]">
+                {displayEmail}
+              </p>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3.5 text-xs">
-            <p className="truncate font-semibold text-[var(--sw-text-primary)]">
-              {displayName}
-            </p>
-            <p className="mt-0.5 truncate text-[var(--sw-text-muted)]">
-              {displayEmail}
-            </p>
-            <button
-              type="button"
-              disabled={signingOut}
-              onClick={handleLogout}
-              className="mt-3 inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[var(--sw-expense)] transition-opacity hover:underline disabled:opacity-50"
-            >
-              <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-              <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            disabled={signingOut}
+            onClick={handleLogout}
+            className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border-2 border-[#151515] bg-[var(--sw-surface)] px-3 py-2 font-bold text-[var(--sw-expense)] shadow-[2px_2px_0px_#151515] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--sw-expense-soft)] hover:shadow-[3px_3px_0px_#151515] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50"
+          >
+            <LogOut className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
+          </button>
         </div>
       </aside>
 
       {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Navigation Bar */}
-        <header className="sticky top-0 z-30 border-b border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface-elevated)] backdrop-blur-md">
           <div className="flex h-14 items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <div className="shrink-0 lg:hidden">
@@ -200,52 +264,16 @@ export function DashboardLayout() {
             </div>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-              <ThemeToggle compact />
-
-              {/* Notifications Popover */}
-              <div ref={notificationsRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNotificationsOpen((prev) => !prev);
-                    setProfileMenuOpen(false);
-                  }}
-                  aria-label="Notifications"
-                  aria-expanded={notificationsOpen}
-                  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] text-[var(--sw-text-secondary)] transition-colors duration-150 hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)]"
-                >
-                  <Bell className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-[var(--sw-primary)]" />
-                </button>
-
-                {notificationsOpen && (
-                  <div
-                    role="dialog"
-                    aria-label="Notifications"
-                    className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4 shadow-[var(--sw-shadow-popover)]"
-                  >
-                    <p className="text-sm font-semibold text-[var(--sw-text-primary)]">
-                      Notifications
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--sw-text-secondary)]">
-                      You&apos;re all caught up. Budget threshold alerts and
-                      recurring activity reminders will appear here.
-                    </p>
-                  </div>
-                )}
-              </div>
+              <OfflineStatusPill />
 
               {/* User Profile Menu */}
               <div ref={profileMenuRef} className="relative">
                 <button
                   type="button"
-                  onClick={() => {
-                    setProfileMenuOpen((prev) => !prev);
-                    setNotificationsOpen(false);
-                  }}
+                  onClick={() => setProfileMenuOpen((prev) => !prev)}
                   aria-label="User profile menu"
                   aria-expanded={profileMenuOpen}
-                  className="flex h-9 cursor-pointer items-center gap-2 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] px-2.5 text-sm transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]"
+                  className="flex h-10 cursor-pointer items-center gap-2 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] px-2.5 text-sm shadow-[var(--sw-brutal-shadow-sm)] transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[var(--sw-surface-muted)] hover:shadow-[var(--sw-brutal-shadow)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none sm:h-9"
                 >
                   {profile?.avatarUrl ? (
                     <img
@@ -269,7 +297,7 @@ export function DashboardLayout() {
                   <div
                     role="menu"
                     aria-label="Account options"
-                    className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-2 shadow-[var(--sw-shadow-popover)]"
+                    className="absolute right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-2 shadow-[var(--sw-shadow-popover)]"
                   >
                     <div className="border-b border-[var(--sw-border)] px-3 py-2">
                       <p className="truncate text-xs font-semibold text-[var(--sw-text-primary)]">
@@ -310,53 +338,83 @@ export function DashboardLayout() {
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-w-0 flex-1 p-4 pb-24 outline-none sm:p-6 sm:pb-24 lg:p-8 lg:pb-8"
+          className="min-w-0 flex-1 p-4 pb-28 outline-none sm:p-6 sm:pb-28 lg:p-8 lg:pb-8"
         >
           <div className="mx-auto max-w-7xl">
-            <Outlet />
+            <Suspense
+              fallback={
+                <div className="space-y-4 py-8" aria-busy="true">
+                  <div className="h-8 w-48 animate-pulse rounded-xl bg-[var(--sw-surface-muted)]" />
+                  <div className="h-64 w-full animate-pulse rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)]" />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>
 
-      {/* 5-Tab Mobile Bottom Navigation Bar */}
-      <nav
-        aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
-      >
-        <div className="grid w-full grid-cols-5">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  cn(
-                    'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[11px] leading-tight font-medium transition-colors',
-                    isActive
-                      ? 'font-semibold text-[var(--sw-text-primary)]'
-                      : 'text-[var(--sw-text-muted)] hover:text-[var(--sw-text-primary)]',
-                  )
-                }
+      {/* Floating 5-Tab Mobile Bottom Dock */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3 lg:hidden">
+        <nav
+          aria-label="Mobile navigation"
+          className="pointer-events-auto mx-auto max-w-lg rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)]/95 p-1 shadow-[var(--sw-brutal-shadow)] backdrop-blur-md"
+        >
+          <div className="relative grid w-full grid-cols-5">
+            {activeNavIndex >= 0 && (
+              <motion.div
+                aria-hidden="true"
+                initial={false}
+                animate={{ x: `${activeNavIndex * 100}%` }}
+                transition={{
+                  type: 'spring',
+                  stiffness: 350,
+                  damping: 22,
+                  mass: 0.72,
+                }}
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/5 p-0.5"
               >
-                {({ isActive }) => (
-                  <>
-                    <span
-                      className={cn(
-                        'flex h-7 w-11 items-center justify-center rounded-full transition-colors',
-                        isActive && 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]',
-                      )}
-                    >
-                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <span className="max-w-full truncate px-0.5">{item.label}</span>
-                  </>
-                )}
-              </NavLink>
-            );
-          })}
-        </div>
-      </nav>
+                <div className="h-full w-full rounded-lg border-2 border-[#151515] bg-[#873B50] shadow-[2px_2px_0px_#151515]" />
+              </motion.div>
+            )}
+
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    cn(
+                      'relative z-10 flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-2 text-[9.5px] leading-tight font-bold tracking-tight transition-colors duration-200 sm:text-[10px]',
+                      isActive
+                        ? 'text-[#F7F2E8]'
+                        : 'text-[var(--sw-text-muted)] hover:text-[var(--sw-text-primary)]',
+                    )
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon
+                        className={cn(
+                          'h-4 w-4 transition-transform duration-150',
+                          isActive && 'scale-110',
+                        )}
+                        strokeWidth={1.9}
+                        aria-hidden="true"
+                      />
+                      <span className="max-w-full truncate">
+                        {item.label}
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
     </div>
   );
 }

@@ -22,7 +22,7 @@ const PREFS_STORAGE_KEY = 'spendwise-preferences';
 const DEFAULT_PREFERENCES: UserPreferences = {
   defaultCurrency: 'INR',
   dateFormat: 'MMM d, yyyy',
-  themePreference: 'system',
+  themePreference: 'light',
   showBudgetOverview: true,
   showRecentTransactions: true,
 };
@@ -57,6 +57,15 @@ function loadStoredPreferences(): UserPreferences {
   }
 }
 
+function persistLocalPreferences(next: UserPreferences): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const { user, profile, refreshProfile } = useAuth();
   const { setTheme } = useTheme();
@@ -64,7 +73,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     loadStoredPreferences,
   );
 
-  // Sync from Supabase profile when loaded
+  // Sync from profile (IDB-backed when offline, Supabase-backed when online)
   useEffect(() => {
     if (!profile) return;
     const synced: UserPreferences = {
@@ -76,7 +85,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     };
     setPreferences(synced);
     setTheme(synced.themePreference);
-    window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(synced));
+    persistLocalPreferences(synced);
   }, [profile, setTheme]);
 
   // Keep imperative formatters synchronously in sync during render and updates
@@ -100,7 +109,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         currency: next.defaultCurrency,
         dateFormat: next.dateFormat,
       });
-      window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(next));
+      persistLocalPreferences(next);
 
       if (!user) {
         return { error: null };
