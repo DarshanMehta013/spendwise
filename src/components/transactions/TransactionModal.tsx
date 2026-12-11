@@ -34,6 +34,7 @@ export function TransactionModal({
       }
     >
       <TransactionForm
+        key={`${open}-${transaction?.id ?? 'new'}`}
         initialTransaction={transaction}
         submitError={submitError}
         onSubmit={onSubmit}

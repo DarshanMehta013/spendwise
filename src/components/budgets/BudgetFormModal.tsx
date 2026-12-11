@@ -67,7 +67,8 @@ export function BudgetFormModal({
         EXPENSE_CATEGORIES[0],
       monthlyLimit: initialBudget ? String(initialBudget.monthlyLimit) : '',
     });
-  }, [open, initialBudget, usedCategories, reset]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initialBudget, reset]);
 
   const handleFormSubmit = async (values: BudgetFormValues) => {
     await onSubmit({

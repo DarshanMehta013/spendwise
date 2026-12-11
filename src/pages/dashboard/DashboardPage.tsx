@@ -325,10 +325,10 @@ export function DashboardPage() {
             aria-label="Financial charts"
             className="grid gap-6 lg:grid-cols-5"
           >
-            <div className="lg:col-span-3">
+            <div className="min-w-0 lg:col-span-3">
               <MonthlyTrendChart data={metrics.monthlyTrend} />
             </div>
-            <div className="lg:col-span-2">
+            <div className="min-w-0 lg:col-span-2">
               <ExpenseCategoryChart
                 data={metrics.expenseBreakdown}
                 monthLabel={metrics.currentMonthLabel}
@@ -343,7 +343,7 @@ export function DashboardPage() {
               className="grid gap-6 lg:grid-cols-2"
             >
               {preferences.showBudgetOverview && (
-                <div className={!preferences.showRecentTransactions ? 'lg:col-span-2' : ''}>
+                <div className={`min-w-0 ${!preferences.showRecentTransactions ? 'lg:col-span-2' : ''}`}>
                   <BudgetOverviewCard
                     budgetItems={budgetItems}
                     budgetSummary={budgetSummary}
@@ -353,7 +353,7 @@ export function DashboardPage() {
               )}
 
               {preferences.showRecentTransactions && (
-                <div className={!preferences.showBudgetOverview ? 'lg:col-span-2' : ''}>
+                <div className={`min-w-0 ${!preferences.showBudgetOverview ? 'lg:col-span-2' : ''}`}>
                   <RecentTransactionsCard
                     transactions={metrics.recentTransactions}
                     onEdit={openEditModal}

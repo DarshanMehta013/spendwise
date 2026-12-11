@@ -221,8 +221,12 @@ export function AnalyticsPage() {
             aria-label="Trend and comparison charts"
             className="grid gap-6 lg:grid-cols-2"
           >
-            <MonthlyTrendLineChart data={analytics.monthlySeries} />
-            <IncomeVsExpensesBarChart data={analytics.monthlySeries} />
+            <div className="min-w-0">
+              <MonthlyTrendLineChart data={analytics.monthlySeries} />
+            </div>
+            <div className="min-w-0">
+              <IncomeVsExpensesBarChart data={analytics.monthlySeries} />
+            </div>
           </section>
 
           {/* Donut Chart + Sorted Spending Distribution List */}
@@ -230,14 +234,14 @@ export function AnalyticsPage() {
             aria-label="Category spending distribution"
             className="grid gap-6 lg:grid-cols-5"
           >
-            <div className="lg:col-span-2">
+            <div className="min-w-0 lg:col-span-2">
               <ExpenseCategoryChart
                 data={analytics.expenseBreakdown}
                 monthLabel={analytics.periodLabel}
               />
             </div>
 
-            <Card className="p-5 sm:p-6 lg:col-span-3">
+            <Card className="min-w-0 p-5 sm:p-6 lg:col-span-3">
               <div className="mb-5 flex items-baseline justify-between gap-2">
                 <div>
                   <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, ShieldCheck } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
@@ -15,22 +14,14 @@ interface AuthLayoutProps {
 
 /**
  * Polar-inspired centered authentication shell on a flat canvas
- * with a clean "Back to home" link, theme toggle, and hairline-bordered card.
+ * with theme toggle and hairline-bordered card.
  */
 export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
   const { isConfigured } = useAuth();
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] px-3.5 py-1.5 text-sm font-medium text-[var(--sw-text-secondary)] transition-colors duration-150 hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)]"
-        >
-          <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          <span>Back to home</span>
-        </Link>
-
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-end gap-4 px-4 py-4 sm:px-6 sm:py-5">
         <ThemeToggle compact />
       </header>
 

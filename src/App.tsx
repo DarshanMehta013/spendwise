@@ -5,9 +5,6 @@ import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/auth/PublicOnlyRoute';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 
-const LandingPage = lazy(() =>
-  import('@/pages/LandingPage').then((m) => ({ default: m.LandingPage })),
-);
 const LoginPage = lazy(() =>
   import('@/pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })),
 );
@@ -59,12 +56,12 @@ export function App() {
   return (
     <Suspense fallback={<AuthLoadingScreen />}>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
         <Route path="/foundation" element={<FoundationPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         {/* Public-only auth routes (redirect authenticated users to /dashboard) */}
         <Route element={<PublicOnlyRoute />}>
+          <Route path="/" element={<LoginPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<SignupPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />

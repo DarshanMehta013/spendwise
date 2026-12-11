@@ -57,6 +57,7 @@ export function SettingsPage() {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const [avatarLoadError, setAvatarLoadError] = useState(false);
 
   useEffect(() => {
     setPrefsDraft(preferences);
@@ -85,6 +86,10 @@ export function SettingsPage() {
   }, [profile?.fullName, profile?.avatarUrl, reset]);
 
   const watchedAvatarUrl = watch('avatarUrl')?.trim() || '';
+
+  useEffect(() => {
+    setAvatarLoadError(false);
+  }, [watchedAvatarUrl]);
   const watchedName = watch('fullName')?.trim() || user?.email || 'U';
   const initials = watchedName
     .split(/\s+/)
@@ -160,7 +165,7 @@ export function SettingsPage() {
     setIsDeletingAccount(false);
     setDeleteModalOpen(false);
     toast.success('Your account has been permanently deleted.');
-    navigate('/', { replace: true });
+    navigate('/login', { replace: true });
   };
 
   const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
@@ -188,7 +193,7 @@ export function SettingsPage() {
 
       <div className="space-y-6">
         {/* Profile */}
-        <Card className="p-6">
+        <Card className="p-4 sm:p-6">
           <div className="mb-5 flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
               <User className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -209,12 +214,13 @@ export function SettingsPage() {
             className="space-y-4"
           >
             <div className="flex items-center gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
-              {watchedAvatarUrl ? (
+              {watchedAvatarUrl && !avatarLoadError ? (
                 <img
                   src={watchedAvatarUrl}
                   alt={watchedName}
                   loading="lazy"
                   decoding="async"
+                  onError={() => setAvatarLoadError(true)}
                   className="h-14 w-14 shrink-0 rounded-full border border-[var(--sw-border)] object-cover"
                 />
               ) : (
@@ -272,7 +278,7 @@ export function SettingsPage() {
         </Card>
 
         {/* Preferences */}
-        <Card className="space-y-5 p-6">
+        <Card className="space-y-5 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
               <Sliders className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -392,7 +398,7 @@ export function SettingsPage() {
               </span>
 
               <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
-                <div>
+                <div className="min-w-0">
                   <span className="block font-medium text-[var(--sw-text-primary)]">
                     Show Budget Overview
                   </span>
@@ -418,7 +424,7 @@ export function SettingsPage() {
               </label>
 
               <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
-                <div>
+                <div className="min-w-0">
                   <span className="block font-medium text-[var(--sw-text-primary)]">
                     Show Recent Transactions
                   </span>
@@ -464,7 +470,7 @@ export function SettingsPage() {
         </Card>
 
         {/* Account & Security */}
-        <Card className="space-y-5 p-6">
+        <Card className="space-y-5 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
               <Shield className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
@@ -509,7 +515,7 @@ export function SettingsPage() {
         </Card>
 
         {/* Danger Zone */}
-        <Card className="space-y-5 border-[var(--sw-expense)]/30 p-6">
+        <Card className="space-y-5 border-[var(--sw-expense)]/30 p-4 sm:p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
               <AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />

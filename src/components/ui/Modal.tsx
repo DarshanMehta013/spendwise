@@ -36,6 +36,8 @@ export function Modal({
   const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -59,7 +61,7 @@ export function Modal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -98,7 +100,7 @@ export function Modal({
       document.body.style.overflow = previousOverflow;
       previousFocusRef.current?.focus();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -128,7 +130,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
             className={cn(
-              'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-5 sm:p-6 shadow-[var(--sw-shadow-popover)] outline-none',
+              'relative z-10 max-h-[90vh] w-full overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 shadow-[var(--sw-shadow-popover)] outline-none',
               maxWidthClass,
             )}
           >

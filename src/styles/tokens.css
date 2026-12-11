@@ -1,50 +1,50 @@
-/* SpendWise Design System Tokens — Polar Design DNA */
+/* SpendWise Design System Tokens — Warm Alabaster (Light) & Midnight Slate + Electric Mint (Dark) */
 :root {
   color-scheme: light;
 
   /* Surfaces */
-  --sw-bg: #ffffff;
-  --sw-surface: #f9fafb;
-  --sw-surface-muted: #f3f4f6;
-  --sw-input-bg: #ffffff;
+  --sw-bg: #f6f5f0;
+  --sw-surface: #ffffff;
+  --sw-surface-muted: #eceae2;
+  --sw-input-bg: #faf9f5;
   --sw-surface-elevated: rgba(255, 255, 255, 0.88);
 
   /* Text (WCAG AA >= 4.5:1 verified) */
-  --sw-text-primary: #09090b;
-  --sw-text-secondary: #4b5563;
-  --sw-text-muted: #59606d;
+  --sw-text-primary: #121815;
+  --sw-text-secondary: #47524c;
+  --sw-text-muted: #5d6a63;
 
   /* Brand & Inverted CTAs */
-  --sw-primary: #09090b;
-  --sw-primary-hover: #27272a;
-  --sw-primary-ink: #ffffff;
-  --sw-primary-soft: rgba(9, 9, 11, 0.08);
+  --sw-primary: #121815;
+  --sw-primary-hover: #242e29;
+  --sw-primary-ink: #f6f5f0;
+  --sw-primary-soft: rgba(18, 24, 21, 0.08);
 
-  --sw-secondary: #f3f4f6;
-  --sw-secondary-hover: #e5e7eb;
-  --sw-secondary-ink: #09090b;
+  --sw-secondary: #eceae2;
+  --sw-secondary-hover: #e1ded4;
+  --sw-secondary-ink: #121815;
 
-  --sw-accent: #4f39f6;
-  --sw-accent-solid: #4f39f6;
-  --sw-accent-hover: #432dd7;
+  --sw-accent: #0e7c5b;
+  --sw-accent-solid: #0e7c5b;
+  --sw-accent-hover: #0a6248;
   --sw-accent-ink: #ffffff;
-  --sw-accent-soft: #eef2ff;
+  --sw-accent-soft: #e3f5ee;
 
   /* Borders & Focus */
-  --sw-border: #e5e7eb;
-  --sw-border-hover: #d1d5db;
-  --sw-border-strong: #71717a;
-  --sw-focus-ring: #4f39f6;
+  --sw-border: #e2dfd5;
+  --sw-border-hover: #cec9bc;
+  --sw-border-strong: #7a776d;
+  --sw-focus-ring: #0e7c5b;
 
   /* Semantic Finance (WCAG AA >= 4.5:1 verified) */
   --sw-income: #047857;
-  --sw-income-soft: #ecfdf5;
-  --sw-expense: #c81e1e;
-  --sw-expense-soft: #fef2f2;
-  --sw-warning: #b45309;
-  --sw-warning-soft: #fffbeb;
-  --sw-info: #1d4ed8;
-  --sw-info-soft: #eff6ff;
+  --sw-income-soft: #e3f5ee;
+  --sw-expense: #c83228;
+  --sw-expense-soft: #fdecec;
+  --sw-warning: #b85d00;
+  --sw-warning-soft: #fef3e2;
+  --sw-info: #1e5bb8;
+  --sw-info-soft: #eaf1fd;
 
   /* Legacy aliases for incremental migration */
   --sw-success: var(--sw-income);
@@ -55,19 +55,19 @@
   --sw-secondary-soft: var(--sw-accent-soft);
 
   /* Charts (8-color accessible series, >= 3.0:1 on Surface L1) */
-  --sw-chart-income: #059669;
-  --sw-chart-expense: #e11d48;
-  --sw-chart-ideal: #71717a;
-  --sw-chart-axis: #59606d;
-  --sw-chart-grid: #e5e7eb;
-  --sw-chart-series-1: #4f39f6;
-  --sw-chart-series-2: #059669;
+  --sw-chart-income: #0e7c5b;
+  --sw-chart-expense: #d94136;
+  --sw-chart-ideal: #7a776d;
+  --sw-chart-axis: #5d6a63;
+  --sw-chart-grid: #e2dfd5;
+  --sw-chart-series-1: #0e7c5b;
+  --sw-chart-series-2: #d94136;
   --sw-chart-series-3: #d97706;
-  --sw-chart-series-4: #e11d48;
-  --sw-chart-series-5: #0891b2;
+  --sw-chart-series-4: #1e5bb8;
+  --sw-chart-series-5: #0d9488;
   --sw-chart-series-6: #7c3aed;
-  --sw-chart-series-7: #2563eb;
-  --sw-chart-series-8: #52525b;
+  --sw-chart-series-7: #b45309;
+  --sw-chart-series-8: #47524c;
   --sw-chart-category-1: var(--sw-chart-series-1);
   --sw-chart-category-2: var(--sw-chart-series-2);
   --sw-chart-category-3: var(--sw-chart-series-3);
@@ -75,10 +75,10 @@
 
   /* Elevation */
   --sw-shadow-none: none;
-  --sw-shadow-sm: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
+  --sw-shadow-sm: 0 1px 2px 0 rgba(18, 24, 21, 0.05);
   --sw-shadow-md: none;
-  --sw-shadow-popover: 0 12px 32px -4px rgba(9, 9, 11, 0.12),
-    0 2px 6px -1px rgba(9, 9, 11, 0.06);
+  --sw-shadow-popover: 0 12px 32px -4px rgba(18, 24, 21, 0.12),
+    0 2px 6px -1px rgba(18, 24, 21, 0.06);
 
   /* Radii */
   --sw-radius-sm: 0.5rem;
@@ -98,70 +98,70 @@
 .dark {
   color-scheme: dark;
 
-  /* Surfaces (Polar Dark DNA) */
-  --sw-bg: #090909;
-  --sw-surface: #111111;
-  --sw-surface-muted: #181818;
-  --sw-input-bg: #070708;
-  --sw-surface-elevated: rgba(17, 17, 17, 0.88);
+  /* Surfaces (Midnight Slate DNA) */
+  --sw-bg: #0b0f12;
+  --sw-surface: #12181d;
+  --sw-surface-muted: #192128;
+  --sw-input-bg: #0e1317;
+  --sw-surface-elevated: rgba(18, 24, 29, 0.88);
 
   /* Text (WCAG AA >= 4.5:1 verified) */
-  --sw-text-primary: #ffffff;
-  --sw-text-secondary: #a1a1aa;
-  --sw-text-muted: #8a8a93;
+  --sw-text-primary: #f1f5f3;
+  --sw-text-secondary: #9ba8b0;
+  --sw-text-muted: #7d8b94;
 
-  /* Brand & Inverted CTAs */
-  --sw-primary: #ffffff;
-  --sw-primary-hover: #e5e5e5;
-  --sw-primary-ink: #090909;
-  --sw-primary-soft: rgba(255, 255, 255, 0.12);
+  /* Brand & Electric Mint CTAs */
+  --sw-primary: #34e89e;
+  --sw-primary-hover: #56f0b0;
+  --sw-primary-ink: #071a12;
+  --sw-primary-soft: rgba(52, 232, 158, 0.14);
 
-  --sw-secondary: #181818;
-  --sw-secondary-hover: #242424;
-  --sw-secondary-ink: #ffffff;
+  --sw-secondary: #192128;
+  --sw-secondary-hover: #222c35;
+  --sw-secondary-ink: #f1f5f3;
 
-  --sw-accent: #818cf8;
-  --sw-accent-solid: #5b54f6;
-  --sw-accent-hover: #625fff;
-  --sw-accent-ink: #ffffff;
-  --sw-accent-soft: #1e1a4d;
+  --sw-accent: #34e89e;
+  --sw-accent-solid: #10b981;
+  --sw-accent-hover: #56f0b0;
+  --sw-accent-ink: #071a12;
+  --sw-accent-soft: rgba(52, 232, 158, 0.14);
 
   /* Borders & Focus */
-  --sw-border: #212121;
-  --sw-border-hover: #2e2e2e;
-  --sw-border-strong: #686870;
-  --sw-focus-ring: #818cf8;
+  --sw-border: #202931;
+  --sw-border-hover: #2e3a45;
+  --sw-border-strong: #566573;
+  --sw-focus-ring: #34e89e;
 
   /* Semantic Finance (WCAG AA >= 4.5:1 verified) */
-  --sw-income: #00d294;
-  --sw-income-soft: #002c22;
-  --sw-expense: #ff6568;
-  --sw-expense-soft: #460809;
-  --sw-warning: #fcbb00;
-  --sw-warning-soft: #461901;
+  --sw-income: #34e89e;
+  --sw-income-soft: rgba(52, 232, 158, 0.14);
+  --sw-expense: #ff6b6b;
+  --sw-expense-soft: rgba(255, 107, 107, 0.14);
+  --sw-warning: #fbbf24;
+  --sw-warning-soft: rgba(251, 191, 36, 0.14);
   --sw-info: #60a5fa;
-  --sw-info-soft: #172554;
+  --sw-info-soft: rgba(96, 165, 250, 0.14);
 
   /* Legacy aliases */
   --sw-secondary-text: var(--sw-accent);
 
   /* Charts */
-  --sw-chart-income: #00d294;
-  --sw-chart-expense: #ff6568;
-  --sw-chart-ideal: #8a8a93;
-  --sw-chart-axis: #8a8a93;
-  --sw-chart-grid: #212121;
-  --sw-chart-series-1: #818cf8;
-  --sw-chart-series-2: #34d399;
+  --sw-chart-income: #34e89e;
+  --sw-chart-expense: #ff6b6b;
+  --sw-chart-ideal: #7d8b94;
+  --sw-chart-axis: #7d8b94;
+  --sw-chart-grid: #202931;
+  --sw-chart-series-1: #34e89e;
+  --sw-chart-series-2: #ff6b6b;
   --sw-chart-series-3: #fbbf24;
-  --sw-chart-series-4: #fb7185;
-  --sw-chart-series-5: #22d3ee;
+  --sw-chart-series-4: #60a5fa;
+  --sw-chart-series-5: #2dd4bf;
   --sw-chart-series-6: #a78bfa;
-  --sw-chart-series-7: #60a5fa;
-  --sw-chart-series-8: #a1a1aa;
+  --sw-chart-series-7: #fb923c;
+  --sw-chart-series-8: #9ba8b0;
 
   /* Elevation */
-  --sw-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  --sw-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --sw-shadow-popover: 0 16px 36px -4px rgba(0, 0, 0, 0.65),
-    0 2px 8px -1px rgba(0, 0, 0, 0.4);
+    0 2px 8px -1px rgba(0, 0, 0, 0.45);
 }

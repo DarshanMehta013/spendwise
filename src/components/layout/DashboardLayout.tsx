@@ -123,7 +123,7 @@ export function DashboardLayout() {
         <div className="sticky top-0 flex h-screen flex-col justify-between p-4">
           <div className="space-y-6">
             <div className="px-2 pt-1">
-              <Logo to="/" showSubtitle />
+              <Logo to="/dashboard" showSubtitle />
             </div>
 
             <nav aria-label="Workspace navigation" className="space-y-1">
@@ -183,7 +183,7 @@ export function DashboardLayout() {
               {/* Breadcrumbs */}
               <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm lg:flex">
                 <Link
-                  to="/"
+                  to="/dashboard"
                   className="text-[var(--sw-text-muted)] transition-colors hover:text-[var(--sw-text-primary)]"
                 >
                   SpendWise
@@ -321,7 +321,7 @@ export function DashboardLayout() {
       {/* 5-Tab Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       >
         <div className="grid w-full grid-cols-5">
           {NAV_ITEMS.map((item) => {
@@ -332,7 +332,7 @@ export function DashboardLayout() {
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-xs font-medium transition-colors',
+                    'flex min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[11px] leading-tight font-medium transition-colors',
                     isActive
                       ? 'font-semibold text-[var(--sw-text-primary)]'
                       : 'text-[var(--sw-text-muted)] hover:text-[var(--sw-text-primary)]',

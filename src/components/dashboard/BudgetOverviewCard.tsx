@@ -115,29 +115,29 @@ export function BudgetOverviewCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <div className="min-w-0 rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
               <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                 Allocated
               </p>
-              <p className="mt-1 text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
+              <p className="mt-1 truncate text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
                 {formatCurrency(budgetSummary.totalAllocated)}
               </p>
             </div>
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
+            <div className="min-w-0 rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
               <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                 Spent
               </p>
-              <p className="mt-1 text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
+              <p className="mt-1 truncate text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
                 {formatCurrency(budgetSummary.totalSpent)}
               </p>
             </div>
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
+            <div className="min-w-0 rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
               <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
                 Remaining
               </p>
               <p
-                className={`mt-1 text-sm font-bold sw-tabular sm:text-base ${
+                className={`mt-1 truncate text-sm font-bold sw-tabular sm:text-base ${
                   isOverBudget
                     ? 'text-[var(--sw-expense)]'
                     : 'text-[var(--sw-income)]'

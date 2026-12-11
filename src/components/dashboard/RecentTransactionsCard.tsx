@@ -53,9 +53,9 @@ export function RecentTransactionsCard({
           return (
             <div
               key={tx.id}
-              className="group -mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3 transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/60 first:pt-2 last:pb-2"
+              className="group -mx-2 flex flex-wrap items-center justify-between gap-2 rounded-xl px-2 py-3 transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/60 first:pt-2 last:pb-2 sm:flex-nowrap sm:gap-3"
             >
-              <div className="flex min-w-0 items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <div
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--sw-border)] ${
                     isIncome
@@ -70,7 +70,7 @@ export function RecentTransactionsCard({
                   )}
                 </div>
 
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-[var(--sw-text-primary)]">
                     {tx.note || tx.category}
                   </p>
@@ -83,7 +83,7 @@ export function RecentTransactionsCard({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <span
                   className={`text-sm font-semibold sw-tabular whitespace-nowrap ${
                     isIncome

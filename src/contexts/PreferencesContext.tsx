@@ -79,7 +79,12 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(synced));
   }, [profile, setTheme]);
 
-  // Keep imperative formatters in sync
+  // Keep imperative formatters synchronously in sync during render and updates
+  setActiveFormatPreferences({
+    currency: preferences.defaultCurrency,
+    dateFormat: preferences.dateFormat,
+  });
+
   useEffect(() => {
     setActiveFormatPreferences({
       currency: preferences.defaultCurrency,

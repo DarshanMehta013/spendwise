@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
@@ -50,6 +50,20 @@ export function TransactionsPage() {
   const [page, setPage] = useState(1);
   const [filters, setFilters] =
     useState<TransactionFiltersState>(INITIAL_FILTERS);
+  const [debouncedSearch, setDebouncedSearch] = useState(filters.search);
+  const requestIdRef = useRef(0);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedSearch(filters.search);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [filters.search]);
+
+  const effectiveFilters = useMemo<TransactionFiltersState>(
+    () => ({ ...filters, search: debouncedSearch }),
+    [filters, debouncedSearch],
+  );
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -64,6 +78,7 @@ export function TransactionsPage() {
 
   const fetchTransactions = useCallback(async () => {
     if (!user) return;
+    const currentRequestId = ++requestIdRef.current;
     setIsLoading(true);
     setLoadError(null);
 
@@ -72,15 +87,23 @@ export function TransactionsPage() {
         userId: user.id,
         page,
         pageSize: PAGE_SIZE,
-        filters,
+        filters: effectiveFilters,
       }),
-      listFilteredTransactionsForExport(user.id, filters),
+      listFilteredTransactionsForExport(user.id, effectiveFilters),
     ]);
+
+    if (currentRequestId !== requestIdRef.current) return;
 
     const { data, error } = paginatedResult;
 
     if (error || !data) {
       setLoadError(error ?? 'Unable to load transactions.');
+      setIsLoading(false);
+      return;
+    }
+
+    if (summaryResult.error) {
+      setLoadError(summaryResult.error);
       setIsLoading(false);
       return;
     }
@@ -104,7 +127,7 @@ export function TransactionsPage() {
       net: totalIn - totalOut,
     });
     setIsLoading(false);
-  }, [user, page, filters]);
+  }, [user, page, effectiveFilters]);
 
   useEffect(() => {
     void fetchTransactions();
@@ -117,6 +140,7 @@ export function TransactionsPage() {
 
   const handleResetFilters = () => {
     setFilters(INITIAL_FILTERS);
+    setDebouncedSearch('');
     setPage(1);
   };
 
@@ -293,46 +317,46 @@ export function TransactionsPage() {
         aria-label="Filtered transaction summary"
         className="grid grid-cols-2 gap-3 sm:grid-cols-4"
       >
-        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Count</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-16 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
           ) : (
-            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)] sw-tabular">
+            <p className="mt-1 truncate font-display text-base font-bold tracking-tight text-[var(--sw-text-primary)] sw-tabular sm:text-lg">
               {totalCount}
             </p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total In</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
           ) : (
-            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-income)] sw-tabular">
+            <p className="mt-1 truncate font-display text-base font-bold tracking-tight text-[var(--sw-income)] sw-tabular sm:text-lg">
               +{formatCurrency(summary.totalIn)}
             </p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total Out</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
           ) : (
-            <p className="mt-1 font-display text-lg font-bold tracking-tight text-[var(--sw-expense)] sw-tabular">
+            <p className="mt-1 truncate font-display text-base font-bold tracking-tight text-[var(--sw-expense)] sw-tabular sm:text-lg">
               -{formatCurrency(summary.totalOut)}
             </p>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Net</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
           ) : (
             <p
-              className={`mt-1 font-display text-lg font-bold tracking-tight sw-tabular ${
+              className={`mt-1 truncate font-display text-base font-bold tracking-tight sw-tabular sm:text-lg ${
                 summary.net > 0
                   ? 'text-[var(--sw-income)]'
                   : summary.net < 0

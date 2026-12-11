@@ -185,13 +185,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { error } = await supabase.auth.signOut();
     if (error) {
-      return { error: error.message };
+      await supabase.auth.signOut({ scope: 'local' });
     }
 
     setSession(null);
     setUser(null);
     setProfile(null);
-    return { error: null };
+    return { error: error ? error.message : null };
   }, []);
 
   const resetPassword = useCallback(

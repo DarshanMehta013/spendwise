@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { addMonths, format, startOfMonth, subMonths } from 'date-fns';
 import { motion } from 'framer-motion';
 import {
@@ -48,7 +48,10 @@ export function BudgetsPage() {
   const [deletingBudget, setDeletingBudget] = useState<Budget | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const usedCategories = budgets.map((b) => b.category);
+  const usedCategories = useMemo(
+    () => budgets.map((b) => b.category),
+    [budgets],
+  );
 
   const openCreateModal = () => {
     setEditingBudget(null);
@@ -138,7 +141,7 @@ export function BudgetsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] p-1">
+          <div className="inline-flex w-full items-center justify-between gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] p-1 sm:w-auto sm:justify-start">
             <Button
               type="button"
               variant="ghost"
@@ -149,7 +152,7 @@ export function BudgetsPage() {
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
             </Button>
-            <span className="min-w-36 px-2 text-center text-sm font-semibold sw-tabular text-[var(--sw-text-primary)]">
+            <span className="min-w-32 px-2 text-center text-sm font-semibold sw-tabular text-[var(--sw-text-primary)] sm:min-w-36">
               {monthLabel}
             </span>
             <Button
@@ -164,7 +167,7 @@ export function BudgetsPage() {
             </Button>
           </div>
 
-          <Button type="button" onClick={openCreateModal}>
+          <Button type="button" onClick={openCreateModal} className="w-full sm:w-auto">
             <Plus className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             <span>Create Budget</span>
           </Button>
