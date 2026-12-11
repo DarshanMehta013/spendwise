@@ -63,16 +63,16 @@ export function ExpenseCategoryChart({
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius={56}
+                  innerRadius={54}
                   outerRadius={84}
-                  paddingAngle={3}
-                  cornerRadius={4}
+                  paddingAngle={2}
                 >
                   {data.map((entry, idx) => (
                     <Cell
                       key={entry.name}
                       fill={CATEGORY_CHART_TOKENS[idx % CATEGORY_CHART_TOKENS.length]}
-                      stroke="none"
+                      stroke="#151515"
+                      strokeWidth={2}
                     />
                   ))}
                 </Pie>
@@ -82,25 +82,24 @@ export function ExpenseCategoryChart({
                     name,
                   ]}
                   contentStyle={{
-                    backgroundColor: 'var(--sw-surface-elevated)',
-                    backdropFilter: 'blur(12px)',
-                    WebkitBackdropFilter: 'blur(12px)',
-                    border: '1px solid var(--sw-border)',
-                    color: 'var(--sw-text-primary)',
-                    borderRadius: '0.75rem',
-                    boxShadow: 'var(--sw-shadow-popover)',
+                    backgroundColor: '#F7F2E8',
+                    border: '2px solid #151515',
+                    color: '#151515',
+                    borderRadius: '0.625rem',
+                    boxShadow: '3px 3px 0px #151515',
                     fontSize: '12px',
+                    fontWeight: 600,
                     fontVariantNumeric: 'tabular-nums',
                     padding: '8px 12px',
                   }}
-                  itemStyle={{ color: 'var(--sw-text-primary)', fontWeight: 600 }}
-                  labelStyle={{ color: 'var(--sw-text-secondary)', marginBottom: '2px' }}
+                  itemStyle={{ color: '#151515', fontWeight: 700 }}
+                  labelStyle={{ color: '#5c574f', fontWeight: 700, marginBottom: '2px' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="mt-4 divide-y divide-[var(--sw-border)] border-t border-[var(--sw-border)] pt-1">
+          <div className="mt-4 max-h-52 divide-y divide-[var(--sw-border)] overflow-y-auto border-t border-[var(--sw-border)] pt-1 pr-1">
             {data.map((item, idx) => {
               const color =
                 CATEGORY_CHART_TOKENS[idx % CATEGORY_CHART_TOKENS.length];

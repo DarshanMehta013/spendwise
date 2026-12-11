@@ -27,6 +27,7 @@ import {
   updateBudget,
 } from '@/services/budgetService';
 import type { Budget } from '@/types';
+import { notifyDataUpdated } from '@/utils/events';
 import { formatCurrency } from '@/utils/format';
 
 export function BudgetsPage() {
@@ -86,7 +87,8 @@ export function BudgetsPage() {
       setModalOpen(false);
       setEditingBudget(null);
       toast.success('Budget updated.');
-      await refresh();
+      notifyDataUpdated();
+      await refresh({ silent: true });
       return;
     }
 
@@ -102,7 +104,8 @@ export function BudgetsPage() {
 
     setModalOpen(false);
     toast.success('Budget created.');
-    await refresh();
+    notifyDataUpdated();
+    await refresh({ silent: true });
   };
 
   const handleConfirmDelete = async () => {
@@ -119,7 +122,8 @@ export function BudgetsPage() {
 
     setDeletingBudget(null);
     toast.success('Budget deleted.');
-    await refresh();
+    notifyDataUpdated();
+    await refresh({ silent: true });
   };
 
   return (
@@ -141,7 +145,7 @@ export function BudgetsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex w-full items-center justify-between gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] p-1 sm:w-auto sm:justify-start">
+          <div className="inline-flex w-full items-center justify-between gap-1 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-1 shadow-[var(--sw-brutal-shadow-sm)] sm:w-auto sm:justify-start">
             <Button
               type="button"
               variant="ghost"
@@ -238,14 +242,12 @@ export function BudgetsPage() {
               value={formatCurrency(summary.totalAllocated)}
               subtitle={`${items.length} active ${items.length === 1 ? 'budget' : 'budgets'}`}
               icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]"
             />
             <StatCard
               label="Total Spent"
               value={formatCurrency(summary.totalSpent)}
               subtitle={`${summary.overallUsagePercentage.toFixed(1)}% of allocated`}
               icon={<PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-surface-muted)] text-[var(--sw-text-primary)]"
             />
             <StatCard
               label="Remaining Budget"
@@ -256,24 +258,12 @@ export function BudgetsPage() {
                   : `Available for ${monthLabel}`
               }
               icon={<Wallet className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass={
-                summary.totalRemaining < 0
-                  ? 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
-                  : 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
-              }
             />
             <StatCard
               label="Budget Alerts"
               value={String(summary.warningCount + summary.exceededCount)}
               subtitle={`${summary.exceededCount} exceeded · ${summary.warningCount} warning`}
               icon={<AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass={
-                summary.exceededCount > 0
-                  ? 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
-                  : summary.warningCount > 0
-                    ? 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]'
-                    : 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
-              }
             />
           </section>
 

@@ -2,9 +2,11 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { format } from 'date-fns';
-import { AlertCircle, Calendar, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { DatePicker } from '@/components/ui/DatePicker';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { usePreferences } from '@/hooks/usePreferences';
 import {
   transactionSchema,
@@ -114,7 +116,7 @@ export function TransactionForm({
         <div
           role="group"
           aria-label="Transaction type"
-          className="grid grid-cols-2 gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
+          className="grid grid-cols-2 gap-1 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface-muted)] p-1"
         >
           {(['expense', 'income'] as const).map((typeOption) => {
             const active = selectedType === typeOption;
@@ -124,12 +126,12 @@ export function TransactionForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTypeSelect(typeOption)}
-                className={`h-9 rounded-full text-sm font-semibold capitalize transition-all duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
+                className={`h-9 rounded-lg text-sm font-bold capitalize transition-all duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                   active
                     ? typeOption === 'income'
-                      ? 'border border-[var(--sw-income)]/30 bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
-                      : 'border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
-                    : 'border border-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
+                      ? 'border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-income-soft)] text-[var(--sw-income)]'
+                      : 'border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]'
+                    : 'border-2 border-transparent text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
                 }`}
               >
                 {typeOption}
@@ -159,39 +161,36 @@ export function TransactionForm({
 
       {/* Category & Date */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="tx-category"
-            className="block text-sm font-semibold text-[var(--sw-text-primary)]"
-          >
-            Category
-          </label>
-          <select
-            id="tx-category"
-            aria-invalid={Boolean(errors.category)}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
-            {...register('category')}
-          >
-            {availableCategories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-          {errors.category && (
-            <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
-              {errors.category.message}
-            </p>
-          )}
-        </div>
+        <Select
+          id="tx-category"
+          label="Category"
+          value={selectedCategory}
+          onValueChange={(nextCat) =>
+            setValue('category', nextCat, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+          }
+          error={errors.category?.message}
+        >
+          {availableCategories.map((cat) => (
+            <option key={cat} value={cat}>
+              {cat}
+            </option>
+          ))}
+        </Select>
 
-        <Input
+        <DatePicker
+          id="tx-date"
           label="Date"
-          type="date"
-          className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
-          leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
+          value={watch('transactionDate')}
+          onChange={(nextDate) =>
+            setValue('transactionDate', nextDate, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+          }
           error={errors.transactionDate?.message}
-          {...register('transactionDate')}
         />
       </div>
 
@@ -207,7 +206,7 @@ export function TransactionForm({
           id="tx-note"
           rows={3}
           placeholder="e.g., Weekly groceries, Client invoice #104..."
-          className="w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 py-2.5 text-base text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+          className="w-full rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-input-bg)] px-3.5 py-2.5 text-base font-medium text-[var(--sw-text-primary)] placeholder:text-[var(--sw-text-muted)] transition-all duration-150 ease-[var(--sw-ease-polar)] focus:shadow-[var(--sw-brutal-shadow-sm)] focus:outline-none"
           {...register('note')}
         />
         {errors.note && (

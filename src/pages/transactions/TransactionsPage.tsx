@@ -22,6 +22,7 @@ import type {
   TransactionInput,
 } from '@/types';
 import { downloadTransactionsCsv } from '@/utils/csvExport';
+import { DATA_UPDATED_EVENT, notifyDataUpdated } from '@/utils/events';
 import { formatCurrency } from '@/utils/format';
 
 const PAGE_SIZE = 10;
@@ -76,61 +77,81 @@ export function TransactionsPage() {
   const [deletingTx, setDeletingTx] = useState<Transaction | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const fetchTransactions = useCallback(async () => {
-    if (!user) return;
-    const currentRequestId = ++requestIdRef.current;
-    setIsLoading(true);
-    setLoadError(null);
-
-    const [paginatedResult, summaryResult] = await Promise.all([
-      listTransactions({
-        userId: user.id,
-        page,
-        pageSize: PAGE_SIZE,
-        filters: effectiveFilters,
-      }),
-      listFilteredTransactionsForExport(user.id, effectiveFilters),
-    ]);
-
-    if (currentRequestId !== requestIdRef.current) return;
-
-    const { data, error } = paginatedResult;
-
-    if (error || !data) {
-      setLoadError(error ?? 'Unable to load transactions.');
-      setIsLoading(false);
-      return;
-    }
-
-    if (summaryResult.error) {
-      setLoadError(summaryResult.error);
-      setIsLoading(false);
-      return;
-    }
-
-    const summaryItems = summaryResult.data ?? data.items;
-    let totalIn = 0;
-    let totalOut = 0;
-    for (const item of summaryItems) {
-      if (item.type === 'income') {
-        totalIn += item.amount;
-      } else {
-        totalOut += item.amount;
+  const fetchTransactions = useCallback(
+    async (options?: { silent?: boolean }) => {
+      if (!user) return;
+      const currentRequestId = ++requestIdRef.current;
+      if (!options?.silent) {
+        setIsLoading(true);
       }
-    }
+      setLoadError(null);
 
-    setTransactions(data.items);
-    setTotalCount(data.totalCount);
-    setSummary({
-      totalIn,
-      totalOut,
-      net: totalIn - totalOut,
-    });
-    setIsLoading(false);
-  }, [user, page, effectiveFilters]);
+      const [paginatedResult, summaryResult] = await Promise.all([
+        listTransactions({
+          userId: user.id,
+          page,
+          pageSize: PAGE_SIZE,
+          filters: effectiveFilters,
+        }),
+        listFilteredTransactionsForExport(user.id, effectiveFilters),
+      ]);
+
+      if (currentRequestId !== requestIdRef.current) return;
+
+      const { data, error } = paginatedResult;
+
+      if (error || !data) {
+        if (!options?.silent) {
+          setLoadError(error ?? 'Unable to load transactions.');
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      if (summaryResult.error) {
+        if (!options?.silent) {
+          setLoadError(summaryResult.error);
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      const summaryItems = summaryResult.data ?? data.items;
+      let totalIn = 0;
+      let totalOut = 0;
+      for (const item of summaryItems) {
+        if (item.type === 'income') {
+          totalIn += item.amount;
+        } else {
+          totalOut += item.amount;
+        }
+      }
+
+      setTransactions(data.items);
+      setTotalCount(data.totalCount);
+      setSummary({
+        totalIn,
+        totalOut,
+        net: totalIn - totalOut,
+      });
+      setIsLoading(false);
+    },
+    [user, page, effectiveFilters],
+  );
 
   useEffect(() => {
     void fetchTransactions();
+  }, [fetchTransactions]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleDataUpdated = () => {
+      void fetchTransactions({ silent: true });
+    };
+    window.addEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    return () => {
+      window.removeEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    };
   }, [fetchTransactions]);
 
   const handleFiltersChange = (next: TransactionFiltersState) => {
@@ -207,7 +228,8 @@ export function TransactionsPage() {
       setModalOpen(false);
       setEditingTx(null);
       toast.success('Transaction updated.');
-      void fetchTransactions();
+      notifyDataUpdated();
+      void fetchTransactions({ silent: true });
       return;
     }
 
@@ -221,12 +243,13 @@ export function TransactionsPage() {
 
     setModalOpen(false);
     toast.success('Transaction added.');
+    notifyDataUpdated();
     if (page !== 1) {
       setPage(1);
     } else {
       setTransactions((prev) => [data, ...prev].slice(0, PAGE_SIZE));
       setTotalCount((prev) => prev + 1);
-      void fetchTransactions();
+      void fetchTransactions({ silent: true });
     }
   };
 
@@ -245,13 +268,14 @@ export function TransactionsPage() {
     const removedId = deletingTx.id;
     setDeletingTx(null);
     toast.success('Transaction deleted.');
+    notifyDataUpdated();
 
     if (transactions.length === 1 && page > 1) {
       setPage((prev) => prev - 1);
     } else {
       setTransactions((prev) => prev.filter((item) => item.id !== removedId));
       setTotalCount((prev) => Math.max(0, prev - 1));
-      void fetchTransactions();
+      void fetchTransactions({ silent: true });
     }
   };
 
@@ -317,7 +341,7 @@ export function TransactionsPage() {
         aria-label="Filtered transaction summary"
         className="grid grid-cols-2 gap-3 sm:grid-cols-4"
       >
-        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] px-4 py-3.5 shadow-[var(--sw-brutal-shadow-sm)]">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Count</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-16 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
@@ -328,7 +352,7 @@ export function TransactionsPage() {
           )}
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] px-4 py-3.5 shadow-[var(--sw-brutal-shadow-sm)]">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total In</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
@@ -339,7 +363,7 @@ export function TransactionsPage() {
           )}
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] px-4 py-3.5 shadow-[var(--sw-brutal-shadow-sm)]">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Total Out</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />
@@ -350,7 +374,7 @@ export function TransactionsPage() {
           )}
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] px-4 py-3.5">
+        <div className="min-w-0 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] px-4 py-3.5 shadow-[var(--sw-brutal-shadow-sm)]">
           <p className="text-xs font-medium text-[var(--sw-text-muted)]">Net</p>
           {isLoading ? (
             <div className="mt-1.5 h-6 w-24 animate-pulse rounded-lg bg-[var(--sw-surface-muted)]" />

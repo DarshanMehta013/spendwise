@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,21 +7,18 @@ import {
   AlertTriangle,
   KeyRound,
   Loader2,
-  LogOut,
-  Monitor,
-  Moon,
-  Palette,
   Shield,
   Sliders,
-  Sun,
   Trash2,
   User,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { OfflineArchiveCard } from '@/components/pwa/OfflineArchiveCard';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { Select } from '@/components/ui/Select';
 import { useAuth } from '@/hooks/useAuth';
 import { usePreferences } from '@/hooks/usePreferences';
 import {
@@ -35,7 +32,6 @@ import {
 import type {
   CurrencyCode,
   DateFormatPattern,
-  ThemeMode,
   UserPreferences,
 } from '@/types';
 import {
@@ -51,17 +47,24 @@ export function SettingsPage() {
   const [prefsDraft, setPrefsDraft] = useState<UserPreferences>(preferences);
   const [savingPrefs, setSavingPrefs] = useState(false);
 
-  const [signingOut, setSigningOut] = useState(false);
   const [sendingReset, setSendingReset] = useState(false);
 
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeletingAccount, setIsDeletingAccount] = useState(false);
-  const [avatarLoadError, setAvatarLoadError] = useState(false);
 
   useEffect(() => {
     setPrefsDraft(preferences);
   }, [preferences]);
+
+  const hasPrefsChanges = useMemo(
+    () =>
+      prefsDraft.defaultCurrency !== preferences.defaultCurrency ||
+      prefsDraft.dateFormat !== preferences.dateFormat ||
+      prefsDraft.showBudgetOverview !== preferences.showBudgetOverview ||
+      prefsDraft.showRecentTransactions !== preferences.showRecentTransactions,
+    [prefsDraft, preferences],
+  );
 
   const {
     register,
@@ -85,11 +88,6 @@ export function SettingsPage() {
     });
   }, [profile?.fullName, profile?.avatarUrl, reset]);
 
-  const watchedAvatarUrl = watch('avatarUrl')?.trim() || '';
-
-  useEffect(() => {
-    setAvatarLoadError(false);
-  }, [watchedAvatarUrl]);
   const watchedName = watch('fullName')?.trim() || user?.email || 'U';
   const initials = watchedName
     .split(/\s+/)
@@ -101,7 +99,7 @@ export function SettingsPage() {
     if (!user) return;
     const { error } = await updateOwnProfile(user.id, {
       fullName: values.fullName.trim(),
-      avatarUrl: values.avatarUrl?.trim() ? values.avatarUrl.trim() : null,
+      avatarUrl: profile?.avatarUrl ?? null,
     });
     if (error) {
       toast.error(error);
@@ -121,18 +119,6 @@ export function SettingsPage() {
       return;
     }
     toast.success('Preferences saved.');
-  };
-
-  const handleSignOut = async () => {
-    setSigningOut(true);
-    const { error } = await logout();
-    setSigningOut(false);
-    if (error) {
-      toast.error(error);
-      return;
-    }
-    toast.success('Signed out.');
-    navigate('/login', { replace: true });
   };
 
   const handlePasswordReset = async () => {
@@ -168,11 +154,7 @@ export function SettingsPage() {
     navigate('/login', { replace: true });
   };
 
-  const themeOptions: { value: ThemeMode; label: string; icon: typeof Sun }[] = [
-    { value: 'light', label: 'Light', icon: Sun },
-    { value: 'dark', label: 'Dark', icon: Moon },
-    { value: 'system', label: 'System', icon: Monitor },
-  ];
+  const accountEmail = profile?.email ?? user?.email ?? '';
 
   return (
     <motion.div
@@ -186,8 +168,7 @@ export function SettingsPage() {
           Settings
         </h1>
         <p className="mt-1 text-sm text-[var(--sw-text-secondary)]">
-          Manage your profile, currency, date format, theme, and account
-          security.
+          Manage your profile, currency, date format, and account security.
         </p>
       </div>
 
@@ -195,7 +176,7 @@ export function SettingsPage() {
         {/* Profile */}
         <Card className="p-4 sm:p-6">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
               <User className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
@@ -203,7 +184,7 @@ export function SettingsPage() {
                 Profile
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
-                Update your display name and profile avatar
+                Your account identity and display name
               </p>
             </div>
           </div>
@@ -213,56 +194,48 @@ export function SettingsPage() {
             noValidate
             className="space-y-4"
           >
-            <div className="flex items-center gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-4">
-              {watchedAvatarUrl && !avatarLoadError ? (
+            <div className="flex items-center gap-4 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] p-4">
+              {profile?.avatarUrl ? (
                 <img
-                  src={watchedAvatarUrl}
+                  src={profile.avatarUrl}
                   alt={watchedName}
                   loading="lazy"
                   decoding="async"
-                  onError={() => setAvatarLoadError(true)}
-                  className="h-14 w-14 shrink-0 rounded-full border border-[var(--sw-border)] object-cover"
+                  className="h-12 w-12 shrink-0 rounded-xl border-2 border-[var(--sw-border-brutal)] object-cover"
                 />
               ) : (
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] font-display text-lg font-bold text-[var(--sw-text-primary)]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] font-display text-base font-extrabold text-[var(--sw-text-primary)]">
                   {initials || 'SW'}
                 </div>
               )}
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[var(--sw-text-primary)]">
+                <p className="truncate text-sm font-bold text-[var(--sw-text-primary)]">
                   {watchedName}
                 </p>
                 <p className="truncate text-xs text-[var(--sw-text-secondary)]">
-                  {profile?.email ?? user?.email ?? ''}
+                  {accountEmail}
                 </p>
               </div>
             </div>
 
-            <Input
-              label="Email"
-              type="email"
-              value={profile?.email ?? user?.email ?? ''}
-              disabled
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label="Display name"
+                type="text"
+                placeholder="Your name"
+                error={errors.fullName?.message}
+                {...register('fullName')}
+              />
 
-            <Input
-              label="Display name"
-              type="text"
-              placeholder="Your name"
-              error={errors.fullName?.message}
-              {...register('fullName')}
-            />
+              <Input
+                label="Email"
+                type="email"
+                value={accountEmail}
+                disabled
+              />
+            </div>
 
-            <Input
-              label="Avatar URL"
-              type="url"
-              placeholder="https://example.com/avatar.png"
-              hint="Optional image URL for your profile avatar"
-              error={errors.avatarUrl?.message}
-              {...register('avatarUrl')}
-            />
-
-            <div className="pt-1">
+            <div className="flex justify-end pt-1">
               <Button type="submit" disabled={isSubmitting || !isDirty}>
                 {isSubmitting ? (
                   <>
@@ -280,7 +253,7 @@ export function SettingsPage() {
         {/* Preferences */}
         <Card className="space-y-5 p-4 sm:p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-info-soft)] text-[var(--sw-info)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
               <Sliders className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
@@ -288,122 +261,65 @@ export function SettingsPage() {
                 Preferences
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
-                Currency display, date formatting, theme, and dashboard layout
+                Currency display, date formatting, and dashboard sections
               </p>
             </div>
           </div>
 
           <div className="space-y-4">
-            {/* Currency Selector */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="pref-currency"
-                className="block text-sm font-semibold text-[var(--sw-text-primary)]"
-              >
-                Display Currency
-              </label>
-              <select
+            <div className="grid gap-4 sm:grid-cols-2">
+              {/* Currency Selector */}
+              <Select
                 id="pref-currency"
+                label="Display Currency"
                 value={prefsDraft.defaultCurrency}
-                onChange={(e) =>
+                onValueChange={(nextCurrency) =>
                   setPrefsDraft((prev) => ({
                     ...prev,
-                    defaultCurrency: e.target.value as CurrencyCode,
+                    defaultCurrency: nextCurrency as CurrencyCode,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
                     {c.label}
                   </option>
                 ))}
-              </select>
-              <p className="text-xs text-[var(--sw-text-muted)]">
-                Changes the currency symbol and formatting only; stored
-                transaction amounts are not converted.
-              </p>
-            </div>
+              </Select>
 
-            {/* Date Format */}
-            <div className="space-y-1.5">
-              <label
-                htmlFor="pref-date-format"
-                className="block text-sm font-semibold text-[var(--sw-text-primary)]"
-              >
-                Date Format
-              </label>
-              <select
+              {/* Date Format */}
+              <Select
                 id="pref-date-format"
+                label="Date Format"
                 value={prefsDraft.dateFormat}
-                onChange={(e) =>
+                onValueChange={(nextFormat) =>
                   setPrefsDraft((prev) => ({
                     ...prev,
-                    dateFormat: e.target.value as DateFormatPattern,
+                    dateFormat: nextFormat as DateFormatPattern,
                   }))
                 }
-                className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
               >
                 {SUPPORTED_DATE_FORMATS.map((fmt) => (
                   <option key={fmt.pattern} value={fmt.pattern}>
                     {fmt.label}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
-            {/* Theme Preference */}
-            <div className="space-y-1.5">
-              <span className="flex items-center gap-1.5 text-sm font-semibold text-[var(--sw-text-primary)]">
-                <Palette
-                  className="h-4 w-4 text-[var(--sw-text-secondary)]"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <span>Theme</span>
-              </span>
-              <div className="grid grid-cols-3 gap-1 rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1">
-                {themeOptions.map((opt) => {
-                  const Icon = opt.icon;
-                  const active = prefsDraft.themePreference === opt.value;
-                  return (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() =>
-                        setPrefsDraft((prev) => ({
-                          ...prev,
-                          themePreference: opt.value,
-                        }))
-                      }
-                      aria-pressed={active}
-                      className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-semibold transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
-                        active
-                          ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
-                          : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      <span>{opt.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Dashboard Preferences */}
+            {/* Dashboard Sections */}
             <div className="space-y-2.5 pt-1">
               <span className="block text-sm font-semibold text-[var(--sw-text-primary)]">
                 Dashboard Sections
               </span>
 
-              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
+              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/50">
                 <div className="min-w-0">
-                  <span className="block font-medium text-[var(--sw-text-primary)]">
-                    Show Budget Overview
+                  <span className="block font-semibold text-[var(--sw-text-primary)]">
+                    Budget Overview
                   </span>
                   <span className="text-xs text-[var(--sw-text-muted)]">
-                    Display monthly pacing and category limits on the dashboard
+                    Show monthly pacing and category limits on the dashboard
                   </span>
                 </div>
                 <span className="relative inline-flex shrink-0 items-center">
@@ -418,18 +334,18 @@ export function SettingsPage() {
                     }
                     className="peer sr-only"
                   />
-                  <span className="h-6 w-11 rounded-full bg-[var(--sw-border-strong)]/40 transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
-                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-[var(--sw-bg)] shadow-xs transition-transform duration-150 peer-checked:translate-x-5 peer-checked:bg-[var(--sw-primary-ink)]" />
+                  <span className="h-6 w-11 rounded-lg border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface-muted)] transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
+                  <span className="pointer-events-none absolute left-1 h-4 w-4 rounded-sm border border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] transition-transform duration-150 peer-checked:translate-x-5" />
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-[var(--sw-border)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:border-[var(--sw-border-hover)]">
+              <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] px-4 py-3 text-sm transition-colors duration-150 hover:bg-[var(--sw-surface-muted)]/50">
                 <div className="min-w-0">
-                  <span className="block font-medium text-[var(--sw-text-primary)]">
-                    Show Recent Transactions
+                  <span className="block font-semibold text-[var(--sw-text-primary)]">
+                    Recent Transactions
                   </span>
                   <span className="text-xs text-[var(--sw-text-muted)]">
-                    Display your latest 5 ledger entries on the dashboard
+                    Show your latest 5 ledger entries on the dashboard
                   </span>
                 </div>
                 <span className="relative inline-flex shrink-0 items-center">
@@ -444,22 +360,22 @@ export function SettingsPage() {
                     }
                     className="peer sr-only"
                   />
-                  <span className="h-6 w-11 rounded-full bg-[var(--sw-border-strong)]/40 transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
-                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-[var(--sw-bg)] shadow-xs transition-transform duration-150 peer-checked:translate-x-5 peer-checked:bg-[var(--sw-primary-ink)]" />
+                  <span className="h-6 w-11 rounded-lg border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface-muted)] transition-colors duration-150 peer-checked:bg-[var(--sw-primary)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sw-focus-ring)]" />
+                  <span className="pointer-events-none absolute left-1 h-4 w-4 rounded-sm border border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] transition-transform duration-150 peer-checked:translate-x-5" />
                 </span>
               </label>
             </div>
 
-            <div className="pt-1">
+            <div className="flex justify-end pt-1">
               <Button
                 type="button"
-                disabled={savingPrefs}
+                disabled={savingPrefs || !hasPrefsChanges}
                 onClick={() => void handleSavePreferences()}
               >
                 {savingPrefs ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    <span>Saving preferences...</span>
+                    <span>Saving...</span>
                   </>
                 ) : (
                   <span>Save Preferences</span>
@@ -469,27 +385,40 @@ export function SettingsPage() {
           </div>
         </Card>
 
+        {/* Offline Sync & Financial Archive */}
+        <OfflineArchiveCard />
+
         {/* Account & Security */}
         <Card className="space-y-5 p-4 sm:p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-income-soft)] text-[var(--sw-income)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
               <Shield className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </div>
             <div>
               <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
-                Account &amp; Security
+                Security &amp; Account
               </h2>
               <p className="text-xs text-[var(--sw-text-secondary)]">
-                Signed in as {user?.email}
+                Password recovery and permanent account deletion
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col gap-3 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[var(--sw-text-primary)]">
+                Password Reset
+              </p>
+              <p className="truncate text-xs text-[var(--sw-text-secondary)]">
+                Send a recovery link to {accountEmail}
+              </p>
+            </div>
             <Button
               type="button"
               variant="outline"
-              disabled={sendingReset}
+              size="sm"
+              className="shrink-0"
+              disabled={sendingReset || !accountEmail}
               onClick={() => void handlePasswordReset()}
             >
               {sendingReset ? (
@@ -498,42 +427,25 @@ export function SettingsPage() {
                 <KeyRound className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               )}
               <span>
-                {sendingReset ? 'Sending reset link...' : 'Send Password Reset'}
+                {sendingReset ? 'Sending...' : 'Send Reset Link'}
               </span>
             </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              disabled={signingOut}
-              onClick={() => void handleSignOut()}
-            >
-              <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              <span>{signingOut ? 'Signing out...' : 'Sign Out'}</span>
-            </Button>
           </div>
-        </Card>
 
-        {/* Danger Zone */}
-        <Card className="space-y-5 border-[var(--sw-expense)]/30 p-4 sm:p-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]">
-              <AlertTriangle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
-                Danger Zone
-              </h2>
+          <div className="flex flex-col gap-3 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-expense-soft)]/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-[var(--sw-expense)]">
+                Delete Account
+              </p>
               <p className="text-xs text-[var(--sw-text-secondary)]">
-                Permanently delete your account and all associated financial data.
+                Permanently remove your account, transactions, and budgets
               </p>
             </div>
-          </div>
-
-          <div>
             <Button
               type="button"
               variant="danger"
+              size="sm"
+              className="shrink-0"
               onClick={() => {
                 setDeleteConfirmText('');
                 setDeleteModalOpen(true);
@@ -556,7 +468,7 @@ export function SettingsPage() {
         maxWidthClass="max-w-md"
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3.5 text-xs text-[var(--sw-text-primary)] sm:text-sm">
+          <div className="flex items-start gap-3 rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-expense-soft)] p-3.5 text-xs text-[var(--sw-text-primary)] sm:text-sm">
             <AlertTriangle
               className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sw-expense)]"
               strokeWidth={1.75}

@@ -13,7 +13,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { isPendingSyncStatus } from '@/lib/idb/transactionStore';
 import type { Transaction } from '@/types';
+import type { CachedTransaction } from '@/types/pwa';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 interface TransactionListProps {
@@ -158,17 +160,30 @@ export function TransactionList({
             <tbody className="divide-y divide-[var(--sw-border)]">
               {transactions.map((tx) => {
                 const isIncome = tx.type === 'income';
+                const isPending = isPendingSyncStatus(
+                  (tx as CachedTransaction)._syncStatus,
+                );
                 return (
                   <tr
                     key={tx.id}
+                    data-sync-status={isPending ? 'pending' : 'synced'}
                     className="transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:bg-[var(--sw-surface-muted)]/50"
                   >
-                    <td className="max-w-xs truncate px-5 py-3.5 font-medium text-[var(--sw-text-primary)]">
-                      {tx.note || (
-                        <span className="text-[var(--sw-text-secondary)]">
-                          {tx.category}
+                    <td className="max-w-xs px-5 py-3.5 font-medium text-[var(--sw-text-primary)]">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className="truncate">
+                          {tx.note || (
+                            <span className="text-[var(--sw-text-secondary)]">
+                              {tx.category}
+                            </span>
+                          )}
                         </span>
-                      )}
+                        {isPending && (
+                          <Badge tone="warning" className="shrink-0">
+                            Pending sync
+                          </Badge>
+                        )}
+                      </div>
                     </td>
                     <td className="px-5 py-3.5">
                       <Badge tone="neutral">{tx.category}</Badge>

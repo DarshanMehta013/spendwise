@@ -32,13 +32,13 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-medium">
-          <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-income)]" />
+        <div className="flex items-center gap-4 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-primary)]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#151515] bg-[var(--sw-chart-income)]" />
             Income
           </span>
-          <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-secondary)]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[var(--sw-chart-expense)]" />
+          <span className="inline-flex items-center gap-1.5 text-[var(--sw-text-primary)]">
+            <span className="h-2.5 w-2.5 rounded-sm border border-[#151515] bg-[var(--sw-chart-expense)]" />
             Expenses
           </span>
         </div>
@@ -52,17 +52,17 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
           >
             <CartesianGrid
               stroke="var(--sw-chart-grid)"
-              strokeDasharray="3 3"
+              strokeDasharray="4 4"
               vertical={false}
             />
             <XAxis
               dataKey="month"
-              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
-              axisLine={false}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 11, fontWeight: 600 }}
+              axisLine={{ stroke: '#151515', strokeWidth: 2 }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 12 }}
+              tick={{ fill: 'var(--sw-chart-axis)', fontSize: 11, fontWeight: 600 }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v: number) => {
@@ -71,43 +71,42 @@ export function MonthlyTrendLineChart({ data }: MonthlyTrendLineChartProps) {
               }}
             />
             <Tooltip
-              cursor={{ stroke: 'var(--sw-border-strong)', strokeDasharray: '3 3' }}
+              cursor={{ stroke: '#151515', strokeWidth: 1.5, strokeDasharray: '4 4' }}
               formatter={(value: number, name: string) => [
                 formatCurrency(value),
                 name,
               ]}
               contentStyle={{
-                backgroundColor: 'var(--sw-surface-elevated)',
-                backdropFilter: 'blur(12px)',
-                WebkitBackdropFilter: 'blur(12px)',
-                border: '1px solid var(--sw-border)',
-                color: 'var(--sw-text-primary)',
-                borderRadius: '0.75rem',
-                boxShadow: 'var(--sw-shadow-popover)',
+                backgroundColor: '#F7F2E8',
+                border: '2px solid #151515',
+                color: '#151515',
+                borderRadius: '0.625rem',
+                boxShadow: '3px 3px 0px #151515',
                 fontSize: '12px',
+                fontWeight: 600,
                 fontVariantNumeric: 'tabular-nums',
                 padding: '8px 12px',
               }}
-              itemStyle={{ color: 'var(--sw-text-primary)', fontWeight: 600 }}
-              labelStyle={{ color: 'var(--sw-text-secondary)', marginBottom: '2px' }}
+              itemStyle={{ color: '#151515', fontWeight: 700 }}
+              labelStyle={{ color: '#5c574f', fontWeight: 700, marginBottom: '2px' }}
             />
             <Line
-              type="monotone"
+              type="linear"
               dataKey="income"
               name="Income"
               stroke="var(--sw-chart-income)"
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: 'var(--sw-chart-income)', strokeWidth: 0 }}
-              activeDot={{ r: 5.5 }}
+              dot={{ r: 4, fill: 'var(--sw-chart-income)', stroke: '#151515', strokeWidth: 2 }}
+              activeDot={{ r: 5.5, fill: 'var(--sw-chart-income)', stroke: '#151515', strokeWidth: 2 }}
             />
             <Line
-              type="monotone"
+              type="linear"
               dataKey="expenses"
               name="Expenses"
               stroke="var(--sw-chart-expense)"
               strokeWidth={2.5}
-              dot={{ r: 3.5, fill: 'var(--sw-chart-expense)', strokeWidth: 0 }}
-              activeDot={{ r: 5.5 }}
+              dot={{ r: 4, fill: 'var(--sw-chart-expense)', stroke: '#151515', strokeWidth: 2 }}
+              activeDot={{ r: 5.5, fill: 'var(--sw-chart-expense)', stroke: '#151515', strokeWidth: 2 }}
             />
           </LineChart>
         </ResponsiveContainer>
