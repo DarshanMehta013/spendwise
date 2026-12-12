@@ -21,7 +21,9 @@ export interface AuthContextValue {
   profile: UserProfile | null;
   session: Session | null;
   isLoading: boolean;
+  sessionError: string | null;
   isConfigured: boolean;
+  retrySessionCheck: () => Promise<void>;
   login: (email: string, password: string) => Promise<AuthActionResult>;
   signup: (params: {
     fullName: string;
@@ -40,12 +42,66 @@ export const AuthContext = createContext<AuthContextValue | null>(null);
 
 const NOT_CONFIGURED_ERROR =
   'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.';
+const SESSION_CHECK_TIMEOUT_MS = 6000;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(isSupabaseConfigured);
+  const [sessionError, setSessionError] = useState<string | null>(null);
+
+  const checkSession = useCallback(async (isActive: () => boolean) => {
+    if (!supabase) {
+      if (isActive()) {
+        setSessionError(null);
+        setIsLoading(false);
+      }
+      return;
+    }
+
+    const client = supabase;
+    if (isActive()) {
+      setIsLoading(true);
+      setSessionError(null);
+    }
+
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(() => {
+          reject(new Error('Session verification timed out. Please try again.'));
+        }, SESSION_CHECK_TIMEOUT_MS);
+      });
+
+      const { data, error } = await Promise.race([
+        client.auth.getSession(),
+        timeoutPromise,
+      ]);
+
+      if (!isActive()) return;
+      if (error) {
+        setSessionError(error.message);
+      } else {
+        setSession(data.session);
+        setUser(data.session?.user ?? null);
+      }
+    } catch (err) {
+      if (!isActive()) return;
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Unable to verify your session.';
+      setSessionError(message);
+    } finally {
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
+      if (isActive()) setIsLoading(false);
+    }
+  }, []);
+
+  const retrySessionCheck = useCallback(async () => {
+    await checkSession(() => true);
+  }, [checkSession]);
 
   useEffect(() => {
     if (!supabase) {
@@ -55,23 +111,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const client = supabase;
     let isMounted = true;
+    const isActive = () => isMounted;
 
-    const initializeSession = async () => {
-      const { data, error } = await client.auth.getSession();
-      if (!isMounted) return;
-      if (!error) {
-        setSession(data.session);
-        setUser(data.session?.user ?? null);
-      }
-      setIsLoading(false);
-    };
-
-    void initializeSession();
+    void checkSession(isActive);
 
     const {
       data: { subscription },
     } = client.auth.onAuthStateChange((_event, nextSession) => {
       if (!isMounted) return;
+      setSessionError(null);
       setSession(nextSession);
       setUser(nextSession?.user ?? null);
       setIsLoading(false);
@@ -81,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isMounted = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [checkSession]);
 
   const refreshProfile = useCallback(async () => {
     if (!user) {
@@ -255,7 +303,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       session,
       isLoading,
+      sessionError,
       isConfigured: isSupabaseConfigured,
+      retrySessionCheck,
       login,
       signup,
       loginWithGoogle,
@@ -270,6 +320,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       session,
       isLoading,
+      sessionError,
+      retrySessionCheck,
       login,
       signup,
       loginWithGoogle,

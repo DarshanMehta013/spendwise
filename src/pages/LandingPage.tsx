@@ -125,12 +125,14 @@ export function LandingPage() {
             >
               Features
             </a>
-            <Link
-              to="/foundation"
-              className="transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
-            >
-              Foundation
-            </Link>
+            {import.meta.env.DEV && (
+              <Link
+                to="/foundation"
+                className="transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
+              >
+                Foundation
+              </Link>
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
@@ -595,12 +597,14 @@ export function LandingPage() {
             >
               Features
             </a>
-            <Link
-              to="/foundation"
-              className="transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
-            >
-              Foundation
-            </Link>
+            {import.meta.env.DEV && (
+              <Link
+                to="/foundation"
+                className="transition-colors duration-150 hover:text-[var(--sw-text-primary)]"
+              >
+                Foundation
+              </Link>
+            )}
             <Link
               to="/login"
               className="transition-colors duration-150 hover:text-[var(--sw-text-primary)]"

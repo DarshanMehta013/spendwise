@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -12,31 +13,20 @@ import { Badge } from '@/components/ui/Badge';
 import { Card } from '@/components/ui/Card';
 import { Logo } from '@/components/ui/Logo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useTheme } from '@/hooks/useTheme';
 
 const COLOR_TOKENS = [
-  { name: 'Primary', hex: '#09090B', swatchClass: 'bg-[var(--sw-primary)]' },
-  { name: 'Accent Indigo', hex: '#4F39F6', swatchClass: 'bg-[var(--sw-accent)]' },
-  {
-    name: 'Canvas',
-    hex: '#FFFFFF',
-    swatchClass: 'bg-[var(--sw-bg)] border border-[var(--sw-border-strong)]',
-  },
-  {
-    name: 'Surface',
-    hex: '#F9FAFB',
-    swatchClass: 'bg-[var(--sw-surface)] border border-[var(--sw-border-strong)]',
-  },
-  {
-    name: 'Surface Muted',
-    hex: '#F3F4F6',
-    swatchClass: 'bg-[var(--sw-surface-muted)] border border-[var(--sw-border)]',
-  },
-  { name: 'Primary Text', hex: '#09090B', swatchClass: 'bg-[var(--sw-text-primary)]' },
-  { name: 'Income', hex: '#047857', swatchClass: 'bg-[var(--sw-income)]' },
-  { name: 'Warning', hex: '#B45309', swatchClass: 'bg-[var(--sw-warning)]' },
-  { name: 'Expense', hex: '#C81E1E', swatchClass: 'bg-[var(--sw-expense)]' },
-  { name: 'Info', hex: '#1D4ED8', swatchClass: 'bg-[var(--sw-info)]' },
-];
+  { name: 'Primary', cssVar: '--sw-primary', hasBorder: false },
+  { name: 'Accent Indigo', cssVar: '--sw-accent', hasBorder: false },
+  { name: 'Canvas', cssVar: '--sw-bg', hasBorder: true },
+  { name: 'Surface', cssVar: '--sw-surface', hasBorder: true },
+  { name: 'Surface Muted', cssVar: '--sw-surface-muted', hasBorder: true },
+  { name: 'Primary Text', cssVar: '--sw-text-primary', hasBorder: false },
+  { name: 'Income', cssVar: '--sw-income', hasBorder: false },
+  { name: 'Warning', cssVar: '--sw-warning', hasBorder: false },
+  { name: 'Expense', cssVar: '--sw-expense', hasBorder: false },
+  { name: 'Info', cssVar: '--sw-info', hasBorder: false },
+] as const;
 
 const ROADMAP_PHASES = [
   { phase: 'Phase 0', title: 'Architecture & Foundation', status: 'Complete' },
@@ -52,6 +42,19 @@ const ROADMAP_PHASES = [
  * and synced with ThemeContext.
  */
 export function FoundationPage() {
+  const { resolvedTheme } = useTheme();
+  const [resolvedHexes, setResolvedHexes] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const next: Record<string, string> = {};
+    for (const token of COLOR_TOKENS) {
+      const value = styles.getPropertyValue(token.cssVar).trim();
+      next[token.cssVar] = value ? value.toUpperCase() : token.cssVar;
+    }
+    setResolvedHexes(next);
+  }, [resolvedTheme]);
+
   return (
     <div className="min-h-screen bg-[var(--sw-bg)] text-[var(--sw-text-primary)] transition-colors duration-150">
       <header className="sticky top-0 z-10 border-b border-[var(--sw-border)] bg-[var(--sw-surface-elevated)] backdrop-blur-md">
@@ -142,12 +145,15 @@ export function FoundationPage() {
                   className="flex min-w-0 items-center gap-3 rounded-xl border border-[var(--sw-border)] p-3"
                 >
                   <span
-                    className={`h-8 w-8 shrink-0 rounded-lg ${token.swatchClass}`}
+                    className={`h-8 w-8 shrink-0 rounded-lg ${
+                      token.hasBorder ? 'border border-[var(--sw-border-strong)]' : ''
+                    }`}
+                    style={{ backgroundColor: `var(${token.cssVar})` }}
                   />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold">{token.name}</p>
                     <p className="sw-tabular font-mono text-xs text-[var(--sw-text-muted)]">
-                      {token.hex}
+                      {resolvedHexes[token.cssVar] ?? token.cssVar}
                     </p>
                   </div>
                 </div>

@@ -57,10 +57,12 @@ const FoundationPage = lazy(() =>
 
 export function App() {
   return (
-    <Suspense fallback={<AuthLoadingScreen />}>
+    <Suspense fallback={<AuthLoadingScreen message="Loading..." />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/foundation" element={<FoundationPage />} />
+        {import.meta.env.DEV && (
+          <Route path="/foundation" element={<FoundationPage />} />
+        )}
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         {/* Public-only auth routes (redirect authenticated users to /dashboard) */}
