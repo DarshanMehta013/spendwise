@@ -6,22 +6,11 @@ import { useAuth } from '@/hooks/useAuth';
  * Guards application routes so only authenticated users can access them.
  */
 export function ProtectedRoute() {
-  const { user, isLoading, sessionError, retrySessionCheck } = useAuth();
+  const { user, isLoading } = useAuth();
   const location = useLocation();
 
   if (isLoading) {
     return <AuthLoadingScreen />;
-  }
-
-  if (sessionError && !user) {
-    return (
-      <AuthLoadingScreen
-        error={sessionError}
-        onRetry={() => {
-          void retrySessionCheck();
-        }}
-      />
-    );
   }
 
   if (!user) {

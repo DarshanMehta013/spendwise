@@ -14,9 +14,11 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { OfflineStatusPill } from '@/components/pwa/OfflineStatusPill';
+import { Button } from '@/components/ui/Button';
 import { Logo } from '@/components/ui/Logo';
+import { Modal } from '@/components/ui/Modal';
 import { useAuth } from '@/hooks/useAuth';
-import { usePwaInstall } from '@/hooks/usePwaInstall';
+import { useInstallPrompt } from '@/hooks/useInstallPrompt';
 import {
   getPeriodicSyncStatus,
   registerPeriodicSync,
@@ -50,7 +52,8 @@ export function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, logout } = useAuth();
-  const { canInstall, install } = usePwaInstall();
+  const { canInstall, triggerInstall } = useInstallPrompt();
+  const [iosModalOpen, setIosModalOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -270,11 +273,17 @@ export function DashboardLayout() {
               {canInstall && (
                 <button
                   type="button"
-                  onClick={() => void install()}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-2 border-[var(--sw-border-strong,#0A0A0A)] bg-[var(--sw-accent,#FFE45C)] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--sw-text-primary,#0A0A0A)] transition-transform active:translate-y-0.5"
+                  onClick={() => {
+                    void triggerInstall().then((res) => {
+                      if (res === 'ios') setIosModalOpen(true);
+                    });
+                  }}
+                  aria-label="Install SpendWise app"
+                  title="Install SpendWise app"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-[var(--sw-radius-sm,8px)] border-2 border-[var(--sw-border-strong,#0A0A0A)] bg-[var(--sw-surface,#FFFFFF)] px-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[var(--sw-text-primary,#0A0A0A)] shadow-[var(--sw-shadow-card,4px_4px_0_#0A0A0A)] transition-[transform,box-shadow] duration-120 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#0A0A0A] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sw-border-strong,#0A0A0A)] sm:px-3"
                 >
-                  <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>INSTALL APP</span>
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="hidden sm:inline">INSTALL APP</span>
                 </button>
               )}
               <OfflineStatusPill />
@@ -428,6 +437,21 @@ export function DashboardLayout() {
           </div>
         </nav>
       </div>
+      <Modal
+        open={iosModalOpen}
+        onClose={() => setIosModalOpen(false)}
+        title="Install SpendWise"
+        maxWidthClass="max-w-sm"
+      >
+        <p className="text-sm text-[var(--sw-text-primary,#0A0A0A)]">
+          Tap the Share icon, then Add to Home Screen.
+        </p>
+        <div className="mt-4 flex justify-end">
+          <Button type="button" variant="primary" size="sm" onClick={() => setIosModalOpen(false)}>
+            Close
+          </Button>
+        </div>
+      </Modal>
     </div>
   );
 }
