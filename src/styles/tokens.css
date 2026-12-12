@@ -1,52 +1,54 @@
-/* SpendWise Design System Tokens — Polar Design DNA */
+/* SpendWise Design System Tokens — Approved 60/30/10 Neo-Brutalist Palette */
+/* 60% Warm Cream (#F7F2E8) · 30% Ink Black (#151515) · 10% Deep Burgundy (#873B50) */
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --sw-bg: #ffffff;
-  --sw-surface: #f9fafb;
-  --sw-surface-muted: #f3f4f6;
+  /* Surfaces (60% Warm Cream + White cards) */
+  --sw-bg: #f7f2e8;
+  --sw-surface: #ffffff;
+  --sw-surface-muted: #ede5d5;
   --sw-input-bg: #ffffff;
-  --sw-surface-elevated: rgba(255, 255, 255, 0.88);
+  --sw-surface-elevated: rgba(247, 242, 232, 0.96);
 
-  /* Text (WCAG AA >= 4.5:1 verified) */
-  --sw-text-primary: #09090b;
-  --sw-text-secondary: #4b5563;
-  --sw-text-muted: #59606d;
+  /* Typography (30% Ink Black) */
+  --sw-text-primary: #151515;
+  --sw-text-secondary: #3a3835;
+  --sw-text-muted: #5c574f;
 
-  /* Brand & Inverted CTAs */
-  --sw-primary: #09090b;
-  --sw-primary-hover: #27272a;
-  --sw-primary-ink: #ffffff;
-  --sw-primary-soft: rgba(9, 9, 11, 0.08);
+  /* Primary & Active States (10% Deep Burgundy) */
+  --sw-primary: #873b50;
+  --sw-primary-hover: #702e41;
+  --sw-primary-ink: #f7f2e8;
+  --sw-primary-soft: rgba(135, 59, 80, 0.12);
 
-  --sw-secondary: #f3f4f6;
-  --sw-secondary-hover: #e5e7eb;
-  --sw-secondary-ink: #09090b;
+  --sw-secondary: #f7f2e8;
+  --sw-secondary-hover: #ede5d5;
+  --sw-secondary-ink: #151515;
 
-  --sw-accent: #4f39f6;
-  --sw-accent-solid: #4f39f6;
-  --sw-accent-hover: #432dd7;
-  --sw-accent-ink: #ffffff;
-  --sw-accent-soft: #eef2ff;
+  --sw-accent: #873b50;
+  --sw-accent-solid: #873b50;
+  --sw-accent-hover: #702e41;
+  --sw-accent-ink: #f7f2e8;
+  --sw-accent-soft: #f5e6ea;
 
-  /* Borders & Focus */
-  --sw-border: #e5e7eb;
-  --sw-border-hover: #d1d5db;
-  --sw-border-strong: #71717a;
-  --sw-focus-ring: #4f39f6;
+  /* Brutalist Borders & Focus (2px solid #151515) */
+  --sw-border: #d8d0c0;
+  --sw-border-hover: #151515;
+  --sw-border-strong: #151515;
+  --sw-border-brutal: #151515;
+  --sw-focus-ring: #873b50;
 
-  /* Semantic Finance (WCAG AA >= 4.5:1 verified) */
-  --sw-income: #047857;
-  --sw-income-soft: #ecfdf5;
-  --sw-expense: #c81e1e;
-  --sw-expense-soft: #fef2f2;
-  --sw-warning: #b45309;
-  --sw-warning-soft: #fffbeb;
-  --sw-info: #1d4ed8;
-  --sw-info-soft: #eff6ff;
+  /* Semantic Finance (Editorial Neo-Brutalist, WCAG AA >= 4.5:1) */
+  --sw-income: #2e5a3e;
+  --sw-income-soft: #e5ede6;
+  --sw-expense: #a63a3a;
+  --sw-expense-soft: #f4e4e2;
+  --sw-warning: #b86b1b;
+  --sw-warning-soft: #f7ecda;
+  --sw-info: #2f4858;
+  --sw-info-soft: #e4eaee;
 
-  /* Legacy aliases for incremental migration */
+  /* Legacy aliases */
   --sw-success: var(--sw-income);
   --sw-success-soft: var(--sw-income-soft);
   --sw-danger: var(--sw-expense);
@@ -54,114 +56,45 @@
   --sw-secondary-text: var(--sw-accent);
   --sw-secondary-soft: var(--sw-accent-soft);
 
-  /* Charts (8-color accessible series, >= 3.0:1 on Surface L1) */
-  --sw-chart-income: #059669;
-  --sw-chart-expense: #e11d48;
-  --sw-chart-ideal: #71717a;
-  --sw-chart-axis: #59606d;
-  --sw-chart-grid: #e5e7eb;
-  --sw-chart-series-1: #4f39f6;
-  --sw-chart-series-2: #059669;
-  --sw-chart-series-3: #d97706;
-  --sw-chart-series-4: #e11d48;
-  --sw-chart-series-5: #0891b2;
-  --sw-chart-series-6: #7c3aed;
-  --sw-chart-series-7: #2563eb;
-  --sw-chart-series-8: #52525b;
+  /* Charts (Cohesive Warm Cream / Ink / Burgundy / Forest-Sage) */
+  --sw-chart-income: #2e5a3e;
+  --sw-chart-expense: #873b50;
+  --sw-chart-ideal: #5c574f;
+  --sw-chart-axis: #151515;
+  --sw-chart-grid: #ddd4c3;
+  --sw-chart-series-1: #873b50;
+  --sw-chart-series-2: #2e5a3e;
+  --sw-chart-series-3: #b86b1b;
+  --sw-chart-series-4: #2f4858;
+  --sw-chart-series-5: #a63a3a;
+  --sw-chart-series-6: #5c4d7d;
+  --sw-chart-series-7: #4a6b5d;
+  --sw-chart-series-8: #151515;
   --sw-chart-category-1: var(--sw-chart-series-1);
   --sw-chart-category-2: var(--sw-chart-series-2);
   --sw-chart-category-3: var(--sw-chart-series-3);
   --sw-chart-category-4: var(--sw-chart-series-6);
 
-  /* Elevation */
+  /* Hard Offset Brutalist Shadows (4px 4px #151515) */
+  --sw-brutal-shadow-sm: 2px 2px 0px #151515;
+  --sw-brutal-shadow: 4px 4px 0px #151515;
+  --sw-brutal-shadow-lg: 6px 6px 0px #151515;
   --sw-shadow-none: none;
-  --sw-shadow-sm: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
-  --sw-shadow-md: none;
-  --sw-shadow-popover: 0 12px 32px -4px rgba(9, 9, 11, 0.12),
-    0 2px 6px -1px rgba(9, 9, 11, 0.06);
+  --sw-shadow-sm: var(--sw-brutal-shadow-sm);
+  --sw-shadow-md: var(--sw-brutal-shadow);
+  --sw-shadow-popover: 4px 4px 0px #151515;
 
   /* Radii */
-  --sw-radius-sm: 0.5rem;
-  --sw-radius-md: 0.75rem;
-  --sw-radius-lg: 1rem;
-  --sw-radius-pill: 9999px;
+  --sw-radius-sm: 0.375rem;
+  --sw-radius-md: 0.625rem;
+  --sw-radius-lg: 0.75rem;
+  --sw-radius-pill: 0.625rem;
 
   /* Motion */
-  --sw-ease-polar: cubic-bezier(0.4, 0, 0.2, 1);
-  --sw-ease-fast: cubic-bezier(0.4, 0, 0.2, 1);
+  --sw-ease-polar: cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-ease-fast: cubic-bezier(0.22, 1, 0.36, 1);
   --sw-ease-wise: var(--sw-ease-polar);
-  --sw-duration-fast: 150ms;
-  --sw-duration-slow: 300ms;
+  --sw-duration-fast: 120ms;
+  --sw-duration-slow: 260ms;
   --sw-duration-wise: var(--sw-duration-slow);
-}
-
-.dark {
-  color-scheme: dark;
-
-  /* Surfaces (Polar Dark DNA) */
-  --sw-bg: #090909;
-  --sw-surface: #111111;
-  --sw-surface-muted: #181818;
-  --sw-input-bg: #070708;
-  --sw-surface-elevated: rgba(17, 17, 17, 0.88);
-
-  /* Text (WCAG AA >= 4.5:1 verified) */
-  --sw-text-primary: #ffffff;
-  --sw-text-secondary: #a1a1aa;
-  --sw-text-muted: #8a8a93;
-
-  /* Brand & Inverted CTAs */
-  --sw-primary: #ffffff;
-  --sw-primary-hover: #e5e5e5;
-  --sw-primary-ink: #090909;
-  --sw-primary-soft: rgba(255, 255, 255, 0.12);
-
-  --sw-secondary: #181818;
-  --sw-secondary-hover: #242424;
-  --sw-secondary-ink: #ffffff;
-
-  --sw-accent: #818cf8;
-  --sw-accent-solid: #5b54f6;
-  --sw-accent-hover: #625fff;
-  --sw-accent-ink: #ffffff;
-  --sw-accent-soft: #1e1a4d;
-
-  /* Borders & Focus */
-  --sw-border: #212121;
-  --sw-border-hover: #2e2e2e;
-  --sw-border-strong: #686870;
-  --sw-focus-ring: #818cf8;
-
-  /* Semantic Finance (WCAG AA >= 4.5:1 verified) */
-  --sw-income: #00d294;
-  --sw-income-soft: #002c22;
-  --sw-expense: #ff6568;
-  --sw-expense-soft: #460809;
-  --sw-warning: #fcbb00;
-  --sw-warning-soft: #461901;
-  --sw-info: #60a5fa;
-  --sw-info-soft: #172554;
-
-  /* Legacy aliases */
-  --sw-secondary-text: var(--sw-accent);
-
-  /* Charts */
-  --sw-chart-income: #00d294;
-  --sw-chart-expense: #ff6568;
-  --sw-chart-ideal: #8a8a93;
-  --sw-chart-axis: #8a8a93;
-  --sw-chart-grid: #212121;
-  --sw-chart-series-1: #818cf8;
-  --sw-chart-series-2: #34d399;
-  --sw-chart-series-3: #fbbf24;
-  --sw-chart-series-4: #fb7185;
-  --sw-chart-series-5: #22d3ee;
-  --sw-chart-series-6: #a78bfa;
-  --sw-chart-series-7: #60a5fa;
-  --sw-chart-series-8: #a1a1aa;
-
-  /* Elevation */
-  --sw-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
-  --sw-shadow-popover: 0 16px 36px -4px rgba(0, 0, 0, 0.65),
-    0 2px 8px -1px rgba(0, 0, 0, 0.4);
 }

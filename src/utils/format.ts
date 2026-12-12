@@ -19,14 +19,16 @@ export const SUPPORTED_CURRENCIES: CurrencyOption[] = [
   { code: 'SGD', symbol: 'S$', label: 'Singapore Dollar (SGD S$)', locale: 'en-SG' },
 ];
 
+const SAMPLE_FORMAT_DATE = new Date();
+
 export const SUPPORTED_DATE_FORMATS: {
   pattern: DateFormatPattern;
   label: string;
 }[] = [
-  { pattern: 'MMM d, yyyy', label: 'MMM d, yyyy (Dec 9, 2026)' },
-  { pattern: 'dd/MM/yyyy', label: 'DD/MM/YYYY (09/12/2026)' },
-  { pattern: 'MM/dd/yyyy', label: 'MM/DD/YYYY (12/09/2026)' },
-  { pattern: 'yyyy-MM-dd', label: 'YYYY-MM-DD (2026-12-09)' },
+  { pattern: 'MMM d, yyyy', label: `MMM D, YYYY (${format(SAMPLE_FORMAT_DATE, 'MMM d, yyyy')})` },
+  { pattern: 'dd/MM/yyyy', label: `DD/MM/YYYY (${format(SAMPLE_FORMAT_DATE, 'dd/MM/yyyy')})` },
+  { pattern: 'MM/dd/yyyy', label: `MM/DD/YYYY (${format(SAMPLE_FORMAT_DATE, 'MM/dd/yyyy')})` },
+  { pattern: 'yyyy-MM-dd', label: `YYYY-MM-DD (${format(SAMPLE_FORMAT_DATE, 'yyyy-MM-dd')})` },
 ];
 
 let activeCurrency: CurrencyCode = 'INR';

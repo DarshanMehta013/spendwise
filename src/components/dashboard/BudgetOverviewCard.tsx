@@ -41,10 +41,10 @@ export function BudgetOverviewCard({
   );
 
   return (
-    <Card className="flex h-full flex-col p-5 sm:p-6">
+    <Card className="flex flex-col p-5 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] text-[var(--sw-text-primary)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-bg)] text-[var(--sw-text-primary)]">
             <PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </div>
           <div>
@@ -115,40 +115,7 @@ export function BudgetOverviewCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5">
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
-              <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
-                Allocated
-              </p>
-              <p className="mt-1 text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
-                {formatCurrency(budgetSummary.totalAllocated)}
-              </p>
-            </div>
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
-              <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
-                Spent
-              </p>
-              <p className="mt-1 text-sm font-bold sw-tabular text-[var(--sw-text-primary)] sm:text-base">
-                {formatCurrency(budgetSummary.totalSpent)}
-              </p>
-            </div>
-            <div className="rounded-[var(--sw-radius-md)] border border-[var(--sw-border)] bg-[var(--sw-bg)] p-3">
-              <p className="text-xs font-medium text-[var(--sw-text-secondary)]">
-                Remaining
-              </p>
-              <p
-                className={`mt-1 text-sm font-bold sw-tabular sm:text-base ${
-                  isOverBudget
-                    ? 'text-[var(--sw-expense)]'
-                    : 'text-[var(--sw-income)]'
-                }`}
-              >
-                {formatCurrency(budgetSummary.totalRemaining)}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-4">
+          <div className="grid gap-4 md:grid-cols-2">
             {budgetItems.map((item) => {
               const barColor =
                 item.status === 'exceeded'

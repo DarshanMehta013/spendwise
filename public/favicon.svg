@@ -1,21 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="sw-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#E37E31" />
-      <stop offset="100%" stop-color="#B45C18" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#sw-grad)" />
-  <path
-    d="M20 38.5C20 42.09 23.58 45 28 45H36.5C40.64 45 44 42.31 44 39C44 35.69 40.64 33 36.5 33H27.5C23.36 33 20 30.31 20 27C20 23.69 23.36 21 27.5 21H36C40.42 21 44 23.91 44 27.5"
-    stroke="#FCF1E9"
-    stroke-width="4.5"
-    stroke-linecap="round"
-  />
-  <path
-    d="M32 15V21M32 45V51"
-    stroke="#FCF1E9"
-    stroke-width="4.5"
-    stroke-linecap="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="2" y="2" width="28" height="28" rx="7" fill="#873B50" stroke="#151515" stroke-width="2.5" />
+  <g transform="translate(4, 4)" fill="#F7F2E8">
+    <path d="M6 5.5H18L16 9H9.5V10.5H6V5.5Z" />
+    <path d="M6 10.5H16L18 13.5H8L6 10.5Z" />
+    <path d="M18 18.5H6L8 15H14.5V13.5H18V18.5Z" />
+  </g>
 </svg>

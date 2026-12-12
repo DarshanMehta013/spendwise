@@ -1,7 +1,9 @@
 import { Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { isPendingSyncStatus } from '@/lib/idb/transactionStore';
 import type { Transaction } from '@/types';
+import type { CachedTransaction } from '@/types/pwa';
 import { formatCurrency, formatDate } from '@/utils/format';
 
 interface TransactionCardProps {
@@ -19,9 +21,15 @@ export function TransactionCard({
   onDelete,
 }: TransactionCardProps) {
   const isIncome = transaction.type === 'income';
+  const isPending = isPendingSyncStatus(
+    (transaction as CachedTransaction)._syncStatus,
+  );
 
   return (
-    <div className="rounded-2xl border border-[var(--sw-border)] bg-[var(--sw-surface)] p-4 transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)]">
+    <div
+      data-sync-status={isPending ? 'pending' : 'synced'}
+      className="rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-4 shadow-[var(--sw-brutal-shadow-sm)] transition-colors duration-150 ease-[var(--sw-ease-polar)]"
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1.5">
           <p className="truncate text-sm font-semibold text-[var(--sw-text-primary)]">
@@ -50,9 +58,12 @@ export function TransactionCard({
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-[var(--sw-border)] pt-2.5">
-        <Badge tone={isIncome ? 'income' : 'expense'} className="capitalize">
-          {transaction.type}
-        </Badge>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge tone={isIncome ? 'income' : 'expense'} className="capitalize">
+            {transaction.type}
+          </Badge>
+          {isPending && <Badge tone="warning">Pending sync</Badge>}
+        </div>
         <div className="flex items-center gap-1">
           <Button
             type="button"

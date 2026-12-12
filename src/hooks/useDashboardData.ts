@@ -10,6 +10,7 @@ import type {
   Transaction,
 } from '@/types';
 import { computeBudgetProgress } from '@/utils/budgetCalculations';
+import { DATA_UPDATED_EVENT } from '@/utils/events';
 import {
   computeDashboardMetrics,
   type DashboardMetrics,
@@ -22,7 +23,7 @@ export interface UseDashboardDataResult {
   budgetSummary: BudgetSummary;
   isLoading: boolean;
   error: string | null;
-  refresh: () => Promise<void>;
+  refresh: (options?: { silent?: boolean }) => Promise<void>;
 }
 
 /**
@@ -40,41 +41,61 @@ export function useDashboardData(): UseDashboardDataResult {
   const currentMonthFirstDay = format(monthStart, 'yyyy-MM-01');
   const currentYearMonth = format(monthStart, 'yyyy-MM');
 
-  const refresh = useCallback(async () => {
-    if (!user) {
-      setTransactions([]);
-      setBudgets([]);
+  const refresh = useCallback(
+    async (options?: { silent?: boolean }) => {
+      if (!user) {
+        setTransactions([]);
+        setBudgets([]);
+        setIsLoading(false);
+        return;
+      }
+
+      if (!options?.silent) {
+        setIsLoading(true);
+      }
+      setError(null);
+
+      const [txRes, budgetsRes] = await Promise.all([
+        listAllUserTransactions(user.id),
+        listBudgetsByMonth(user.id, currentMonthFirstDay),
+      ]);
+
+      if (txRes.error || !txRes.data) {
+        if (!options?.silent) {
+          setError(txRes.error ?? 'Failed to load financial data.');
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      if (budgetsRes.error) {
+        if (!options?.silent) {
+          setError(budgetsRes.error);
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      setTransactions(txRes.data);
+      setBudgets(budgetsRes.data ?? []);
       setIsLoading(false);
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-
-    const [txRes, budgetsRes] = await Promise.all([
-      listAllUserTransactions(user.id),
-      listBudgetsByMonth(user.id, currentMonthFirstDay),
-    ]);
-
-    if (txRes.error || !txRes.data) {
-      setError(txRes.error ?? 'Failed to load financial data.');
-      setIsLoading(false);
-      return;
-    }
-
-    if (budgetsRes.error) {
-      setError(budgetsRes.error);
-      setIsLoading(false);
-      return;
-    }
-
-    setTransactions(txRes.data);
-    setBudgets(budgetsRes.data ?? []);
-    setIsLoading(false);
-  }, [user, currentMonthFirstDay]);
+    },
+    [user, currentMonthFirstDay],
+  );
 
   useEffect(() => {
     void refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleDataUpdated = () => {
+      void refresh({ silent: true });
+    };
+    window.addEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    return () => {
+      window.removeEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    };
   }, [refresh]);
 
   const metrics = useMemo(

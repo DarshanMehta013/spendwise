@@ -19,28 +19,25 @@ interface BadgeProps {
 }
 
 const toneClasses: Record<BadgeTone, string> = {
-  primary:
-    'bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]',
-  secondary:
-    'bg-[var(--sw-secondary)] text-[var(--sw-secondary-ink)]',
-  success: 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]',
-  income: 'bg-[var(--sw-income-soft)] text-[var(--sw-income)]',
-  warning: 'bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]',
-  danger: 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]',
-  expense: 'bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]',
-  info: 'bg-[var(--sw-info-soft)] text-[var(--sw-info)]',
-  neutral:
-    'bg-[var(--sw-surface-muted)] text-[var(--sw-text-secondary)]',
+  primary: 'bg-[#873B50] text-[#F7F2E8]',
+  secondary: 'bg-[var(--sw-secondary)] text-[#151515]',
+  success: 'bg-[#2E5A3E] text-[#F7F2E8]',
+  income: 'bg-[#2E5A3E] text-[#F7F2E8]',
+  warning: 'bg-[#B86B1B] text-[#F7F2E8]',
+  danger: 'bg-[#A63A3A] text-[#F7F2E8]',
+  expense: 'bg-[#A63A3A] text-[#F7F2E8]',
+  info: 'bg-[#2F4858] text-[#F7F2E8]',
+  neutral: 'bg-[var(--sw-bg)] text-[#151515]',
 };
 
 /**
- * Compact semantic status pill.
+ * Compact Neo-Brutalist stamp badge with solid editorial fills and hard shadow.
  */
 export function Badge({ tone = 'neutral', children, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5',
+        'inline-flex items-center gap-1 rounded-lg border-2 border-[#151515] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider leading-4 shadow-[2px_2px_0px_#151515]',
         toneClasses[tone],
         className,
       )}

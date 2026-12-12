@@ -2,7 +2,9 @@ import { AlertTriangle, CheckCircle2, Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { isPendingSyncStatus } from '@/lib/idb/transactionStore';
 import type { Budget, BudgetProgressItem } from '@/types';
+import type { CachedBudget } from '@/types/pwa';
 import { formatCurrency } from '@/utils/format';
 
 interface BudgetCardProps {
@@ -17,6 +19,9 @@ interface BudgetCardProps {
  */
 export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
   const { budget, actualExpenses, remaining, usagePercentage, status } = item;
+  const isPending = isPendingSyncStatus(
+    (budget as CachedBudget)._syncStatus,
+  );
   const clampedWidth = Math.min(100, Math.max(0, usagePercentage));
 
   // Derive day-of-month pacing for the budget's month (YYYY-MM-DD)
@@ -63,7 +68,10 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
         : { tone: 'income' as const, label: 'On pace' };
 
   return (
-    <Card className="flex flex-col justify-between gap-4 p-5 transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)]">
+    <Card
+      data-sync-status={isPending ? 'pending' : 'synced'}
+      className="flex flex-col justify-between gap-4 p-5 transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)]"
+    >
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -74,7 +82,10 @@ export function BudgetCard({ item, onEdit, onDelete }: BudgetCardProps) {
               Monthly limit {formatCurrency(budget.monthlyLimit)}
             </p>
           </div>
-          <Badge tone={statusBadge.tone}>{statusBadge.label}</Badge>
+          <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+            {isPending && <Badge tone="warning">Pending sync</Badge>}
+            <Badge tone={statusBadge.tone}>{statusBadge.label}</Badge>
+          </div>
         </div>
 
         {/* Copilot-style Traffic-Light Progress Bar with Today-Pace Marker */}

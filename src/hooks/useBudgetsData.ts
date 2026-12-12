@@ -10,6 +10,7 @@ import type {
   Transaction,
 } from '@/types';
 import { computeBudgetProgress } from '@/utils/budgetCalculations';
+import { DATA_UPDATED_EVENT } from '@/utils/events';
 
 export interface UseBudgetsDataResult {
   budgets: Budget[];
@@ -17,7 +18,7 @@ export interface UseBudgetsDataResult {
   summary: BudgetSummary;
   isLoading: boolean;
   error: string | null;
-  refresh: () => Promise<void>;
+  refresh: (options?: { silent?: boolean }) => Promise<void>;
 }
 
 /**
@@ -34,41 +35,61 @@ export function useBudgetsData(selectedMonth: Date): UseBudgetsDataResult {
   const monthFirstDay = format(monthStart, 'yyyy-MM-01');
   const yearMonth = format(monthStart, 'yyyy-MM');
 
-  const refresh = useCallback(async () => {
-    if (!user) {
-      setBudgets([]);
-      setTransactions([]);
+  const refresh = useCallback(
+    async (options?: { silent?: boolean }) => {
+      if (!user) {
+        setBudgets([]);
+        setTransactions([]);
+        setIsLoading(false);
+        return;
+      }
+
+      if (!options?.silent) {
+        setIsLoading(true);
+      }
+      setError(null);
+
+      const [budgetsRes, txRes] = await Promise.all([
+        listBudgetsByMonth(user.id, monthFirstDay),
+        listAllUserTransactions(user.id),
+      ]);
+
+      if (budgetsRes.error) {
+        if (!options?.silent) {
+          setError(budgetsRes.error);
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      if (txRes.error) {
+        if (!options?.silent) {
+          setError(txRes.error);
+        }
+        setIsLoading(false);
+        return;
+      }
+
+      setBudgets(budgetsRes.data ?? []);
+      setTransactions(txRes.data ?? []);
       setIsLoading(false);
-      return;
-    }
-
-    setIsLoading(true);
-    setError(null);
-
-    const [budgetsRes, txRes] = await Promise.all([
-      listBudgetsByMonth(user.id, monthFirstDay),
-      listAllUserTransactions(user.id),
-    ]);
-
-    if (budgetsRes.error) {
-      setError(budgetsRes.error);
-      setIsLoading(false);
-      return;
-    }
-
-    if (txRes.error) {
-      setError(txRes.error);
-      setIsLoading(false);
-      return;
-    }
-
-    setBudgets(budgetsRes.data ?? []);
-    setTransactions(txRes.data ?? []);
-    setIsLoading(false);
-  }, [user, monthFirstDay]);
+    },
+    [user, monthFirstDay],
+  );
 
   useEffect(() => {
     void refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleDataUpdated = () => {
+      void refresh({ silent: true });
+    };
+    window.addEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    return () => {
+      window.removeEventListener(DATA_UPDATED_EVENT, handleDataUpdated);
+    };
   }, [refresh]);
 
   const { items, summary } = useMemo(

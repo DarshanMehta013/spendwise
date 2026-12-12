@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Eye, EyeOff, Loader2, Lock } from 'lucide-react';
 import { toast } from 'sonner';
+import { AuthLoadingScreen } from '@/components/auth/AuthLoadingScreen';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -14,7 +15,7 @@ import {
 } from '@/schemas/auth';
 
 export function ResetPasswordPage() {
-  const { updatePassword, isConfigured } = useAuth();
+  const { session, isLoading, updatePassword, isConfigured } = useAuth();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -28,6 +29,42 @@ export function ResetPasswordPage() {
     resolver: zodResolver(resetPasswordSchema),
     mode: 'onTouched',
   });
+
+  if (isLoading) {
+    return <AuthLoadingScreen />;
+  }
+
+  if (!session) {
+    return (
+      <AuthLayout
+        title="Recovery link expired"
+        subtitle="Request a new password reset email to continue"
+      >
+        <div className="space-y-4 text-center">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[var(--sw-expense)]/30 bg-[var(--sw-expense-soft)] p-3.5 text-left text-xs text-[var(--sw-expense)]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              Your password recovery session is missing or has expired. Please
+              request a new reset link.
+            </span>
+          </div>
+          <Link to="/forgot-password" className="block">
+            <Button size="lg" className="w-full">
+              Request New Reset Link
+            </Button>
+          </Link>
+          <p className="text-sm text-[var(--sw-text-secondary)]">
+            <Link
+              to="/login"
+              className="font-semibold text-[var(--sw-accent)] hover:text-[var(--sw-accent-hover)] hover:underline"
+            >
+              Return to Sign In
+            </Link>
+          </p>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   const onSubmit = async (values: ResetPasswordFormValues) => {
     setAuthError(null);

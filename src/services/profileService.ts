@@ -1,4 +1,12 @@
+import { enqueueMutation } from '@/lib/idb/outboxStore';
+import {
+  getCachedProfile,
+  updateCachedProfilePartial,
+  upsertCachedProfile,
+} from '@/lib/idb/profileStore';
+import { triggerBackgroundSync } from '@/lib/pwa/swRegistration';
 import { supabase } from '@/lib/supabase';
+import { isNetworkError } from '@/services/transactionService';
 import type {
   ApiResult,
   CurrencyCode,
@@ -7,6 +15,11 @@ import type {
   UserPreferences,
   UserProfile,
 } from '@/types';
+import {
+  notifyOutboxEnqueued,
+  notifySyncStatusChanged,
+  requestOutboxSync,
+} from '@/utils/events';
 
 interface ProfileRow {
   id: string;
@@ -25,6 +38,10 @@ interface ProfileRow {
 const PROFILE_COLUMNS =
   'id, email, full_name, avatar_url, default_currency, date_format, theme_preference, show_budget_overview, show_recent_transactions, created_at, updated_at';
 
+function isNavigatorOnline(): boolean {
+  return typeof navigator === 'undefined' ? true : navigator.onLine;
+}
+
 function mapProfileRow(row: ProfileRow): UserProfile {
   return {
     id: row.id,
@@ -42,100 +59,169 @@ function mapProfileRow(row: ProfileRow): UserProfile {
 }
 
 /**
- * Fetches the authenticated user's own profile row (enforced by RLS).
+ * Fetches the authenticated user's own profile row (enforced by RLS),
+ * preserving pending local updates and falling back to IndexedDB offline.
  */
 export async function getOwnProfile(
   userId: string,
 ): Promise<ApiResult<UserProfile>> {
-  if (!supabase) {
-    return { data: null, error: 'Supabase is not configured.' };
+  if (!supabase || !isNavigatorOnline()) {
+    const cached = await getCachedProfile(userId);
+    return { data: cached, error: null };
   }
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .select(PROFILE_COLUMNS)
-    .eq('id', userId)
-    .maybeSingle<ProfileRow>();
+  try {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select(PROFILE_COLUMNS)
+      .eq('id', userId)
+      .maybeSingle<ProfileRow>();
 
-  if (error) {
-    return { data: null, error: error.message };
+    if (error) {
+      if (isNetworkError(error)) {
+        const cached = await getCachedProfile(userId);
+        return { data: cached, error: null };
+      }
+      return { data: null, error: error.message };
+    }
+
+    if (!data) {
+      const cached = await getCachedProfile(userId);
+      return { data: cached, error: null };
+    }
+
+    const merged = await upsertCachedProfile(mapProfileRow(data));
+    return { data: merged, error: null };
+  } catch (err) {
+    if (isNetworkError(err)) {
+      const cached = await getCachedProfile(userId);
+      return { data: cached, error: null };
+    }
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : 'Unable to load profile.',
+    };
   }
-
-  return { data: data ? mapProfileRow(data) : null, error: null };
 }
 
 /**
- * Updates the authenticated user's own profile display name and avatar URL.
+ * Optimistically updates the authenticated user's own profile display name and avatar URL
+ * in IndexedDB and queues an outbox mutation.
  */
 export async function updateOwnProfile(
   userId: string,
   updates: { fullName: string | null; avatarUrl: string | null },
 ): Promise<ApiResult<UserProfile>> {
-  if (!supabase) {
-    return { data: null, error: 'Supabase is not configured.' };
-  }
+  const previous = await getCachedProfile(userId);
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .update({
+  const updated = await updateCachedProfilePartial(
+    userId,
+    {
+      fullName: updates.fullName,
+      avatarUrl: updates.avatarUrl,
+    },
+    { syncStatus: 'pending_update' },
+  );
+
+  await enqueueMutation({
+    userId,
+    entityType: 'profile',
+    operation: 'update',
+    entityId: userId,
+    payload: {
       full_name: updates.fullName,
       avatar_url: updates.avatarUrl,
-    })
-    .eq('id', userId)
-    .select(PROFILE_COLUMNS)
-    .single<ProfileRow>();
+    },
+    previousSnapshot: previous
+      ? ({ ...previous } as unknown as Record<string, unknown>)
+      : null,
+  });
 
-  if (error) {
-    return { data: null, error: error.message };
-  }
+  notifySyncStatusChanged();
+  notifyOutboxEnqueued();
+  void requestOutboxSync();
+  void triggerBackgroundSync();
 
-  return { data: mapProfileRow(data), error: null };
+  return { data: updated, error: null };
 }
 
 /**
- * Updates the authenticated user's application and dashboard preferences.
+ * Optimistically updates the authenticated user's preferences in IndexedDB immediately
+ * (before refreshProfile() runs) and queues an outbox mutation.
  */
 export async function updateOwnPreferences(
   userId: string,
   preferences: UserPreferences,
 ): Promise<ApiResult<UserProfile>> {
-  if (!supabase) {
-    return { data: null, error: 'Supabase is not configured.' };
-  }
+  const previous = await getCachedProfile(userId);
 
-  const { data, error } = await supabase
-    .from('profiles')
-    .update({
+  const updated = await updateCachedProfilePartial(
+    userId,
+    {
+      defaultCurrency: preferences.defaultCurrency,
+      dateFormat: preferences.dateFormat,
+      themePreference: preferences.themePreference,
+      showBudgetOverview: preferences.showBudgetOverview,
+      showRecentTransactions: preferences.showRecentTransactions,
+    },
+    { syncStatus: 'pending_update' },
+  );
+
+  await enqueueMutation({
+    userId,
+    entityType: 'preferences',
+    operation: 'update',
+    entityId: userId,
+    payload: {
       default_currency: preferences.defaultCurrency,
       date_format: preferences.dateFormat,
       theme_preference: preferences.themePreference,
       show_budget_overview: preferences.showBudgetOverview,
       show_recent_transactions: preferences.showRecentTransactions,
-    })
-    .eq('id', userId)
-    .select(PROFILE_COLUMNS)
-    .single<ProfileRow>();
+    },
+    previousSnapshot: previous
+      ? ({ ...previous } as unknown as Record<string, unknown>)
+      : null,
+  });
 
-  if (error) {
-    return { data: null, error: error.message };
-  }
+  notifySyncStatusChanged();
+  notifyOutboxEnqueued();
+  void requestOutboxSync();
+  void triggerBackgroundSync();
 
-  return { data: mapProfileRow(data), error: null };
+  return { data: updated, error: null };
 }
 
 /**
  * Permanently deletes the authenticated user's account via secure server-side RPC.
  */
 export async function deleteOwnAccount(): Promise<ApiResult<null>> {
+  if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    return {
+      data: null,
+      error: 'Account deletion requires an active internet connection.',
+    };
+  }
+
   if (!supabase) {
     return { data: null, error: 'Supabase is not configured.' };
   }
 
-  const { error } = await supabase.rpc('delete_own_account');
+  try {
+    const { error } = await supabase.rpc('delete_own_account');
 
-  if (error) {
-    return { data: null, error: error.message };
+    if (error) {
+      return { data: null, error: error.message };
+    }
+
+    return { data: null, error: null };
+  } catch (err) {
+    return {
+      data: null,
+      error:
+        err instanceof Error
+          ? err.message
+          : 'Account deletion requires an active internet connection.',
+    };
   }
-
-  return { data: null, error: null };
 }

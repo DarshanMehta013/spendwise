@@ -183,7 +183,7 @@ function getPeriodMonthCount(
   let earliestYearMonth = format(monthStart, 'yyyy-MM');
   for (const tx of transactions) {
     const ym = getTransactionYearMonth(tx.transactionDate);
-    if (ym < earliestYearMonth) {
+    if (/^\d{4}-\d{2}$/.test(ym) && ym < earliestYearMonth) {
       earliestYearMonth = ym;
     }
   }

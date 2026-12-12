@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Calendar,
   ChevronDown,
   Search,
   SlidersHorizontal,
@@ -8,7 +7,9 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { DatePicker } from '@/components/ui/DatePicker';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { usePreferences } from '@/hooks/usePreferences';
 import type {
   TransactionFiltersState,
@@ -88,7 +89,7 @@ export function TransactionFilters({
           <div
             role="group"
             aria-label="Filter by transaction type"
-            className="inline-flex max-w-full items-center rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface-muted)] p-1"
+            className="inline-flex max-w-full items-center rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface-muted)] p-1"
           >
             {TYPE_PILLS.map((pill) => {
               const active = filters.type === pill.value;
@@ -104,7 +105,7 @@ export function TransactionFilters({
                       category: 'all',
                     })
                   }
-                  className={`h-8 rounded-full px-3 text-xs font-semibold transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] sm:px-3.5 ${
+                  className={`h-8 rounded-lg px-3 text-xs font-bold transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] sm:px-3.5 ${
                     active
                       ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
                       : 'text-[var(--sw-text-secondary)] hover:text-[var(--sw-text-primary)]'
@@ -166,17 +167,13 @@ export function TransactionFilters({
           className="grid gap-3 border-t border-[var(--sw-border)] pt-3.5 sm:grid-cols-2 lg:grid-cols-12 lg:items-end"
         >
           <div className="min-w-0 lg:col-span-3">
-            <label
-              htmlFor="filter-category"
-              className="mb-1.5 block text-sm font-semibold text-[var(--sw-text-primary)]"
-            >
-              Category
-            </label>
-            <select
+            <Select
               id="filter-category"
+              label="Category"
               value={filters.category}
-              onChange={(e) => onChange({ ...filters, category: e.target.value })}
-              className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
+              onValueChange={(nextCat) =>
+                onChange({ ...filters, category: nextCat })
+              }
             >
               <option value="all">All Categories</option>
               {categoryOptions.map((cat) => (
@@ -184,55 +181,51 @@ export function TransactionFilters({
                   {cat}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
 
           <div className="min-w-0 lg:col-span-3">
-            <label
-              htmlFor="filter-sort"
-              className="mb-1.5 block text-sm font-semibold text-[var(--sw-text-primary)]"
-            >
-              Sort By
-            </label>
-            <select
+            <Select
               id="filter-sort"
+              label="Sort By"
               value={filters.sortBy}
-              onChange={(e) =>
+              onValueChange={(nextSort) =>
                 onChange({
                   ...filters,
-                  sortBy: e.target.value as TransactionSortOption,
+                  sortBy: nextSort as TransactionSortOption,
                 })
               }
-              className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
             >
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
               <option value="highest_amount">Highest amount</option>
               <option value="lowest_amount">Lowest amount</option>
-            </select>
+            </Select>
           </div>
 
           <div className="min-w-0 lg:col-span-3">
-            <Input
-              label="Start date"
+            <DatePicker
               id="filter-start-date"
-              type="date"
-              className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
+              label="Start date"
+              placeholder="Any start"
+              clearable
               value={filters.startDate}
-              onChange={(e) => onChange({ ...filters, startDate: e.target.value })}
-              leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
+              onChange={(nextDate) =>
+                onChange({ ...filters, startDate: nextDate })
+              }
             />
           </div>
 
           <div className="min-w-0 lg:col-span-3">
-            <Input
-              label="End date"
+            <DatePicker
               id="filter-end-date"
-              type="date"
-              className="sw-tabular [color-scheme:light] dark:[color-scheme:dark]"
+              label="End date"
+              placeholder="Any end"
+              clearable
               value={filters.endDate}
-              onChange={(e) => onChange({ ...filters, endDate: e.target.value })}
-              leftIcon={<Calendar className="h-4 w-4" strokeWidth={1.75} />}
+              onChange={(nextDate) =>
+                onChange({ ...filters, endDate: nextDate })
+              }
             />
           </div>
 

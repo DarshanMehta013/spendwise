@@ -5,6 +5,7 @@ import { AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Modal } from '@/components/ui/Modal';
+import { Select } from '@/components/ui/Select';
 import { usePreferences } from '@/hooks/usePreferences';
 import { budgetSchema, type BudgetFormValues } from '@/schemas/budget';
 import type { Budget } from '@/types';
@@ -47,6 +48,8 @@ export function BudgetFormModal({
   const {
     register,
     handleSubmit,
+    watch,
+    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<BudgetFormValues>({
@@ -67,7 +70,8 @@ export function BudgetFormModal({
         EXPENSE_CATEGORIES[0],
       monthlyLimit: initialBudget ? String(initialBudget.monthlyLimit) : '',
     });
-  }, [open, initialBudget, usedCategories, reset]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initialBudget, reset]);
 
   const handleFormSubmit = async (values: BudgetFormValues) => {
     await onSubmit({
@@ -103,35 +107,28 @@ export function BudgetFormModal({
           </div>
         )}
 
-        <div className="space-y-1.5">
-          <label
-            htmlFor="budget-category"
-            className="block text-sm font-semibold text-[var(--sw-text-primary)]"
-          >
-            Expense Category
-          </label>
-          <select
-            id="budget-category"
-            aria-invalid={Boolean(errors.category)}
-            className="h-11 w-full rounded-xl border border-[var(--sw-border)] bg-[var(--sw-input-bg)] px-3.5 text-base text-[var(--sw-text-primary)] transition-colors duration-150 ease-[var(--sw-ease-polar)] hover:border-[var(--sw-border-hover)] focus:border-[var(--sw-focus-ring)] focus:outline-none focus:ring-2 focus:ring-[var(--sw-focus-ring)]/20"
-            {...register('category')}
-          >
-            {EXPENSE_CATEGORIES.map((cat) => {
-              const alreadyUsed =
-                usedCategories.includes(cat) && initialBudget?.category !== cat;
-              return (
-                <option key={cat} value={cat} disabled={alreadyUsed}>
-                  {alreadyUsed ? `${cat} (already budgeted)` : cat}
-                </option>
-              );
-            })}
-          </select>
-          {errors.category && (
-            <p role="alert" className="text-xs font-medium text-[var(--sw-expense)]">
-              {errors.category.message}
-            </p>
-          )}
-        </div>
+        <Select
+          id="budget-category"
+          label="Expense Category"
+          value={watch('category')}
+          onValueChange={(nextCat) =>
+            setValue('category', nextCat, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+          }
+          error={errors.category?.message}
+        >
+          {EXPENSE_CATEGORIES.map((cat) => {
+            const alreadyUsed =
+              usedCategories.includes(cat) && initialBudget?.category !== cat;
+            return (
+              <option key={cat} value={cat} disabled={alreadyUsed}>
+                {alreadyUsed ? `${cat} (already budgeted)` : cat}
+              </option>
+            );
+          })}
+        </Select>
 
         <Input
           label="Monthly Limit"

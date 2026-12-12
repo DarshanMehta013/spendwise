@@ -3,12 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
-  ArrowDownRight,
-  ArrowUpRight,
   BarChart3,
-  Calculator,
-  Flame,
-  PiggyBank,
   Plus,
   RefreshCw,
 } from 'lucide-react';
@@ -79,7 +74,7 @@ export function AnalyticsPage() {
         <div
           role="group"
           aria-label="Analytics date period"
-          className="inline-flex flex-wrap items-center gap-1 self-start rounded-full border border-[var(--sw-border)] bg-[var(--sw-surface)] p-1 lg:self-auto"
+          className="inline-flex flex-wrap items-center gap-1 self-start rounded-xl border-2 border-[var(--sw-border-brutal)] bg-[var(--sw-surface)] p-1 shadow-[var(--sw-brutal-shadow-sm)] lg:self-auto"
         >
           {PERIOD_OPTIONS.map((opt) => {
             const active = period === opt.value;
@@ -90,7 +85,7 @@ export function AnalyticsPage() {
                 title={opt.title}
                 onClick={() => setPeriod(opt.value)}
                 aria-pressed={active}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold sw-tabular transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold sw-tabular transition-colors duration-150 ease-[var(--sw-ease-polar)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sw-focus-ring)] ${
                   active
                     ? 'bg-[var(--sw-primary)] text-[var(--sw-primary-ink)]'
                     : 'text-[var(--sw-text-secondary)] hover:bg-[var(--sw-surface-muted)] hover:text-[var(--sw-text-primary)]'
@@ -171,15 +166,11 @@ export function AnalyticsPage() {
               label="Total Income"
               value={formatCurrency(analytics.totalIncome)}
               subtitle={analytics.periodLabel}
-              icon={<ArrowUpRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-income-soft)] text-[var(--sw-income)]"
             />
             <StatCard
               label="Total Expenses"
               value={formatCurrency(analytics.totalExpenses)}
               subtitle={analytics.periodLabel}
-              icon={<ArrowDownRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-expense-soft)] text-[var(--sw-expense)]"
             />
             <StatCard
               label="Savings"
@@ -189,8 +180,6 @@ export function AnalyticsPage() {
                   ? `${analytics.savingsRate.toFixed(1)}% savings rate`
                   : 'No income in period'
               }
-              icon={<PiggyBank className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-accent-soft)] text-[var(--sw-accent)]"
             />
             <StatCard
               label="Top Category"
@@ -204,15 +193,11 @@ export function AnalyticsPage() {
                   ? `${formatCurrency(analytics.highestCategory.value)} (${analytics.highestCategory.percentage.toFixed(1)}%)`
                   : 'No expenses in period'
               }
-              icon={<Flame className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-warning-soft)] text-[var(--sw-warning)]"
             />
             <StatCard
               label="Avg Monthly Spend"
               value={formatCurrency(analytics.averageMonthlyExpenses)}
               subtitle={`Across ${analytics.periodLabel.toLowerCase()}`}
-              icon={<Calculator className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />}
-              iconBgClass="bg-[var(--sw-info-soft)] text-[var(--sw-info)]"
             />
           </section>
 
@@ -221,8 +206,12 @@ export function AnalyticsPage() {
             aria-label="Trend and comparison charts"
             className="grid gap-6 lg:grid-cols-2"
           >
-            <MonthlyTrendLineChart data={analytics.monthlySeries} />
-            <IncomeVsExpensesBarChart data={analytics.monthlySeries} />
+            <div className="min-w-0">
+              <MonthlyTrendLineChart data={analytics.monthlySeries} />
+            </div>
+            <div className="min-w-0">
+              <IncomeVsExpensesBarChart data={analytics.monthlySeries} />
+            </div>
           </section>
 
           {/* Donut Chart + Sorted Spending Distribution List */}
@@ -230,14 +219,14 @@ export function AnalyticsPage() {
             aria-label="Category spending distribution"
             className="grid gap-6 lg:grid-cols-5"
           >
-            <div className="lg:col-span-2">
+            <div className="min-w-0 lg:col-span-2">
               <ExpenseCategoryChart
                 data={analytics.expenseBreakdown}
                 monthLabel={analytics.periodLabel}
               />
             </div>
 
-            <Card className="p-5 sm:p-6 lg:col-span-3">
+            <Card className="min-w-0 p-5 sm:p-6 lg:col-span-3">
               <div className="mb-5 flex items-baseline justify-between gap-2">
                 <div>
                   <h2 className="font-display text-lg font-bold tracking-tight text-[var(--sw-text-primary)]">
