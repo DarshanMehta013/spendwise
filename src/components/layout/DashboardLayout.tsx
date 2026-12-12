@@ -5,6 +5,7 @@ import {
   BarChart3,
   ChevronRight,
   CreditCard,
+  Download,
   LayoutDashboard,
   LogOut,
   PiggyBank,
@@ -15,6 +16,7 @@ import { toast } from 'sonner';
 import { OfflineStatusPill } from '@/components/pwa/OfflineStatusPill';
 import { Logo } from '@/components/ui/Logo';
 import { useAuth } from '@/hooks/useAuth';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
 import {
   getPeriodicSyncStatus,
   registerPeriodicSync,
@@ -48,6 +50,7 @@ export function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, logout } = useAuth();
+  const { canInstall, install } = usePwaInstall();
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
@@ -264,6 +267,16 @@ export function DashboardLayout() {
             </div>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+              {canInstall && (
+                <button
+                  type="button"
+                  onClick={() => void install()}
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border-2 border-[var(--sw-border-strong,#0A0A0A)] bg-[var(--sw-accent,#FFE45C)] px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--sw-text-primary,#0A0A0A)] transition-transform active:translate-y-0.5"
+                >
+                  <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>INSTALL APP</span>
+                </button>
+              )}
               <OfflineStatusPill />
 
               {/* User Profile Menu */}
